@@ -4,6 +4,8 @@
 
 [Read the paper (71-page PDF)](The-critical-excitation-ratio-71p.pdf) · [Download complete reproduction archive](critical-excitation-ratio-reproduction.zip) · [Reproduction instructions](reproduction/README.md)
 
+**Zenodo:** [10.5281/zenodo.25555384](https://doi.org/10.5281/zenodo.25555384) (v1.0.0).
+
 ## Research question
 
 Can a fixed linear feedback guarantee an arbitrarily prescribed exponential decay rate when its single input is intermittently available?
