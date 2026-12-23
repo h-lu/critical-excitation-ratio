@@ -1,0 +1,65 @@
+name: Lean formal verification
+
+on:
+  push:
+    branches: [main]
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md']
+  pull_request:
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-excitation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: Theorem 1.1
+            directory: formalization/theorem-1.1
+          - target: Theorems 4.6 and 9.3
+            directory: formalization/theorems-4.6-9.3
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: ${{ matrix.directory }}
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Verify exact sources
+        working-directory: ${{ matrix.directory }}
+        run: sha256sum -c SOURCES.sha256
+      - name: Build independent statements and proofs
+        working-directory: ${{ matrix.directory }}
+        run: lake build Challenge Solution
+      - name: Verify theorem axioms
+        working-directory: ${{ matrix.directory }}
+        run: |
+          set -euo pipefail
+          mapfile -t targets < <(jq -r '.theorem_names[]' comparator.json)
+          for target in "${targets[@]}"; do
+            printf 'import Solution\n#print axioms %s\n' "$target" | lake env lean --stdin | tee axiom-check.log
+            python3 - "$target" <<'PY'
+          import re,sys
+          t=sys.argv[1]; s=open('axiom-check.log').read()
+          m=re.search(r"'"+re.escape(t)+r"' depends on axioms: \[([^\]]*)\]",s)
+          assert m is not None, s
+          axioms={x.strip() for x in m.group(1).split(',') if x.strip()}
+          assert axioms <= {'propext','Classical.choice','Quot.sound'}, axioms
+          print(t, 'PASS')
+          PY
+          done

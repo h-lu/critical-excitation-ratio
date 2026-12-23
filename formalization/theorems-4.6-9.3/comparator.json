@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Pricing.theorem_4_6", "Pricing.theorem_9_3"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

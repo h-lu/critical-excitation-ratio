@@ -53,6 +53,12 @@ The proof converts the problem to two normalized rank-one-related generators and
 
 Start with Theorem 1.1 (pp. 2–3) for the original problem and Theorem 4.6 (p. 15) for the central limiting variational formula. Sections 9–10 develop the optimal spectral structure; Section 11 gives quantitative comparisons and low-order classifications.
 
+## Lean formalization
+
+[![Lean verification](https://github.com/h-lu/critical-excitation-ratio/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/critical-excitation-ratio/actions/workflows/lean.yml)
+
+The complete statements of **Theorems 1.1, 4.6 and 9.3** have Lean proofs, checked locally by the native Comparator. They cover the universal threshold and asymptotic law, the variational characterization, and the attainment and structure of optimal profiles. [Formalization and verification instructions](formalization/README.md).
+
 ## Reproducibility
 
 The PDF embeds `proof-data.zip` with the source, certificate inputs and check programs. The outer archive also preserves the exact public PDF and mathematical data. See [reproduction/README.md](reproduction/README.md) for the dependencies and verification commands.
