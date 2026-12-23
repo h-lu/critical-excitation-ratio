@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Probe.Challenge",
+  "solution_module": "Probe.Solution",
+  "theorem_names": ["Excitation.probe"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

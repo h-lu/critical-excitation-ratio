@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Probe.FullChallenge",
+  "solution_module": "Probe.FullSolution",
+  "theorem_names": [
+    "Excitation.computation_probe"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

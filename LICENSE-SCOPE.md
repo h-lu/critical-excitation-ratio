@@ -1,0 +1,1 @@
+Original Lean source authored by Haibo Lu for this project is licensed under Apache-2.0. The original paper and its reproduction materials retain CC BY 4.0; third-party dependencies retain their respective licenses. See REUSE.md.

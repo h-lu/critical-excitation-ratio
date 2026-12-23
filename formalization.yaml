@@ -1,0 +1,41 @@
+version: "v0.4"
+project:
+  name: "The critical excitation ratio for arbitrarily fast stabilization — Theorem 1.1"
+  description: "The complete critical excitation threshold for real controllable single-input systems, including the strict threshold boundary, plant and window independence, high-dimensional asymptotic law and effective rational enclosure."
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.OC"]
+  msc2020: ["93D15", "93D20", "93C05"]
+sources:
+  - title: "The critical excitation ratio for arbitrarily fast stabilization"
+    authors: ["Haibo Lu"]
+    id: "h-lu/critical-excitation-ratio@3dc9d489ef63077f235d741f8d2107b6b2b037a6"
+    type: paper
+    location: "https://github.com/h-lu/critical-excitation-ratio/blob/3dc9d489ef63077f235d741f8d2107b6b2b037a6/The-critical-excitation-ratio-71p.pdf"
+    relationship: formalizes
+    note: "The indicated complete theorem statements in the public 71-page edition."
+related_formalizations:
+  - id: "https://github.com/h-lu/fixed-input-global-controllability/tree/4da835f06ec20d591ab4b26faed5f6fe6e4b9e56"
+    relationship: other
+    note: "Methodological precedent only; no imported theorem."
+  - id: "https://github.com/h-lu/stlc3-switching-complexity/tree/9eed62edaeeb9de03ee0e93e5970fe35180b5a55"
+    relationship: other
+    note: "Compared measurable and switching interfaces; no imported theorem."
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6.3 Astra"]
+      tool_setup: "Lean 4.36.0, pinned Mathlib, local native Comparator."
+  notes: "AI-assisted formalization and local verification; no independent human review asserted."
+review:
+  status: "Local clean build and native Comparator accepted"
+  notes: "Complete named proof declarations matched the independent Challenge via the native sandboxed comparator. Official registry review is separate."
+alignment:
+  statements:
+    - source: "Theorem 1.1, including (1.4), (1.5) and effective convergence"
+      lean: "Excitation.theorem_1_1"
+      module: "Solution"
+      status: "proved"
