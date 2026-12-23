@@ -1,13 +1,13 @@
-# Lean formalization
+# The critical excitation ratio for arbitrarily fast stabilization
 
-The selected theorems of the [71-page paper](../The-critical-excitation-ratio-71p.pdf) have been formalized in Lean. They have independent statement files, proof files, pinned Mathlib dependencies, and native Comparator configurations.
+[Public 71-page paper](https://github.com/h-lu/critical-excitation-ratio/blob/3dc9d489ef63077f235d741f8d2107b6b2b037a6/The-critical-excitation-ratio-71p.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25555384)
 
-| Paper theorem | Lean theorem | Scope |
-|---|---|---|
-| 1.1 (pp. 2–3) | [`Excitation.theorem_1_1`](theorem-1.1/Solution.lean) | Universal critical excitation threshold, strict boundary, independence of plant and window, high-dimensional asymptotic law and effective approximation |
-| 4.6 (p. 15) | [`Pricing.theorem_4_6`](theorems-4.6-9.3/Solution.lean) | Full sequence limit, variational price formula, bounds, and the reciprocal relation with the asymptotic constant |
-| 9.3 (p. 30) | [`Pricing.theorem_9_3`](theorems-4.6-9.3/Solution.lean) | Attainment and characterization of optimal profiles, strict realization in all sufficiently large dimensions, shifted-cost convergence, multiplicity counting and coefficient constraints |
+A single independent specification and proof package covers all three complete named theorem statements:
 
-Each directory is an independent Lake project; the second includes the 85 reused modules from the first project. The separation ensures the exact independently stated problems remain reproducible. All three named theorems have passed the native local Comparator and use only `propext`, `Classical.choice`, and `Quot.sound`. Registry verification is a separate step.
+- Theorem 1.1: `Excitation.theorem_1_1` — universal critical excitation threshold, the strict boundary, high-dimensional law and effective convergence.
+- Theorem 4.6: `Pricing.theorem_4_6` — limiting variational price and its reciprocal relation to the asymptotic constant.
+- Theorem 9.3: `Pricing.theorem_9_3` — attainment and characterization of optimal profiles, realization, shifted-cost convergence and coefficient constraints.
 
-From either package directory, run `lake exe cache get`, then `lake build Challenge Solution` and `lake comparator --config comparator.json` using an environment that supports its sandbox. The independent Challenge contains statement placeholders permitted by the comparator; the Solution proofs contain none. The original paper and reproduction materials are unchanged.
+The Challenge imports pinned Mathlib and the Solution imports the actual proof modules. The Comparator configuration checks the three original theorem types and whitelists only the three standard Lean axioms. The unified native sandboxed Comparator accepted all three targets after 7,224 build jobs. Each original proof's substantive modules are retained, with identical shared modules deduplicated.
+
+Reproduce with `lake exe cache get`, `lake build Challenge Solution` and `lake comparator --config comparator.json` in an environment supporting its sandbox. Check the exact source checksum manifest before building. Original Lean software uses Apache-2.0; the paper and third-party licenses are unchanged.

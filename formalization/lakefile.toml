@@ -15,16 +15,10 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 name = "Excitation"
 
 [[lean_lib]]
-name = "Probe"
-
-[[lean_lib]]
 name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
 
 [[lean_lib]]
-name = "ThresholdChallenge"
-
-[[lean_lib]]
-name = "ThresholdSolution"
+name = "Analysis46"

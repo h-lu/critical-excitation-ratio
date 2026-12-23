@@ -2,7 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Excitation.theorem_1_1"
+    "Excitation.theorem_1_1",
+    "Pricing.theorem_4_6",
+    "Pricing.theorem_9_3"
   ],
   "permitted_axioms": [
     "propext",

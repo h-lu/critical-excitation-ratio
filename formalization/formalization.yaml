@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "The critical excitation ratio for arbitrarily fast stabilization"
+  description: >-
+    Complete Lean formalization of Theorems 1.1, 4.6 and 9.3 of the
+    public 71-page paper. The three targets cover the universal critical
+    excitation ratio and effective high-dimensional approximation,
+    the variational price limit and reciprocal relation to the
+    asymptotic constant, and the attained optimal-profile
+    characterization including strict finite-order realization,
+    shifted-cost convergence and coefficient constraints.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.OC"]
+  msc2020: ["93D15", "93D20", "93C05"]
+sources:
+  - title: "The critical excitation ratio for arbitrarily fast stabilization"
+    authors: ["Haibo Lu"]
+    id: "10.5281/zenodo.25555384"
+    type: paper
+    location: "https://github.com/h-lu/critical-excitation-ratio/blob/3dc9d489ef63077f235d741f8d2107b6b2b037a6/The-critical-excitation-ratio-71p.pdf"
+    relationship: formalizes
+    note: "Complete theorem statements 1.1, 4.6 and 9.3 in the frozen public edition."
+related_formalizations:
+  - id: "https://github.com/h-lu/critical-excitation-ratio/tree/2e520587e488e1122eb4d70759e757a86b0fd2ae"
+    relationship: builds-on
+    note: "Earlier author-owned Theorem 1.1 formalization."
+  - id: "https://github.com/h-lu/critical-excitation-ratio/tree/16ced59852a297f6c9ee5e6b358fff9c20ce2f87"
+    relationship: builds-on
+    note: "Earlier author-owned Theorems 4.6 and 9.3 formalization."
+  - id: "https://github.com/h-lu/fixed-input-global-controllability/tree/4da835f06ec20d591ab4b26faed5f6fe6e4b9e56"
+    relationship: other
+    note: "Methodological precedent only; no imported theorem."
+  - id: "https://github.com/h-lu/stlc3-switching-complexity/tree/9eed62edaeeb9de03ee0e93e5970fe35180b5a55"
+    relationship: other
+    note: "Methodological comparison only; no imported theorem."
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6.3 Astra"]
+      tool_setup: "Lean 4.36.0 and pinned Mathlib, sandboxed native Comparator."
+  notes: "AI-assisted mathematical formalization; no independent human peer review asserted."
+review:
+  status: "Unified clean build and native Comparator accepted"
+  notes: "The three named targets were checked together by the sandboxed native Comparator in a clean build of 7224 jobs. Lean default kernel accepted the solution; only the three permitted axioms are used."
+alignment:
+  statements:
+    - source: "Theorem 1.1, including (1.4), (1.5) and effective convergence"
+      lean: "Excitation.theorem_1_1"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 4.6"
+      lean: "Pricing.theorem_4_6"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 9.3"
+      lean: "Pricing.theorem_9_3"
+      module: "Solution"
+      status: "proved"

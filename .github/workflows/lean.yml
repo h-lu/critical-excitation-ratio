@@ -17,15 +17,7 @@ concurrency:
 
 jobs:
   verify:
-    name: ${{ matrix.target }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - target: Theorem 1.1
-            directory: formalization/theorem-1.1
-          - target: Theorems 4.6 and 9.3
-            directory: formalization/theorems-4.6-9.3
+    name: All three full theorem statements
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
@@ -36,18 +28,18 @@ jobs:
           persist-credentials: false
       - uses: leanprover/lean-action@v1
         with:
-          lake-package-directory: ${{ matrix.directory }}
+          lake-package-directory: formalization
           auto-config: false
           use-mathlib-cache: true
           use-github-cache: false
       - name: Verify exact sources
-        working-directory: ${{ matrix.directory }}
+        working-directory: formalization
         run: sha256sum -c SOURCES.sha256
       - name: Build independent statements and proofs
-        working-directory: ${{ matrix.directory }}
+        working-directory: formalization
         run: lake build Challenge Solution
       - name: Verify theorem axioms
-        working-directory: ${{ matrix.directory }}
+        working-directory: formalization
         run: |
           set -euo pipefail
           mapfile -t targets < <(jq -r '.theorem_names[]' comparator.json)
