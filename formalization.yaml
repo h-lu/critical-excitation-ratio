@@ -1,0 +1,42 @@
+version: "v0.4"
+project:
+  name: "The critical excitation ratio for arbitrarily fast stabilization — Theorems 4.6 and 9.3"
+  description: "The full variational price and sequence limit, reciprocal relation to the asymptotic constant (Theorem 4.6), and attainment and optimal-profile characterization, strict finite-order realization, shifted-cost convergence and coefficient constraints (Theorem 9.3)."
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.OC"]
+  msc2020: ["93D15", "93D20", "93C05"]
+sources:
+  - title: "The critical excitation ratio for arbitrarily fast stabilization"
+    authors: ["Haibo Lu"]
+    id: "h-lu/critical-excitation-ratio@3dc9d489ef63077f235d741f8d2107b6b2b037a6"
+    type: paper
+    location: "https://github.com/h-lu/critical-excitation-ratio/blob/3dc9d489ef63077f235d741f8d2107b6b2b037a6/The-critical-excitation-ratio-71p.pdf"
+    relationship: formalizes
+    note: "The indicated complete theorem statements in the public 71-page edition."
+related_formalizations:
+  - id: "https://github.com/h-lu/critical-excitation-ratio/tree/182fa885cd599e0b5c5824e43b9b25d236bb45c0/formalization/theorem-1.1"
+    relationship: builds-on
+    note: "Reuses 85 author-owned Excitation modules from the earlier Theorem 1.1 formalization; independently rebuilt in this package."
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6.3 Astra"]
+      tool_setup: "Lean 4.36.0, pinned Mathlib, local native Comparator."
+  notes: "AI-assisted formalization and local verification; no independent human review asserted."
+review:
+  status: "Local clean build and native Comparator accepted"
+  notes: "Complete named proof declarations matched the independent Challenge via the native sandboxed comparator. Official registry review is separate."
+alignment:
+  statements:
+    - source: "Theorem 4.6"
+      lean: "Pricing.theorem_4_6"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 9.3"
+      lean: "Pricing.theorem_9_3"
+      module: "Solution"
+      status: "proved"

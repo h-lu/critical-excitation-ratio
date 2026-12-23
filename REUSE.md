@@ -1,0 +1,3 @@
+# Source and reuse
+
+The source paper is [the frozen 71-page edition](https://github.com/h-lu/critical-excitation-ratio/blob/3dc9d489ef63077f235d741f8d2107b6b2b037a6/The-critical-excitation-ratio-71p.pdf). This contains original author-owned Lean source, with Mathlib and transitive dependencies pinned in lake-manifest.json. Each dependency retains its original license. No third-party proof source is vendored from prior formalizations. The 85 Excitation modules reused from the author's earlier Theorem 1.1 package were independently rebuilt here; they are not independent new proofs. See the sibling Theorem 1.1 package on the paper repository.
