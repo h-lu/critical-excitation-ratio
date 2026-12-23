@@ -17,7 +17,7 @@ sources:
     relationship: formalizes
     note: "The indicated complete theorem statements in the public 71-page edition."
 related_formalizations:
-  - id: "https://github.com/h-lu/critical-excitation-ratio/tree/182fa885cd599e0b5c5824e43b9b25d236bb45c0/formalization/theorem-1.1"
+  - id: "https://github.com/h-lu/critical-excitation-ratio/tree/822606f9e2820e08fe6b27f4039969539ca58de0/formalization/theorem-1.1"
     relationship: builds-on
     note: "Reuses 85 author-owned Excitation modules from the earlier Theorem 1.1 formalization; independently rebuilt in this package."
 automation:
