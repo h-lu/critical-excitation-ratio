@@ -1,0 +1,13 @@
+cone 0 1 21129 tree nodes 10638 certified subboxes 73 additional splits
+fast 0 8 8849 tree nodes 6293 certified subboxes 1868 additional splits
+fast 8 16 11469 tree nodes 8157 certified subboxes 2422 additional splits
+fast 16 24 31425 tree nodes 20445 certified subboxes 4732 additional splits
+fast 24 40 14941 tree nodes 10332 certified subboxes 2861 additional splits
+fast 40 80 21909 tree nodes 15230 certified subboxes 4275 additional splits
+fast 80 160 30565 tree nodes 20495 certified subboxes 5212 additional splits
+fast 160 256 34629 tree nodes 20204 certified subboxes 2889 additional splits
+bounded 0 3 182747 tree nodes 93422 certified subboxes 2048 additional splits
+bounded 3 6 141331 tree nodes 70880 certified subboxes 214 additional splits
+bounded 6 10 33069 tree nodes 16635 certified subboxes 100 additional splits
+bounded 10 32 9927 tree nodes 5112 certified subboxes 148 additional splits
+PASS second verification ALL regions

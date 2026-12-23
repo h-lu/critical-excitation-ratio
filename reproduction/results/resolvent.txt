@@ -1,0 +1,18 @@
+rank constraints and analytic errors PASS
+first rank coefficients times 10^-6 202058 2198567 5357771
+k r t L 4 31/100 63/10 839923/100000 Taylor PASS
+k r t L 3 13/20 8 1491549/100000 Taylor PASS
+k r t L 5 1/2 9 2090943/100000 Taylor PASS
+k r t L 3 7/10 9 2090943/100000 Taylor PASS
+k r t L 6 11/50 13/2 898629/100000 Taylor PASS
+k r t L 8 11/50 13/2 898629/100000 Taylor PASS
+k r t L 11 4/25 13/2 898629/100000 Taylor PASS
+k r t L 12 13/50 8 1491549/100000 Taylor PASS
+k r t L 14 13/100 13/2 898629/100000 Taylor PASS
+k r t L 14 23/100 83/10 1650627/100000 Taylor PASS
+k r t L 8 17/50 9 2090943/100000 Taylor PASS
+terminal counts [('10R', 2), ('11R', 6), ('1L', 2), ('1R', 189), ('2R', 60), ('3R', 48), ('4R', 2), ('5R', 148), ('6R', 171), ('7R', 140), ('8R', 46), ('9R', 65), ('growth', 18), ('rank', 1)]
+leaves 898 depth 18
+maximum norm upper times 10^-8 99999842
+tree SHA256 18a93bcff94cc390744f3a8254fc487002338996852b939d8d0b49c8c80f0ca7
+all dimensions n>=8 PASS at c = 1689/5000

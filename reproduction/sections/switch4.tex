@@ -1,0 +1,203 @@
+\section{Separation of switching times in dimension four}
+\label{app:switch4}
+
+In the modal basis \eqref{eq:T4}, the neutral direction remains
+outside the rotation plane. To bound the switching derivative we
+test the supporting pair against a finite family of transition
+words. A rank-one identity then determines which of two cross terms
+is large, and hence the sign of the derivative.
+
+\subsection{Inequalities at one switching time}
+
+Let $P$ be the projection onto the last coordinate, $L_0=I-P$,
+$R_0$ the rotation generator $R$ on coordinates two and three
+extended by zero elsewhere, and $Q=-R_0^2$. Define
+\[
+ B=N+I-D=T_4^{-1}e k_*T_4,\quad \kappa=B_{44},\quad
+ B_U=L_0BP,\quad B_V=PBL_0,\quad B_W=L_0BL_0 .
+\]
+At a limiting zero as in \eqref{eq:zeros} write
+$j=\ell(P)$, $U=\ell(B_U)$, $V=\ell(B_V)$, $W=\ell(B_W)$.
+Since both $B$ and the pairing have rank one, factoring each into a
+column and a row gives
+\begin{equation}\label{eq:rankcross}
+                U+V=1+b-\kappa j-W,\qquad UV=\kappa j W .
+\end{equation}
+The linear inequalities below give the bounds in
+\eqref{eq:linear4} at every limiting zero.
+\begin{equation}\label{eq:linear4}
+ \begin{gathered}
+ -0.0223<j<0.00031,\qquad -0.222<W<0.079,\qquad
+                  |h_*\dot{\mathcal H}-U+V|<0.29,\\
+          |\ell(B_W R_0)|<0.24,\qquad |\ell(B_W Q)|<0.23 .
+ \end{gathered}
+\end{equation}
+In this formula $\dot{\mathcal H}$ denotes the limiting
+$\ell(DN-ND)$.
+
+\paragraph{The linear certificate.}
+For $b\in[b_-,b_+]$ take the ordered lists
+\[
+ \begin{aligned}
+ S&=(0,0.24,0.55,0.9,1.3,1.8,2.5),\\
+ T&=(0,0.08,0.6,1.8,3.2,4.5,5.8,7,40).
+ \end{aligned}
+\]
+All indices in the certificate start at zero. Let $s_k$ and $t_i$
+run through $S$ and $T$, respectively. We form two lists, each
+in lexicographic order of the indicated index triples. The first contains the $567$
+products $L(t_i) E(s_k)L(t_j)$ indexed by $(i,k,j)$. The second
+contains the $441$ products $E(s_k)L(t_i)E(s_l)$ indexed by
+$(i,k,l)$. Thus the unsigned indices of these products
+are $63i+9k+j$ and $567+49i+7k+l$, respectively. We concatenate the lists and multiply each product by
+$\exp(-b_+\sum s)$, where the sum is over the interruption lengths
+of that product.
+Denote the resulting matrices by $G_i(b_+)$ for $0\le i<1008$.
+By \eqref{eq:support}, $|\ell(G_i(b_+))|\le1$ in the limit.
+The array \texttt{basis} in \texttt{checks/four/support.json}
+(\sect{sec:data}) is
+\[
+ (27,0,39,129,193,225,28,32,351,99,291,102,100,289,104,230).
+\]
+At $b_+=1.7$ we form a matrix by stacking the rowwise
+vectorizations of the indicated $G_i$ in the listed order. The resulting matrix is invertible and
+its inverse has maximum absolute row sum less than $16$. Hence every coordinate of the
+functional has modulus less than $16$. The same argument applies
+to the limiting pairings at different times.
+
+For \eqref{eq:linear4} we use $[b_-,b_+]=[1.358,1.7]$.
+The rows begin with the $G_i$ followed by their negatives, all
+with upper bound one. The six additional constraints have the indicated quantities
+as upper bounds and occur in the order shown.
+\[
+ \begin{array}{c|rrrrrr}
+   \text{matrix}&D^2&-N&N&N^2&I&D\\
+   \text{bound}&0&-b_-&b_+&b_+^2&1&0 .
+ \end{array}
+\]
+The final two are equalities and all follow from \eqref{eq:zeros}.
+For each of $P,B_W,h_*(DN-ND)-B_U+B_V,B_W R_0,B_W Q$, in
+that order and with both signs starting with the positive sign,
+use the corresponding list \texttt{point}[$j$], $0\le j<10$,
+in \texttt{checks/four/support.json}. Its entries are pairs of
+row index and decimal multiplier. The signed words occupy
+rows $0$--$2015$ and the displayed six rows have indices
+$2016$--$2021$. Only the last two admit negative multipliers.
+For example the positive target $P$ uses indices
+$1200,2016,2020,2021$ with respective weights
+\[
+  10^{-14}(14957875649,\ 33683360643,\ 14957875649,\ 7987129196).
+\] If the combination
+gives matrix $Z$ and upper bound $q$, then for target $Y$
+\begin{equation}\label{eq:pointcert}
+                \ell(Y)\le q+16\sum_{i,j}|(Z-Y)_{ij}|.
+\end{equation}
+The ten comparisons in \texttt{four/switches.py} at $126$ bits
+verify \eqref{eq:linear4}. This calculation includes the residual
+in \eqref{eq:pointcert} and checks
+$58<\kappa<59$, $0<u_*<0.108$, $0<w_*<0.856$,
+$54<\beta_0=1/h_*-1<55$.
+
+\paragraph{Orientation.}
+By \eqref{eq:rankcross} and \eqref{eq:linear4},
+$U+V>2.26$ and $|UV|<59\cdot0.0223\cdot0.222<0.293$.
+If the smaller term were at least $0.14$, the product would be
+at least $0.14(2.26-0.14)>0.293$. If it were at most $-0.14$
+the absolute product would be larger still. Thus the smaller has
+modulus below $0.14$ and the larger lies in $(2.12,5.4)$ by
+\eqref{eq:rankcross}. The larger plus $\kappa j$ exceeds
+$b+0.781$. By \eqref{eq:linear4} the derivative is bounded away
+from zero, with $U$ large on an upward crossing and $V$ large on
+a downward crossing. By compactness of the pairings these zeros
+are transverse for all sufficiently small $\eta$.
+
+\subsection{Excluding short transmission segments}
+
+Suppose there are complete transmissions of length at most $0.06$
+for arbitrarily small $\eta$. Passing to a subsequence, we take
+limits of the durations and the endpoint pairings. Subscripts
+$i,f$ refer to the initial and final endpoints.
+The initial crossing is upward and the final crossing downward.
+Conjugation by $L(t)$ along a transmission leaves $j$ unchanged.
+The scalar subtraction cancels, and the rank-one factorization
+also gives
+\begin{equation}\label{eq:fastUV}
+             U_i V_f=\ee^{\beta_0 t}\kappa j\,\ell_i(B_W L(t)).
+\end{equation}
+Indeed $V_f=\ee^{\beta_0 t}p_i PBL_0 L(t)X_i$ before taking the
+limit. The product with $p_i L_0BP X_i$ is \eqref{eq:fastUV}.
+Expanding the rotation block of $L(t)$ gives
+\[
+ |\ell_i(B_W L(t))|
+ \le0.222+0.23\big(0.108t+(0.856t)^2/2\big)
+                       +0.24\cdot0.856t<0.24.
+\]
+Consequently $|U_iV_f|\le7\kappa|j|$. For $j\ge0$ this is less
+than $0.13$, whereas both factors exceed $2.12$. For $j<0$
+each factor exceeds $2.1+\kappa|j|$, and
+$(2.1+\kappa|j|)^2>7\kappa|j|$. Both cases are impossible,
+including a zero limiting duration.
+
+\subsection{Excluding short interruptions}
+
+We consider the two intervals $[1.358,1.5]$ and $[1.5,1.7]$ for
+$b$, taking $s_0=0.8$ and $0.65$, respectively. Suppose a complete
+interruption of length $s\le s_0$ occurs for arbitrarily small
+$\eta$. We set
+\[
+         F=E(s),\qquad z(Y)=\ee^{-(b+\eta)s}p_f Y X_i .
+\]
+Then $\ell_i(Y)=z(FY)$ and $\ell_f(Y)=z(YF)$ for the same-time
+pairings at the two ends. Pass to a convergent subsequence of
+$z,s,b$. In the limit $|z(G_j(b_+))|\le\ee^{-b_-s}$ by
+\eqref{eq:support}. The coordinates of $z$ have modulus at most
+$16$ by the basis at $1.7$. The following ordered constraints are
+linear in $z$.
+\begin{enumerate}
+ \item Use the two signed lists of words for $z$, replacing
+ $\ee^{-b_-s}$ by its upper secant on the current interval.
+ \item Use the same signed words with upper bound one, followed by
+ the four inequality rows $D^2,-N,N,N^2$ of the point calculation
+ and $B_U,B_V$ with upper bounds $5.4$. Use this entire list
+ first for $\ell_f$, then for $\ell_i$, using $b_-,b_+$ from
+ the current interval.
+ \item Use $|U_i|\le0.15$ and $|V_f|\le0.15$, each in positive then
+ negative order. Next use $V_i+\kappa j_i\ge b_-+0.75$,
+ $U_f+\kappa j_f\ge b_-+0.75$, written as upper bounds on the
+ negatives. These follow from the downward and upward crossings.
+ \item Use the equalities $z(F)=1$, $z(DF)=z(FD)=0$.
+\end{enumerate}
+
+We divide $[0,s_0]$ into three equal subintervals and map each
+affinely to $[0,1]$. Each row $z(A(s))\le q(s)$ or equality
+has degree at most three because $N^4=0$.
+The row indices for items 1--4, in order, are
+\[
+  0\text{--}2015,\quad
+  2016\text{--}4037\ (\ell_f),\quad4038\text{--}6059\ (\ell_i),
+  \quad6060\text{--}6065,\quad6066\text{--}6068 .
+\]
+The array \texttt{arcs}[$d$][$j$][$r$] in
+\texttt{checks/four/support.json} lists pairs of row index and
+multiplier. The index $d=0,1$ selects the interval for $b$ in the
+order given above. The index $j=0,1,2$ selects a third in increasing
+time, and $r=0,1,2,3$ is the cubic Bernstein index.
+Unlisted entries are zero. Only rows $6066$--$6068$ may have
+signed coefficients. The product of basis elements
+$i,j$ has degree-six index $i+j$ and factor
+$\binom3i\binom3j/\binom6{i+j}$. With $A_k,q_k$ the resulting
+degree-six coefficients after summation, all six intervals satisfy
+\begin{equation}\label{eq:arctest}
+             |q_k+1|+16\sum_{i,j}|(A_k)_{ij}|<10^{-5}
+                                         \quad(0\le k\le6).
+\end{equation}
+Indeed \texttt{four/switches.py} computes the cubic coefficients
+from $F$ and its derivatives at the left endpoint and the value
+at the right endpoint. A second computation in
+\texttt{four/resegment.py} reconstructs the degree-six polynomial
+from seven rational nodes and bounds its power coefficients after
+centering. The bounds \eqref{eq:arctest} imply $z(A(s))-q(s)>1-10^{-5}$
+by positivity and partition of unity of the Bernstein basis,
+contradicting the combined inequality. This proves both remaining
+rows of \eqref{eq:mindur}.
+

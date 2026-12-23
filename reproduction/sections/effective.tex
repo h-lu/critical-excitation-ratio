@@ -1,0 +1,235 @@
+\section{An effective modulus of convergence}\label{sec:effective}
+
+The two sides of \eqref{eq:chain} require different searches.
+A single member of $\Fam_0$ and one value of $l$ can certify a strict
+upper bound. To exclude all feedbacks below a proposed price, we
+use closed tests on a compact space. For each bound we compute a
+starting dimension beyond which it holds uniformly. This proves the
+termination assertion of \Thm{th:main} without a complexity bound.
+
+\subsection{Extending an upper bound to the tail}
+
+We show that for any rational $U>c_*$ we can find $N$ with
+$c_n<U$ for all $n\ge N$. We enumerate the data in
+\eqref{eq:cstar} and refine the accuracy for all candidates in
+parallel. We need to compute the cost bound for each candidate and
+to transfer a strict margin to all sufficiently large finite orders.
+
+\paragraph{Computing the kernel.}
+In \eqref{eq:invert} for $F\in\Fam_0$, an explicit bound near
+$y=0$ follows from \eqref{eq:Gbound} and the rational factor of
+$1/F$. For example in the $z$ variable its denominator on the
+imaginary axis is bounded below in modulus by $\prod_j\real\xi_j$.
+At infinity a bound $C/|y|^2$ on the remainder follows by expanding
+at $\zeta=0$. One may find a rational disk on which the denominators
+are bounded away from zero by the convergent exponential series,
+bound the analytic functions there, and use Cauchy estimates on
+the half-radius disk. Hence both ends of the integral can be
+discarded with arbitrarily small known error. On the remaining
+compact intervals, interval subdivision gives rational complex step
+functions approximating $D(\ii y)$ in $L^1$. Conjugate symmetry
+can be imposed by reflection. All constants here and below from
+exponentials and logarithms on compact sets can be enclosed by
+their power series after range reduction.
+
+Inverting a step on $[p,q]$ uses
+$(\ee^{\ii qt}-\ee^{\ii pt})/(\ii t)$, with value $q-p$ at zero.
+For a requested accuracy $\varepsilon>0$ take a step function
+$D_0=\sum_j d_j\ind_{[p_j,q_j]}$ giving uniform inversion error
+less than $\varepsilon/4$. Let $g$ be \eqref{eq:invert} with
+$D(\ii y)$ replaced by $D_0(y)$. Then
+\[
+ \norm{g'}_\infty\le |m|+\frac1{2\pi}\int_\R |yD_0(y)|\dd y,\qquad
+ |g(t)|\le |m|\ee^{-t}+\frac{1}{\pi t}\sum_j|d_j| \quad(t>0).
+\]
+The first bound follows by differentiation and the second from
+$|\ee^{\ii q_jt}-\ee^{\ii p_jt}|\le2$. Using the first bound for
+an oscillation of at most $\varepsilon/2$, or the second for a tail
+below $\varepsilon/2$, gives the required modulus or cutoff for $h_F$.
+
+\paragraph{Computing $S_h(l)$.}
+Write $h=h_F$, and take a rational $M\ge\|h\|_\infty$. Truncate
+\eqref{eq:ordered} at $j=m$ by the factorial bound. If the duration
+exceeds $(m+1)H$, every retained term has at least one gap of length
+greater than $H$. The absolute value of the truncated sum is then
+at most $\ee^{Ml}\sup_{v>H}|h(v)|$. This gives an effective
+rational upper cutoff $T_0$ on the duration, up to any specified
+absolute error in the supremum.
+
+For each duration $t\in[0,T_0]$, we divide $[0,t]$ into $p$
+equal cells. In the kernel factors alone we replace each integration
+point by the left endpoint of its cell. Each gap changes by at most
+$2T_0/p$, so the error is bounded by the continuity modulus times
+$(1+Ml)\ee^{Ml}$ as in \eqref{eq:Scontinuous}. Let $d_i$ be the
+integral of $u$ over cell $i$. For $j_i$ ordered points in that
+cell the weight is exactly $d_i^{j_i}/j_i!$ by symmetry. All
+vectors in the rational polytope
+\[
+        0\le t\le T_0,\qquad 0\le d_i\le t/p,\qquad
+                                  \sum_{i=1}^p d_i\le l
+\]
+are realizable by constant values on cells, with zero mass at
+$t=0$. The approximating finite sum has a computable continuity
+modulus on this polytope. A rational net, for example by subdivision
+of convex combinations of its vertices, gives two-sided bounds
+on the supremum of its absolute value. This procedure keeps the
+whole measurable class in \eqref{eq:Sh}.
+
+\paragraph{A common starting dimension.}
+Once a strict margin below $U$ is certified, \eqref{eq:Scontinuous}
+gives a sufficient kernel accuracy for the same strict inequality.
+In \eqref{eq:two}--\eqref{eq:finitechange} put $x=1/n$,
+$k=M-|E|$ with $M$ now the number in \Def{def:F}. On any fixed
+disk in $\zeta$, the powers with coefficient $v$ or $u$ can be
+enclosed for all $0\le x\le1/N$ using
+\[
+ (1+v x\zeta)^{1/x-k}
+     =\exp\!\left((1-kx)\,\frac{\log(1+v x\zeta)}x\right).
+\]
+Choose $N$ so that $|v x\zeta|\le1/2$ and remove the singularity by
+the series for the logarithm. The same procedure applies with
+coefficient $-1$ and $k=0$ to the open-loop power. In
+\eqref{eq:omegaroot} the quantity $(1-\omega_j)/x$ has a nonzero
+limit for each fixed deletion index, by the exponential series with
+$1/L=x/(1-kx)$. Increase $N$ to separate all indices and conjugates.
+
+The bound near $z=0$ in the proof of \Prop{prop:sufficient}\,(1)
+is effective and uniform for these integers, using bounds on
+$|\mu_n|$ and $\prod_j\real\xi_j$. At infinity a common small
+disk about $\zeta=0$ gives uniform quadratic remainders as above.
+For the intermediate frequency intervals all denominators in
+$1/F_n$ as expressed by \eqref{eq:two} and \eqref{eq:finitechange}
+stay away from zero for small $x$, since they do so at $x=0$.
+Subdivision on those compact intervals, together with decreasing
+$1/N$, therefore certifies the needed $L^1$ error after subtraction
+in \eqref{eq:invert}, and the error in the first derivative at zero.
+The enumeration succeeds by \eqref{eq:cstar}, and this last search
+terminates by the uniform bounds just given.
+
+\subsection{Excluding all prices below a proposed lower bound}
+
+Fix a rational $0<L<c_*$, and try rational $0<s<1/4$ in parallel.
+We use $M_s,Q_s,K_s$ of \sect{sec:compact}. Our candidate data
+are an infinite sequence of groups as in the proof of
+\Prop{prop:necessary}, a number $T'\in[0,M_s]$, and real numbers
+$h_j$ with $|h_j|\le M_s(2/s)^j$, $j\ge0$. A group has one real
+entry or two conjugate entries, possibly zero. Impose the closed
+constraints
+\begin{equation}\label{eq:tests0}
+ \real\lambda\ge s|\lambda|^2,\quad
+ |\lambda|\le\min(1/s,Q_s/j)\ \text{in group }j\ge1,\quad
+ T_m:=\sum_{\text{first }m\text{ groups}}\real\lambda\le T'
+\end{equation}
+and nonincreasing group moduli. The underlying product of compact
+boxes and finite sets of types is compact. Use
+\begin{align}
+ P(\zeta)&=\lim_{m\to\infty}P_m(\zeta),\qquad
+ P_m(\zeta)=\ee^{(T'-T_m)\zeta}
+      \prod_{\text{first }m\text{ groups}}(1+\lambda\zeta),
+                                               \label{eq:computep}\\
+ h(t)&=\sum_{j\ge0} h_j t^j/j! .\notag
+\end{align}
+For $|\zeta|\le D$ and $DQ_s/(m+1)\le1/2$, \eqref{eq:logtail}
+gives $P=P_m\exp E_m$ with $|E_m|\le4D^2Q_s^2/m$. This expression
+is valid even at zeros of $P_m$, by taking logarithms only in the
+tail. A prefix bound is
+$|P_m|\le\exp(DM_s+D^2M_s/(2s))$, using
+$|1+w|\le\exp(\real w+|w|^2/2)$ and grouping conjugates.
+Thus the first $m$ groups and the additional scalar $T'$ suffice
+for this approximation. We allow $T'>\lim_m T_m$ because the real parts lost in the
+limit contribute to the exponential factor in $P$.
+
+We impose three families of tests at $x=0$. The same expressions
+will also be used at $x=1/n$.
+\begin{align}
+  \left(1-\sum_{j\ge0}h_j\zeta^{j+1}\right)P(\zeta)
+     &=\left(1-\frac{x\zeta}{1-sx}\right)^{1/x},
+                  &&\text{as series at }\zeta=0,\label{eq:tests1}\\
+ K_s|1+\zeta|^2|P(\zeta)|
+     &\ge\left|1+\frac{x(\zeta+s/2)}{1-sx}\right|^{1/x},
+                  &&\real\zeta\ge0,\label{eq:tests2}\\
+ |R_h(t,0;u)|&\le M_s\exp\!\left(\frac{L\off(t,0)}{1-sL}\right),
+                  &&t\ge0,\ 0\le u\le1 .\label{eq:tests3}
+\end{align}
+At $x=0$ the right sides of \eqref{eq:tests1} and \eqref{eq:tests2}
+extend continuously to $\ee^{-\zeta}$ and $\ee^{\real\zeta+s/2}$. It suffices to test each coefficient, each rational complex point
+in the indicated half-plane, and each rational time with each
+piecewise constant control having rational values and breakpoints. Indeed, these are closed tests, and the general bounds follow by
+continuity and $L^1$ approximation on each fixed time interval in
+\eqref{eq:ordered}. The factorial bound there uses
+only a local bound on $h$, available from its Taylor series even
+before \eqref{eq:tests3} has been checked.
+
+Suppose $c_n<L$. By \eqref{eq:slack} we can choose a row and a
+norm feasible at price $L$. Write the eigenvalues of $B$ as
+$-\ell_{nj}$, counting multiplicities. At $x=1/n$ we take
+\[
+ \lambda_{nj}=\frac{\ell_{nj}}{1+s\ell_{nj}},\qquad
+ T'=\sum_{j=1}^n\real\lambda_{nj},\qquad
+ h_j=h_{n,s}^{(j)}(0)\quad(j\ge0).
+\]
+Thus the $\lambda_{nj}$ are the \emph{negatives} of the eigenvalues
+of $B_s$. We arrange the real singletons and conjugate pairs in
+nonincreasing order of modulus and append zero singletons.
+By \eqref{eq:disks} and \eqref{eq:countfinite} these groups satisfy
+\eqref{eq:tests0}, and \eqref{eq:deriv} bounds the $h_j$.
+Once the prefix contains all $n$ entries, $T_m=T'$ and
+$P=P_m=P_{n,s}$. Since $\norm{B_s}\le2/s$ by the resolvent bound in
+\sect{sec:compact}, for $|\zeta|<s/2$ we have
+\[
+  \sum_{j\ge0} h_j\zeta^{j+1}
+       =\zeta k_s(I-\zeta B_s)^{-1}b_s .
+\]
+Hence \eqref{eq:quotient} gives \eqref{eq:tests1} as a power series
+at zero. Test \eqref{eq:tests2} follows from \eqref{eq:half}.
+For the response in \eqref{eq:resresponse}, the product estimate
+\eqref{eq:regularflow} at price $L$ gives \eqref{eq:regularR},
+which is exactly \eqref{eq:tests3}.
+
+Conversely a solution at $x=0$ gives $|h|\le M_s$ by $u=0$.
+The function $f=\ee^\zeta P$ has \eqref{eq:profile} with
+$a=1+T'-\lim T_m$. The series in \eqref{eq:tests1} converges for
+$|\zeta|<s/2$. Termwise Laplace integration for sufficiently large
+real $z=1/\zeta$, followed by analytic continuation, gives
+\eqref{eq:transform}. Equation~\eqref{eq:tests2} gives
+\eqref{eq:type}. Thus $(f,h)\in\Adm$ and by \Thm{th:formula} and
+\eqref{eq:tests3},
+\[
+                           c_*\le L/(1-sL).
+\]
+This is impossible for sufficiently small $s$.
+
+\paragraph{Finite exclusion and termination.}
+We subdivide closed boxes for finite prefixes, keeping all possible
+group types. We discard a box only when we certify a strict violation
+throughout that box.
+To evaluate \eqref{eq:tests1} use Cauchy estimates on the error in
+\eqref{eq:computep} for each requested coefficient. For
+\eqref{eq:tests3} approximate the kernel by its Taylor polynomial
+on the given time interval and truncate the ordered integrals.
+With piecewise constant inputs these polynomial integrals are
+computable by successive elementary integrations. The error bounds
+for \eqref{eq:computep} need only hold for extensions satisfying
+\eqref{eq:tests0}.
+
+We search for a finite cover by excluded boxes. As we increase
+the prefix lengths, the number of tests and the working precision,
+we also decrease the box widths. To see why the search succeeds
+at $x=0$ for sufficiently small $s$, consider any point of the
+compact product space. A violation of any prefix condition persists on a neighborhood. At a point satisfying
+all prefix conditions, a strict failure of another test is detected
+on a neighborhood by fixing a sufficiently long truncation, then
+refining its finite arguments and arithmetic. Since there is no compatible point for these $s$, the resulting
+open cover has a finite subcover. Each strict exclusion persists for
+$0\le x\le1/N$ for sufficiently large $N$. The finitely many right
+sides needed there have effective removable extensions by the
+logarithm expansion used for the upper bound. Enumerating $N$ and
+rechecking the strict margins yields $c_n\ge L$ for all $n\ge N$.
+
+Finally, we interleave the two searches for all rational $0<L<U<1$
+with $1/L-1/U<\eps$. Some pair satisfies $L<c_*<U$, so the search
+terminates. For any certified pair we use the larger of the two
+starting indices. By convergence, the interval $[1/U,1/L]$ also
+contains $C_*$. This proves the remaining assertion of \Thm{th:main}. The procedure requires only strict separations and need not
+decide whether a given rational equals $c_*$.
+

@@ -1,0 +1,163 @@
+\section{Damping the response on the entire half-line}\label{sec:damping}
+
+The counting law describes how the poles of $(f,h)\in\Adm$
+accumulate at zero. To recover finite systems we also need control
+of the kernel for large times, and $h$ may fail to decay.
+Multiplication by $\ee^{-\eps t}$ would give decay without increasing
+any $S_h(l)$. In the reciprocal variable, however, this amounts to
+replacing $\zeta$ by $\zeta/(1+\eps\zeta)$, and the resulting
+function need no longer be entire. We approximate the substitution
+by moving finitely many poles and inserting small real ones. The first two terms of a logarithmic expansion
+determine the inserted poles.
+
+\begin{definition}\label{def:regular}
+Let $\Reg$ consist of products $f$ as in \eqref{eq:profile} with
+$a>1$ for which, for some $\beta\ge0$ and $K<\infty$,
+\begin{equation}\label{eq:reg}
+ rN_f(r)\longrightarrow 2\beta/\pi,\quad
+ a+\beta>2,\qquad
+ |1/f(\zeta)|\le K(1+|\zeta|)^{-2}\quad(\real\zeta\ge0).
+\end{equation}
+Here the count is taken as $r\downarrow0$. Write $h_f$ for the
+kernel given by \Lem{lem:inverse}.
+\end{definition}
+
+The strict margins in \eqref{eq:reg} come from a dilation by $R>1$.
+We keep track of $R$ to recover the original cost.
+\begin{lemma}\label{lem:damping}
+Given $(f,h)\in\Adm$ with parameters $a,\beta$ in \eqref{eq:count},
+and $R>1$, there are $f_\eps\in\Reg$ for all sufficiently small
+$\eps>0$ such that
+\begin{align}
+ f_\eps(\zeta)&\longrightarrow f(R\zeta)
+       \quad\text{locally uniformly},&
+ a_\eps&\longrightarrow Ra,\qquad \beta_\eps=R\beta ,
+       \label{eq:dampfunc}\\
+ \sup_{t\ge0}|h_{f_\eps}(t)-\ee^{-\eps t}Rh(Rt)|&\longrightarrow0,
+   & \limsup_{\eps\downarrow0}\cost(h_{f_\eps})&\le R\cost(h).
+       \label{eq:dampkernel}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+In the proof we use $f,h$ for the dilated functions $f(R\zeta)$,
+$Rh(Rt)$, and $a,\beta,\lambda_j$ for the corresponding dilated
+parameters. Thus $a>1$, $a+\beta>2$, and by \eqref{eq:type},
+\[
+       |1/f(\zeta)|\le C(1+|\zeta|)^2\ee^{-2R\real\zeta}
+                                  \qquad(\real\zeta\ge0).
+\]
+Constants denoted by $C$ in this proof may depend on the original
+pair and $R$. We construct the product, bound the error in logarithms,
+and then estimate the Fourier integral.
+
+\par\noindent\textbf{Step 1. A finite modification.}
+Put $r=\eps^{4/5}$. Call the $L$ indices with $|\lambda_j|\ge r$
+large and the others small. Write $d$ for the sum of the real parts
+over the small indices. By \Prop{prop:count},
+$L=O(r^{-1})$ and $\sum_{\rm small}|\lambda_j|^2=O(r)$, the latter
+by summation on dyadic intervals. Choose
+\begin{align}
+ k&=\lceil r^{-1}\rceil,\quad k\ell^2=2\eps(a+d)-L\eps^2,
+        \quad \ell>0,\qquad a_\eps=a-L\eps-k\ell , \label{eq:insert}\\
+ f_\eps(\zeta)&=\ee^{a_\eps\zeta}(1+\ell\zeta)^k
+      \prod_{\rm large}(1+(\lambda_j+\eps)\zeta)
+      \prod_{\rm small}(1+\lambda_j\zeta).\notag
+\end{align}
+Since $L\eps\to0$ and $a>1$, the right side of the equation
+for $k\ell^2$ is positive for sufficiently small $\eps$.
+We have $\ell\asymp\eps^{9/10}$ and $a_\eps\to a$. Only finitely
+many factors change for each $\eps$, so the count coefficient stays
+equal to the dilated $\beta$. Increasing a real part by $\eps$
+increases $|1+\lambda_j\zeta|^2$ by
+$2\eps(\real\zeta+\real\lambda_j|\zeta|^2)+\eps^2|\zeta|^2$.
+Therefore
+\begin{equation}\label{eq:dampbound}
+ |1/f_\eps(\zeta)|\le C(1+|\zeta|)^2
+     \ee^{-(2R-a+a_\eps)\real\zeta}(1+\ell^2|\zeta|^2)^{-k/2}
+                  \qquad(\real\zeta\ge0).
+\end{equation}
+In particular $f_\eps\in\Reg$. For local convergence on the entire
+plane, group conjugate factors in the two products. On each fixed
+disk the sum of the changes in the large groups is $O(L\eps)$,
+and the sum of the deviations from one of all original groups is
+bounded. A telescoping sum gives convergence of the products there,
+since also $k\ell\to0$. This proves \eqref{eq:dampfunc}.
+
+\par\noindent\textbf{Step 2. Matching two coefficients.}
+Put $Y=\eps^{-101/200}$, $w=\zeta/(1+\eps\zeta)$. For
+$|\zeta|\le Y$ in the closed right half-plane we compare
+$f_\eps(\zeta)$ and $f(w)$. In $f(w)$ each large factor becomes
+$(1+(\lambda_j+\eps)\zeta)/(1+\eps\zeta)$. We divide both products by the common large numerators and
+by the small factors evaluated at $\zeta$. We take the logarithms
+of the remaining factors with value zero at the origin. The change in
+the logarithms of the small factors is
+\[
+ \sum_{\rm small}\big[\log(1+\lambda_j w)-\log(1+\lambda_j\zeta)\big]
+ =-d\eps\zeta^2+O\big((\eps^2+\eps r)|\zeta|^3\big).
+\]
+Indeed the linear terms contribute $-d\eps\zeta^2/(1+\eps\zeta)$.
+After subtraction of the linear term the derivative on the segment
+from $\zeta$ to $w$ is bounded by $C|\lambda_j|^2|\zeta|$, since
+$rY\to0$. The segment has length at most $\eps|\zeta|^2$.
+
+Thus the remaining logarithm for $f(w)$ is
+\[
+ (a-L\eps)\zeta+
+  (-a\eps+L\eps^2/2-d\eps)\zeta^2
+  +O\big((\eps^2+L\eps^3+\eps r)|\zeta|^3\big).
+\]
+For $f_\eps$ it is $a_\eps\zeta+k\log(1+\ell\zeta)$.
+By \eqref{eq:insert} the linear and quadratic terms agree.
+The remainder in the expansion of $k\log(1+\ell\zeta)$ is
+$O(k\ell^3|\zeta|^3)$. Consequently
+\begin{equation}\label{eq:match}
+ \left|\log\frac{f_\eps(\zeta)}{f(w)}\right|
+             \le C\eps^{9/5}|\zeta|^3\le C\eps^{57/200}.
+\end{equation}
+
+\par\noindent\textbf{Step 3. The two frequency ranges.}
+Write $S_\eps(z)=1/f_\eps(1/z)$ and
+$S^0_\eps(z)=1/f(1/(z+\eps))$.
+For $|y|\ge Y^{-1}$ we obtain from \eqref{eq:match}
+\[
+ |S_\eps(\ii y)-S^0_\eps(\ii y)|
+       \le C\eps^{9/5}|y|^{-3}|S^0_\eps(\ii y)|.
+\]
+The function $1-S^0_\eps(\ii y)$ is the Fourier transform of
+$\ee^{-\eps t}h(t)$ extended by zero to negative times. Its $L^2$
+norm is at most $C\eps^{-1/2}$ by Plancherel's identity. We write $S^0_\eps=1-(1-S^0_\eps)$, integrate the term with
+the constant directly and apply Cauchy--Schwarz to the other term.
+The integral of the absolute difference on this range is at most
+\[
+       C\eps^{9/5}(Y^2+Y^{5/2}\eps^{-1/2})=O(\eps^{3/80}).
+\]
+
+On $0<|y|<Y^{-1}$, $\real(1/(\eps+\ii y))\ge\eps Y^2/2$,
+so $|S^0_\eps(\ii y)|\le C\eps^{-2}\ee^{-R\eps Y^2}$.
+In \eqref{eq:dampbound}, $(1+v)^2(1+\ell^2v^2)^{-k/2}$ is
+decreasing for $v\ge Y$ when $\eps$ is small, since
+$k\ell^2Y^2/(1+\ell^2Y^2)\to\infty$.
+At $Y$ it is at most $CY^2\ee^{-c_0\eps Y^2}$ for some $c_0>0$,
+as $\ell Y\to0$. Since $\eps Y^2=\eps^{-1/100}$, both integrals
+on this range tend to zero.
+
+The coefficients of $1/z$ at infinity agree by \eqref{eq:insert}.
+Restoring the original notation for $h$, put
+\[
+ g_\eps(t)=\ee^{-\eps t}Rh(Rt),\qquad S^0_\eps=1-\Lap g_\eps .
+\]
+For fixed $\eps>0$ this transform is bounded on $\Hp$. By
+\Lem{lem:inverse}, uniqueness of the Laplace transform and the two
+integral estimates, $\norm{h_{f_\eps}-g_\eps}_\infty\to0$.
+In the time domain we have the uniform bounds
+\[
+ \norm{g_\eps}_\infty\le R\norm h_\infty,\qquad
+ S_{g_\eps}(l)\le S_{Rh(R\,\cdot)}(l).
+\]
+For each fixed integer $l\ge1$, \eqref{eq:Scontinuous} therefore
+gives $\limsup_{\eps\downarrow0}S_{h_{f_\eps}}(l)
+\le S_{Rh(R\,\cdot)}(l)$. Taking the infimum over $l$ in
+\eqref{eq:costinf} and applying \Lem{lem:cost} proves
+\eqref{eq:dampkernel}.
+\end{proof}

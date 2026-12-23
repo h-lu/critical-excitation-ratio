@@ -1,0 +1,4 @@
+price 34/25 coordinate bound [1251.44688 +/- 3.52e-6]
+directions 63 positive terms 255
+target [0.000557147616000 +/- 2.47e-16] l1 remainder [1.9213550e-14 +/- 1.01e-22] positive gap [0.000557147592 +/- 4.46e-14]
+PASS support contradiction for every n >= 5

@@ -1,0 +1,4 @@
+PASS cubic modal basis, interruption matrix, two traces and Pascal conjugation
+PASS quartic modal basis, Pascal polynomial, cubic graph and coefficient inequality
+PASS symbolic reduced determinants agree with all 495 degree-four coefficients
+PASS five-coordinate transport and derivative inequality

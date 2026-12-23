@@ -1,0 +1,409 @@
+\section{A lower bound from repeated resolvents}\label{app:det}
+
+We prove the lower bound $c_n\ge1689/5000$ for $n\ge7$.
+A product of $h$ identical full-transmission resolvents and one
+interruption gives a determinant inequality of order $h$, independent
+of $n$. Two such inequalities suffice at $n=7$. At $n=8$ we also
+prove the sharper bound needed for \eqref{eq:doubling}. For the
+uniform estimate over $n\ge8$, we bound the entries of eleven small
+matrices by subdividing a single rectangle in two variables.
+All signs in this appendix can be verified by rational arithmetic.
+
+Suppose to the contrary that $c_n<c=1689/5000$. Fix a row $k$
+and a norm satisfying \eqref{eq:feasible} at $c$, with
+$A=J+dI$, $d=1/n$, $B=A-ek$. Write
+\begin{equation}\label{eq:PolyP}
+ \begin{aligned}
+ P(y)&=\det(I-yB)=\prod_\nu(1+a_\nu y+b_\nu y^2),\qquad
+                                     a_\nu,b_\nu\ge0,\\
+ F(y)&=\frac{P(y)}{(1-dy)^n}
+      =1+y k(I-yA)^{-1}e=\sum_{j\ge0}f_j y^j .
+ \end{aligned}
+\end{equation}
+Indeed $\ab B\le0$, so the real linear and conjugate quadratic
+factors have these signs, with $b_\nu=0$ allowed. In particular
+$f_j=kA^{j-1}e$ for $j\ge1$.
+
+\subsection{Reduction to a small determinant}
+
+Take $h\ge1$ integral, $0<r<n$, $t>0$, $L>\ee^{ct}$, and put
+\[
+          M=I-rA,\qquad M_B=I-rB,\qquad E=\ee^{tA}/L .
+\]
+We have $\|M_B^{-1}\|\le1$ by resolvent integration and $\|E\|<1$.
+Thus $\det(M_B^h+E)>0$, since $\det M_B>0$ and
+$I+\theta M_B^{-h}E$ is invertible for $0\le\theta\le1$.
+Also $\det(M^h+E)>0$ by the spectrum of $A$. To evaluate the
+ratio define, for $0\le l\le2h-2$,
+\begin{equation}\label{eq:gsmall}
+       g_l(z)=r\left(\frac{(1-rz)^l}{(1-rz)^h+\ee^{tz}/L}
+                   -\ind_{l\ge h}(1-rz)^{l-h}\right).
+\end{equation}
+The subtracted term is taken to be zero if $l<h$.
+
+\begin{lemma}\label{lem:det}
+The $h\times h$ matrix $U$ with entries
+$U_{ij}=\ind_{i=j}+k g_{h-1+j-i}(A)e$ satisfies
+\begin{equation}\label{eq:smallU}
+       \det U=\frac{\det(M_B^h+E)}{\det(M^h+E)}>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $h$ columns $x_1,\ldots,x_h$ define the map
+$\mathcal T_M$ with outputs $v_j=Mx_j-x_{j-1}$ and $x_0=-E x_h$.
+Backward elimination gives
+\[
+         x_i=M^{h-i}(M^h+E)^{-1}\sum_{j=1}^h M^{j-1}v_j
+                             -\sum_{j>i}M^{j-i-1}v_j .
+\]
+Eliminating the first $h-1$ columns by the equations with $j>1$
+leaves the coefficient $M^h+E$. The sign introduced by elimination is independent of $E$ and is
+positive, as we see by taking $E=0$. This calculation also applies to $M_B$
+without any commutation assumption on $M_B,E$.
+The difference $\mathcal T_{M_B}-\mathcal T_M$ adds $re k x_j$
+to each output. The determinant identity $\det(I+XY)=\det(I+YX)$
+reduces the ratio to the map with entries $\ind_{i=j}$ plus the
+response $k x_i$ to the input $v_j=r e$, other inputs zero.
+Since $M$ commutes with $E$, these entries agree with those
+of $U$ by \eqref{eq:gsmall}.
+\end{proof}
+
+\subsection{Individual estimates in orders seven and eight}
+
+The sign in \eqref{eq:smallU} can be tested simultaneously for
+all coefficients of $P$ in a fixed dimension. The size of this
+calculation depends on the degree in those coefficients.
+
+\paragraph{Order seven.}
+
+At $d=1/7$ we use \eqref{eq:smallU} twice, with $L=q'\ee^{dt}$ and
+\[
+       (h,r,t,q')=(1,3.7,15,18.62),\qquad(2,1.2,10,7.025).
+\]
+In both cases $q'>\ee^{(c-d)t}$ by the degree-$29$ exponential
+sum plus a geometric bound on its tail. Denote the determinants
+by $D_1,D_2$. Let $P_i=[y^i]P(y)$, with $P_0=1$. By
+\eqref{eq:PolyP},
+\[
+       1+k(wI-A)^{-1}e
+                =\frac{\sum_{i=0}^7 P_i w^{7-i}}{(w-d)^7}.
+\]
+Multiplying by $g_l(w)$ and taking residues at $d$ expresses
+$k g_l(A)e$ as a linear form in the $P_i$ with coefficients
+\[
+                         [z^6](d+z)^{7-i}g_l(d+z).
+\]
+This also follows by expanding the resolvent of the Jordan block.
+All these numbers are rational, since the exponential term in the
+denominator becomes $\ee^{tz}/q'$. Multiply the identity term in
+$U$ by $P_0$ to homogenize. Then
+\begin{equation}\label{eq:seven}
+        D_2+\frac{37}{1000}P(5/2)D_1
+                           =\sum_{i,j=0}^7 b_{ij}P_iP_j,\qquad b_{ij}=b_{ji}.
+\end{equation}
+The $36$ upper triangular coefficients obtained by degree-six
+series division and symmetrization satisfy
+$\max b_{ij}=b_{00}<-0.056$. The exact calculation in
+\texttt{checks/seven.py} also evaluates the original two
+seven-dimensional determinant ratios at the $36$ interpolation
+nodes $(P_1,\ldots,P_7)\in\{p\in\mathbb Z_{\ge0}^{7}:\norm p_1\le2\}$.
+These determine
+the quadratic polynomial by first and second differences and give
+the same coefficients. Since $P_i\ge0$ and $P_0=1$,
+\eqref{eq:seven} contradicts \Lem{lem:det}.
+
+\paragraph{Order eight.}
+Here we prove
+\begin{equation}\label{eq:eight}
+                          c_8\ge17/50 .
+\end{equation}
+If $c_8<17/50$, a feasible pair exists at price $17/50$.
+For this pair we use $d=1/8$ and $L=q'\ee^{dt}$ in \Lem{lem:det}. The following
+array gives the five tests and their positive weights.
+\[
+\begin{array}{c|rrrrr}
+  j & h_j & r & t & q' & \omega_j\\
+  \hline
+  1&1&1.9&12&13.198&8\\
+  2&1&3.5&15&25.154&3\\
+  3&2&1.15&10&8.585&20\\
+  4&4&0.625&19&59.442&31\\
+  5&4&0.725&8&5.585&85
+\end{array}
+\]
+In each test $x=(17/50-d)t$ satisfies
+$\sum_{i=0}^{29}x^i/i!+x^{30}/(30!(1-x/31))<q'$.
+Let $D_j$ now denote the determinant ratio for test $j$.
+The feedback entries $k_{l+1}$, $0\le l\le7$, are
+\[
+      k_{l+1}=[z^l]\sum_{i=0}^8 P_i (d+z)^{8-i}
+\]
+by the characteristic polynomial in companion form. They are
+affine in $p=(P_1,\ldots,P_8)$ with $P_0=1$. It follows from
+\eqref{eq:smallU} that $D_j$ has degree at most $h_j$ in $p$.
+Thus the polynomial
+\[
+              G(p)=\sum_{j=1}^5 \omega_j P(12/5)^{4-h_j}D_j
+\]
+has degree at most four, and must be positive at a feasible row.
+
+All $495=\binom{12}{4}$ coefficients of $G$ in the ordinary monomial
+basis are less than $-4$. For the exact test, evaluate the original
+eight-dimensional ratios \eqref{eq:smallU} at each nonnegative integer
+vector $p$ with $|p|_1\le4$. Here $E=\ee^{tJ}/q'$ is rational.
+The determinant identity is algebraic at all evaluation points,
+irrespective of feasibility. The multivariate Newton formula is
+\[
+ G(p)=\sum_{|\alpha|_1\le4}
+     \left(\sum_{0\le b\le\alpha}
+        (-1)^{|\alpha-b|_1}\binom{\alpha}{b}G(b)\right)
+                     \prod_{l=1}^8\binom{p_l}{\alpha_l} ,
+\]
+where the inner binomial is a product over coordinates. It follows
+by taking forward differences in the binomial basis. Expanding those
+products and checking the signs gives the stated bound in
+\texttt{checks/small\_bounds.py}. As a check, \texttt{checks/identities.py}
+expands the reduced determinants of orders $1,2,4$ in the rational
+polynomial ring. It evaluates \eqref{eq:gsmall} directly at the
+Jordan block, using a finite geometric series for the inverse
+after dividing by the diagonal entry. All $495$ coefficients agree.
+Since every $P_i$ is nonnegative for a feasible row, this proves
+\eqref{eq:eight}.
+
+\subsection{Two parameters for all orders from eight onward}\label{sec:all8}
+
+We return to the price $c=1689/5000$ and take $n\ge8$ for the
+rest of this appendix. To avoid interpolation in $n$ variables, we factor out the
+exponential contribution in \eqref{eq:PolyP} and write
+\[
+   F(y)=\ee^y Q(y),\qquad
+   Q(y)=\sum_{i\ge0}Q_i y^i
+       =P(y)\exp\!\left(\sum_{j\ge2}d^{j-1}y^j/j\right),\qquad
+   p=Q_1,\quad q=Q_2 .
+\]
+Here $q$ is local to this calculation. All coefficients are
+nonnegative, $Q_0=1$, $p=\sum a_\nu$, $q\ge\sum b_\nu+d/2$.
+Differentiation of the product in \eqref{eq:PolyP} gives
+$P'\le(p+2y\sum b_\nu)P$ coefficientwise. Consequently, with
+$d_0=\min(2q,1/8)\ge d$,
+\begin{equation}\label{eq:recQ}
+       i Q_i\le p Q_{i-1}+2q Q_{i-2}
+                    +\sum_{j=3}^i d_0^{j-1}Q_{i-j}\qquad(i\ge3).
+\end{equation}
+
+\paragraph{A complex evaluation.}
+Put $\Sigma=1/F$ and $M_0=1+1/(1-c)$. Since $c<1$, we may use the resolvent transformation of
+\sect{sec:compact} at step one. The difference of the two resolvents has norm at most
+$M_0$, and the transformed full-transmission semigroup is
+nonexpanding. As in \eqref{eq:quotient}, for $\real y>1$,
+\[
+         |\Sigma(y)/\Sigma(1)|
+                     \le1+M_0 |y-1|^2/\real(y-1).
+\]
+On $\real y=3/2$ the right side equals $2M_0|y-3/2+\delta|^2$,
+where $\delta=(1/4+1/(2M_0))^{1/2}<0.7$. Divide the quotient
+by $2M_0(y-3/2+\delta)^2$ and by $((y-n)/(y+n-3))^n$.
+As in \Lem{lem:remove}, the resulting bounded rational function has
+modulus at most one in $\real y\ge3/2$. Hence
+\begin{equation}\label{eq:complexP}
+           |P(y)|\ge\frac{P(1)|1+(y-3)d|^n}
+                    {(1-d)^n\,2M_0|y-3/2+\delta|^2}.
+\end{equation}
+
+At $y=16+10\ii$ we have
+$2M_0(15.2^2+100)<\ee^{7.42}$ and $y^2=156+320\ii$.
+For $b\ge0$,
+\[
+        |1+b y^2|^2=1+312b+356^2 b^2\le\ee^{392b}.
+\]
+Indeed subtracting the left side from the cubic Taylor sum and
+dividing by $b$ gives a quadratic with positive leading coefficient
+and negative discriminant. Thus $|1+a y+b y^2|\le\ee^{196b+19a}$
+for $a,b\ge0$. By \eqref{eq:complexP}, $P(1)\ge1$ and
+$-n\log(1-d)\ge1$,
+\begin{equation}\label{eq:growth}
+   19p+196q\ge \frac{\log(1+26d+269d^2)}{2d}-6.42+98d\ge6.58 .
+\end{equation}
+The derivative of $\log(1+26d+269d^2)-26d+196d^2$ has
+numerator $254d+3198d^2+105448d^3$ over $1+26d+269d^2$.
+
+\paragraph{Seven rank-one tests.}
+For $0<r<1/c$ put $R=(I-rA)^{-1}$, $S=(I-rB)^{-1}$.
+Then $R-S=r R e k R/F(r)$. The absolute trace of a rank-one matrix
+is at most its operator norm, so for $x\ge0$,
+\begin{align}
+ \frac{\sum_{l\ge0}f_l r^l T(l)}{F(r)}
+       &=\tr((R-S)\ee^{rxA})\le(1+1/(1-rc))\ee^{rcx},
+       & T(l)&=\sum_{j=0}^{l-1}(l-j)x^j/j! .\label{eq:rank}
+\end{align}
+To obtain the equality, expand $r k R^2\ee^{rxA} e$ and use
+$f_l=k A^{l-1}e$ for $l\ge1$. The series converge because $rd<1$.
+We use the following seven parameter pairs.
+\[
+   (r,x)=(0.7,8),(0.85,7.5),(1,6),(1.25,6),(1.5,6),(1.75,6),(2,6).
+\]
+For $0\le z\le50$ we bound $\ee^z$ above by
+\[
+ E^+(z)=\sum_{j=0}^{159}\frac{z^j}{j!}
+            +\frac{z^{160}}{160!(1-z/161)} .
+\]
+The second term bounds the tail by a geometric series. For each
+pair we use the rational numbers
+\[
+ K=\left(1+\frac1{1-rc}\right)E^+(rcx),\qquad
+ V_i=\frac1{E^+(r)}\sum_{j=0}^{34}\frac{r^j}{j!}T(i+j)
+                 \quad(i\ge0).
+\]
+Thus $K$ bounds the right side of \eqref{eq:rank} from above.
+On multiplying \eqref{eq:rank} by $F(r)\ee^{-r}$ and expanding
+$F=\ee^y Q$, the coefficient of $r^iQ_i$ on the left is
+$\ee^{-r}\sum_{j\ge0}r^j T(i+j)/j!$. Truncating the nonnegative
+numerator and replacing its denominator $\ee^r$ by $E^+(r)$
+gives the lower bound $V_i$. Since all $Q_i\ge0$, we obtain
+$\sum_i r^i(V_i-K)Q_i\le0$.
+In every test $V_0<K<V_3$ and the $V_i$ increase. Moving the
+constant term to the right, dropping the positive coefficients
+beyond $i=10$, dividing by $K-V_0$ and rounding down yield
+\begin{equation}\label{eq:rankineq}
+        \sum_{i=1}^{10}c_i Q_i\le1,\qquad
+        c_i=S_0^{-1}\left\lfloor
+           S_0\,\frac{r^i(V_i-K)}{K-V_0}\right\rfloor ,
+                  \qquad S_0=10^{44}.
+\end{equation}
+The coefficients are positive for $i\ge3$. In the first test
+$c_1>1/5$, $c_2>7/5$, so $p+7q\le5$. In the third
+$c_1>0$, $c_2>8/3$. The search therefore starts with
+$0\le p\le5,\ 0\le q\le3/8$.
+
+
+\subsection{Uniform Taylor bounds and the finite subdivision}\label{sec:sub8}
+
+We use the parameters of Table~\ref{tab:det} in \eqref{eq:gsmall}.
+Here $L$ is $E^+(ct)$ rounded upward to a multiple of $10^{-5}$.
+On $|z|\le1/5$ each row satisfies
+\[
+      b=(1-r/5)^h-\ee^{t/5}/L>0,\qquad
+      |g_l(z)|\le r(1+r/5)^{2h-2}(1+1/b)<200 .
+\]
+The bounds follow by rational comparison using $E^+(t/5)$.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Test & $h$ & $r$ & $t$ & $L$\\
+\midrule
+1 & 4 & 0.31 & 6.3 & 8.39923\\
+2 & 3 & 0.65 & 8 & 14.91549\\
+3 & 5 & 0.50 & 9 & 20.90943\\
+4 & 3 & 0.70 & 9 & 20.90943\\
+5 & 6 & 0.22 & 6.5 & 8.98629\\
+6 & 8 & 0.22 & 6.5 & 8.98629\\
+7 & 11 & 0.16 & 6.5 & 8.98629\\
+8 & 12 & 0.26 & 8 & 14.91549\\
+9 & 14 & 0.13 & 6.5 & 8.98629\\
+10 & 14 & 0.23 & 8.3 & 16.50627\\
+11 & 8 & 0.34 & 9 & 20.90943\\
+\bottomrule
+\end{tabular}
+\caption{Parameters for the determinants in \eqref{eq:smallU}.}
+\label{tab:det}
+\end{table}
+
+Since $d\le1/8$, the series for $g_l(A)$ converges. This follows,
+for example, by expanding the finitely many derivatives at $d$
+for a Jordan block. Put $N=280$. We approximate $k g_l(A)e$ by
+\begin{equation}\label{eq:convolution}
+        \sum_{j=1}^{N}[z^{j-1}]g_l(z)\,f_j,\qquad
+                       f_j=\sum_{i=0}^j Q_i/(j-i)! .
+\end{equation}
+Since $P(7)\le\exp(7p+49q)\le\ee^{35}$ and $-\log(1-7d)/d$
+is increasing, $F(7)\le B_0=8^8\ee^{35}$. The absolute tail in
+\eqref{eq:convolution} is at most $200 B_0(5/7)^N<10^{-14}$ by
+Cauchy's estimate and nonnegativity of the $f_j$.
+Write the entries as
+\begin{equation}\label{eq:matrixX}
+         U=\sum_{i=0}^N X_i U_i+\mathcal E,\qquad
+         X_i=5^i Q_i,\qquad |\mathcal E_{jk}|\le10^{-12}.
+\end{equation}
+Here $U_0$ includes the identity, and $U_i$ uses the coefficient
+of $Q_i$ from \eqref{eq:convolution} divided by $5^i$, with the
+rounding convention below.
+
+\paragraph{Integer arithmetic.}
+In \texttt{checks/resolvent.py} write $L=u/v$ and substitute
+$100z$ into \eqref{eq:gsmall}. For
+$D(z)=u(1-100rz)^h+v\ee^{100tz}$, the integers
+$I_j=(u+v)^{j+1}(1/D)^{(j)}(0)$ satisfy
+\[
+   I_0=1,\qquad
+   I_j=-\sum_{i=1}^j\binom ji D^{(i)}(0)(u+v)^{i-1}I_{j-i}.
+\]
+Successive multiplication by $1-100rz$ gives all numerators.
+After undoing the substitution we round the coefficients of the
+fraction and the subtracted polynomial down separately to multiples
+of $1/S_0$. The absolute error per coefficient is at most $2/S_0$.
+For the convolution we use $N!$ as a common denominator and round
+each scaled matrix entry down once more.
+The error per entry of $U_i$ is at most $(2\ee+1)/S_0$ by
+summing the reciprocal factorials. Since
+$\sum_{i=0}^N X_i\le Q(5)\le B_0$, the resulting error is
+less than $10^{-13}$, included in \eqref{eq:matrixX}.
+
+\paragraph{Bounding a box.}
+We discard a closed $(p,q)$ box if it strictly violates
+\eqref{eq:growth} or \eqref{eq:rankineq}. To test the latter,
+we minimize $c_1p+c_2q$ over the box using the signs of the
+coefficients. If the minimum is at most one, the remaining slack
+divided by $c_i>0$ bounds $Q_i$ for $3\le i\le10$. We also apply
+\eqref{eq:recQ} in ascending order, using upper endpoints and
+rounding upward to multiples of $1/S_0$ for $X_i$. When both
+bounds are available we take the smaller one. The last sum in \eqref{eq:recQ} multiplied by $5^i$
+is obtained from
+\[
+     J_2=0,\qquad J_i=5d_0 J_{i-1}+125 d_0^2 X_{i-3}.
+\]
+Use $X_0=1$, the scaled box for $X_1,X_2$, and zero as lower
+bound for $i\ge3$. Denote midpoints, half widths and upper endpoints
+by $x_i,\eta_i,\overline X_i$.
+
+For each test let
+\[
+   W=\sum_{i=0}^{35}x_i U_i,\qquad
+   e_0=10^{-12}+\sum_{i=36}^N \overline X_i\max_{j,k}|(U_i)_{jk}|.
+\]
+Check $\det W<0$ by exact elimination or the characteristic polynomial
+recursion. Write $B'=W^{-1}$. A sufficient condition for the strict
+inequality $\|B'(U-W)\|_\infty<1$ is that for every row $j$,
+\begin{equation}\label{eq:leftcheck}
+    \sum_{i=0}^{35}\eta_i\sum_k|(B'U_i)_{jk}|
+                  + h e_0\sum_k|B'_{jk}|<1 .
+\end{equation}
+For right multiplication use $U_i B'$ in the sum and
+$e_0\sum_{l,k}|B'_{lk}|$ in the last term. Either condition gives
+invertibility on the line segment from $W$ to $U$, so $\det U<0$
+contrary to \eqref{eq:smallU}.
+
+\paragraph{Coverage.}
+We bisect the $p$ interval if its width exceeds eight times the
+width of the $q$ interval. Otherwise we split along $q$.
+In either case both children are closed. In
+\texttt{certificates/tree.txt} a binary path specifies a box, with
+$0$ for the lower half. The witness \texttt{growth} records a violation of
+\eqref{eq:growth} and \texttt{rank} a violation of
+\eqref{eq:rankineq}. A determinant witness gives the number in
+Table~\ref{tab:det} followed by
+\texttt{L} or \texttt{R} for the multiplication side.
+The integer checker reconstructs the tree and checks both children
+of every split. The $898$ leaves have maximum depth $18$.
+There are $18$ exclusions by \eqref{eq:growth}, one by
+\eqref{eq:rankineq} and $879$ by negative determinants. The largest
+certified row bound in \eqref{eq:leftcheck} or its right version is
+at most $0.99999842$. With \verb|--regenerate|, \texttt{reproduce.py}
+also rebuilds the tree from the root by trying the tests in order
+and compares it byte for byte with \texttt{certificates/tree.txt}. A second program, \texttt{checks/cross\_resolvent.py},
+recomputes \eqref{eq:convolution} with real balls by reversing
+the series coefficients of $g_l(z/5)$ and multiplying by
+$\ee^{5z}$. It checks the same cover using all $281$ coefficient
+matrices in each perturbation estimate. Thus the common norm
+assumption fails for every $n\ge8$, completing the lower bound.
+

@@ -1,0 +1,306 @@
+\section{A quadratic bound for complete products}\label{app:blocks}
+
+We finish the proof of \Prop{prop:allpulse}. For each order we
+construct a single quadratic norm in which \emph{complete} products
+over the ranges \eqref{eq:mindur} are nonexpanding, before the
+subtraction in \eqref{eq:deduct}. The same calculation identifies
+all neutral periodic switchings at the two critical rows.
+
+\subsection{A metric determined by two contacts}
+
+We return to the bases $T_3,T_4$ of \eqref{eq:T3} and \eqref{eq:T4}. Write
+$M_b(s,t)=\ee^{-bs}E(s)L(t)$, with $N,D$ in these coordinates
+and the row fixed at $k_*$. Let $M_i=M_{a_*}(s_{i*},t_{i*})$.
+We choose right eigenvectors $r_i$ and left eigenvectors $q_i$ for
+the eigenvalue
+$\sigma_i$ in \Def{def:nine}, with $q_i r_i=1$. In order three we form the cross products of rows one and three
+and of columns one and three of $I-\sigma_i M_i$, and scale
+$r_i$ so that $(r_i)_3=1$. In order four we start with first
+coordinate one and solve the last three equations for $I+M_i$
+and its transpose. We then normalize $r_i$ to unit Euclidean norm
+with positive first coordinate. In both
+cases the nonzero minors and nonzero left-right pairings, checked
+in \texttt{checks/three/blocks.py} and \texttt{checks/four/blocks.py}
+respectively, give algebraic simplicity
+since the nullity is one and a generalized eigenvector would
+imply $q_i r_i=0$.
+
+Put $f=q_1r_2$, $g=q_2r_1$. The root enclosures give $0<fg<1$.
+For the first two rows of $C$ take
+\begin{equation}\label{eq:metric}
+                   q_1,\qquad
+        \sqrt{\frac{f/g}{1-fg}}\,(q_2-gq_1).
+\end{equation}
+All other rows annihilate $r_1,r_2$. In order three take the
+row with last entry $1/\sqrt{10}$. In order four prescribe the
+first two entries of the two remaining rows by the matrix
+\[
+                  \begin{pmatrix}
+                    0.144&-0.462\\ -4.112&-4.362
+                  \end{pmatrix}.
+\]
+Solving for the other entries is nonsingular, and the resulting
+$C$ is invertible in each order. By \eqref{eq:metric},
+$C\T C r_1=q_1\T$ and $C\T C r_2=(f/g)q_2\T$.
+
+We will prove that $\|Y\|_2\le1$ for $Y=C M_b(s,t)C^{-1}$ whenever
+$(b,s,t)$ belongs to one of the closed ranges in \eqref{eq:blocks}.
+\begin{equation}\label{eq:blocks}
+ \begin{array}{crll}
+       n&b & s & t\\
+       \hline
+       3&a_*&s\ge1.1&t\ge0.008\\
+       4&a_*&s\ge0.8&t\ge0.06\\
+       4&1.5&0.65\le s\le0.8&t\ge0.06 .
+ \end{array}
+\end{equation}
+Equality occurs only at the two contacts in each order at $a_*$.
+Increasing $b$ by $\Delta b>0$ multiplies $Y$ by
+$\ee^{-\Delta b\,s}<1$.
+
+Define
+\begin{equation}\label{eq:testnorm}
+               F_2=\|Y\|_F^2,\qquad H=\det(I-Y\T Y).
+\end{equation}
+We check $F_2<2$ and $H\ge0$. At most one singular value can
+then reach one, and none can exceed one. At a contact $Y$ and
+$Y\T$ both act on $Cr_i$ by $\sigma_i$. Hence $H=0$ there.
+For either duration derivative $\partial$, \eqref{eq:nine} and
+simplicity give $q_i(\partial M_i)r_i=0$ since
+$\adj(I-\sigma_i M_i)$ is a nonzero multiple of $r_iq_i$.
+It follows that $(Cr_i)\T\partial(Y\T Y)(Cr_i)=0$.
+The adjugate of $I-Y\T Y$ is zero or a multiple of
+$(Cr_i)(Cr_i)\T$, proving
+\begin{equation}\label{eq:criticalH}
+                 H=\partial_s H=\partial_t H=0
+                                 \quad\text{at each contact}.
+\end{equation}
+These identities are used exactly, including when the fast
+exponential is extremely small.
+
+\subsection{The quadratic norm in dimension three}\label{sec:quad3}
+
+Use $\delta,\beta_0,\omega$ from \app{app:switch3}.
+For $r=\ee^{-\delta t}$, $f_0=\ee^{-\beta_0 t}$,
+$F_2$ is $\ee^{-2a_*s}$ times the row $(1,s,\ldots,s^4)$
+multiplied by a constant matrix and the column
+\[
+  (r^2,\ r^2\cos(2\omega t),\ r^2\sin(2\omega t),\
+    r f_0\cos(\omega t),\ r f_0\sin(\omega t),\ f_0^2)\T .
+\]
+Indeed collect the Frobenius inner products after expanding
+$E(s)$ in powers of $s$ and $L(t)$ in its two modal blocks.
+For $\|\adj Y\|_F^2$ use
+$\adj Y=\ee^{-2a_*s} C(\adj L(t))E(-s) C^{-1}$, with slow
+rotation reversed and $(r,f_0)$ replaced by $(r f_0,r^2)$.
+The scalar factor after squaring is $\ee^{-4a_*s}$. Thus
+\[
+       H=1-F_2+\|\adj Y\|_F^2-\ee^{-6a_*s-4\delta t-2\beta_0 t}.
+\]
+All basis functions are closed under differentiation by constant
+matrices, giving the partial derivatives through order two.
+
+For $s\ge12$ or $t\ge100$ bound each term of $F_2$ by the
+absolute coefficient times $s^k\ee^{-2a_*s-2\delta t}$ at its
+maximum on the appropriate strip. The maximizing $s$ is the larger
+of the left endpoint and $k/(2a_*)$. The resulting bounds are
+$0.006$ and $0.005$ respectively. On $[1.1,12]$ start the
+$t$ subdivision at
+\[
+ 0.008,\ 0.01,\ 0.012,\ 0.016,\ 0.025,\ 0.05,\ 0.1,\ 0.3,\
+                       1,\ 3,\ 5,\ 7,\ 12,\ 24,\ 50,\ 100 .
+\]
+On each rectangle we first test $F_2<2$ and $H>0$. We use either
+a direct enclosure or the center value with error bounded by the
+sum of the half widths times the corresponding absolute derivative
+bounds. If $F_2<2$ but the test on $H$ is inconclusive, we can
+enlarge the rectangle to contain a contact and check $H_{ss}>0$
+and $H_{ss} H_{tt}>H_{st}^2$ on the entire enlargement. Strict convexity
+and \eqref{eq:criticalH} give $H\ge0$ with equality only at the
+contact. The implementation tries the rectangular hull with a
+contact only for radii below $(0.4,0.5)$, componentwise. It skips
+a contact if either center distance is certified to exceed the
+corresponding cutoff in $(0.5,0.55)$. For an unresolved rectangle
+of widths $w_s,w_t$ we bisect $s$ if $w_s>\lambda w_t$,
+otherwise $t$. Here $\lambda=50$ if the upper $t$ endpoint is
+below $0.03$, and $1$ otherwise. The $112$-bit check gives $25133$ nodes,
+$501$ direct leaves, $11975$ first-derivative leaves and $98$
+strict convexity leaves.
+
+\subsection{The quadratic norm in dimension four via exterior powers}\label{sec:quad4}
+
+In order four the constant full-transmission mode persists at
+large $t$. We retain it in the determinant estimate. By the
+Cauchy--Binet formula,
+\begin{equation}\label{eq:wedge}
+                 H=1+\sum_{k=1}^4(-1)^k
+                               \|\textstyle\bigwedge^k Y\|_F^2 .
+\end{equation}
+The entries of $\bigwedge^k Y$ are the minors of order $k$.
+Each nonzero minor of $\ee^{sJ}$ has degree equal to the sum
+of the column indices minus the sum of the row indices, hence
+at most $k(4-k)$. Constant multiplications preserve the degree
+bound, so the coefficients for $\bigwedge^k(CE(s))$ are recovered
+by interpolation at the integers from zero to $k(4-k)$.
+
+In $\bigwedge^k L(t)$ selecting zero or two indices from the
+rotation plane contributes only a scalar, and selecting one gives
+a single sine or cosine. After squaring and using the angle addition
+formulas we obtain
+\[
+                F_2=S(s)\mathcal F T(t),\qquad
+                H=1+S(s)\mathcal D T(t).
+\]
+The row $S$ has entries $s^j\ee^{-2kb s}$ for $0\le j\le2k(4-k)$.
+The column $T$ has entries $\ee^{-(r u_*+l\beta_0)t}$ times one,
+$\cos(m w_* t)$ or $\sin(m w_* t)$, with
+$0\le r\le4$, $0\le l\le2$, $1\le m\le2$. Nonzero frequencies
+have $r>0$. The two coefficient matrices are sums of Frobenius
+products as specified by \eqref{eq:wedge}, with only $k=1$
+used for $\mathcal F$.
+
+For $s\ge10$ each term of $S$ decreases. The sum of the absolute
+coefficient bounds for $F_2$ at $s=10$, using $|T_j|\le1$, is less
+than $0.00013$. On the remaining intervals in \eqref{eq:blocks}
+split $t$ at
+\[
+ 0.06,\ 0.085,\ 0.12,\ 0.18,\ 0.3,\ 0.5,\ 1,\ 3,\ 5,\ 7,\
+                                      10,\ 20,\ 40,\ 80,\ +\infty .
+\]
+On the last strip keep the constants and bound each other term
+of $T$ by $\pm\exp(-80(r u_*+l\beta_0))$.
+
+On finite intervals either univariate column $v=S\T,T$ satisfies
+$v'=Dv$ for a constant matrix $D$ of the basis derivatives.
+For $x=x_0+\Delta z$, $0\le z\le1$, use the Taylor polynomial
+through degree nine with an interval coefficient of $z^{10}$
+given by
+\[
+                   \frac{\Delta^{10}}{10!}D^{10}
+                                    v([x_0,x_0+\Delta]).
+\]
+Taylor's theorem justifies these enclosures componentwise. In the
+degree-ten Bernstein basis the coefficients of $z^j$ are
+$\binom ij/\binom{10}j$ for $i\ge j$ and zero otherwise.
+We multiply the two Bernstein tables with $\mathcal F$ or
+$\mathcal D$ between them. The range of each resulting expression lies in the
+hull of its coefficients. This also applies to derivatives by
+multiplication with the corresponding derivative matrices.
+
+Test $F_2<2$ and $H>0$ coefficientwise. As in the cubic check we
+can replace the strict test on $H$ by convexity on an enlargement
+containing the exact contact, checking
+$\inf H_{ss}>0$ and
+$(\inf H_{ss})(\inf H_{tt})>(\sup|H_{st}|)^2$. The enlargement
+uses a grid of spacing $10^{-9}$. For finite rectangles with
+$F_2<2$ we skip a contact if either distance from the lower corner
+is certified to exceed the corresponding cutoff in $(0.4,0.6)$.
+We take the hull with the grid box extending ten units each way
+from the truncated contact indices and check strict containment
+of the exact contact.
+On the infinite strip we split $s$ only. Elsewhere we bisect
+$s$ if $w_s>\lambda w_t$, otherwise $t$, rounding the grid
+midpoint down. Here $\lambda=10$ if the lower $t$ endpoint is
+below $0.25$, and $1$ otherwise. At $122$ bits the range at $a_*$
+uses $1964$ nodes with $986$ direct leaves and three convexity leaves.
+The range at $1.5$ uses $42$ nodes with $28$ direct leaves. These
+computations in \texttt{four/blocks.py} complete \eqref{eq:blocks}.
+The check in \texttt{four/reblock.py} also evaluates the norm
+inequality using direct matrix enclosures.
+
+
+\subsection{From complete products to every measurable signal}\label{sec:allswitch}
+
+We can now return to the trajectories of \app{app:extreme}. The
+two complete-product estimates yield the required bound without
+any restriction on switching in \eqref{eq:lowpair}.
+
+\begin{proof}[Proof of \Prop{prop:allpulse}]
+Suppose $\Lambda(a_*)>0$. We fix a sufficiently small positive
+$\eta$ and the corresponding $b$ in \eqref{eq:deduct}. On arbitrarily
+long norm-preserving trajectories, the complete segments alternate
+and satisfy \eqref{eq:mindur} by Appendices~\ref{app:switch3}
+and~\ref{app:switch4}. We remove at most two segments or parts of segments at each end.
+The remaining segments form consecutive pairs, each consisting
+of a complete transmission followed by a complete interruption. Before the
+common subtraction, every such two-segment factor is nonexpanding
+in the same $C$ norm by \eqref{eq:blocks}. Both individual
+semigroups before subtraction are bounded for all positive
+durations, including the neutral mode in dimension four. Thus the
+transition on an interval of length $l$ has norm at most
+$K\ee^{-\eta l}$ in these coordinates, for some $K$ independent
+of $l$. The same estimate up to a fixed factor holds in
+$\mathcal N$, contradicting norm preservation as $l\to\infty$.
+
+Hence $\Lambda(a_*)\le0$. The contact products in \eqref{eq:nine}
+give the reverse inequality by repetition. The zero-exponent
+construction in \sect{sec:zeros} with $\eta=0$ now gives the common nonexpanding
+norm at $a_*,k_*$, finishing the proof.
+\end{proof}
+
+The equality directions also determine all the neutral periodic
+products. We state the result for the unrestricted auxiliary pair,
+where the scalar weights are part of the generators.
+
+\begin{cor}\label{cor:neutral}
+For $n=3,4$ fix $k=k_*$ and $b=a_*$ in \eqref{eq:lowpair}.
+Let $\alpha$ be a measurable periodic control with values in
+$[0,1]$. Its period matrix has spectral radius one if and only if
+one of the following holds up to time translation and null sets.
+\begin{enumerate}
+\item For one fixed $i\in\{1,2\}$, $\alpha$ repeats transmission
+for $t_{i*}$ followed by interruption for $s_{i*}$.
+\item In dimension four, $\alpha=1$ almost everywhere.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+\noindent\textbf{Necessity.}
+Suppose a multiplier has modulus one. We choose a real eigenline
+or a real invariant plane on which a subsequence of powers of the
+period matrix converges to the identity. This uses the real rotation representation for
+a nonreal conjugate pair and compactness of the circle.
+Nonexpansion then implies that any nonzero state in this subspace
+keeps its norm at all integer periods and throughout each one.
+On arbitrarily many periods the pullback in \sect{sec:zeros}
+applies with $b=a_*,\eta=0$. At this value every zero satisfies
+\eqref{eq:zeros} directly. The cross-time bound \eqref{eq:support}
+holds without a limit, so the proofs in Appendices~\ref{app:switch3}
+and~\ref{app:switch4} give transversality and \eqref{eq:mindur}
+on these trajectories. All zeros in the interior are therefore crossings, and there
+are only finitely many in any period. Away from them the sign in
+\eqref{eq:sw} determines the control almost everywhere. Thus either
+$\alpha=0$ almost everywhere, $\alpha=1$ almost everywhere, or the
+control alternates between the two values up to null sets. In the
+last case each switch in the interior is a zero by continuity.
+Taking a period inside a longer run of periods, we obtain
+\eqref{eq:mindur} for every full interval between switches,
+including one that crosses a period boundary. Constant interruption
+is strictly stable, and
+constant transmission is neutral only in dimension four.
+
+In the switching case we translate time so that the period starts
+at the end of an interruption. The new period matrix is similar to
+the original one.
+Its factors satisfy \eqref{eq:blocks}. Since its spectral radius
+is one, its Euclidean norm in the $C$ coordinates is one, and a
+maximizing unit vector must give equality in each factor. By \eqref{eq:blocks}, \eqref{eq:testnorm} and the strict tests in
+Sections~\ref{sec:quad3} and~\ref{sec:quad4}, each factor must be a
+contact and its unique equality line is $\R C r_i$, mapped to
+itself. These lines differ since $fg<1$. Hence every factor has
+the same contact type.
+
+\noindent\textbf{Sufficiency.}
+We check the two possibilities separately.
+
+\noindent\textbf{(1)} By \eqref{eq:nine}, the repeated product
+has a multiplier of modulus one.
+
+\noindent\textbf{(2)} In dimension four the first column $b(-1)$ of
+$T_4$ in \eqref{eq:T4} satisfies $D_1 b(-1)=0$, since
+$\chi(-1)=0$. Thus $\ee^{tD_1}b(-1)=b(-1)$, giving
+a multiplier equal to one.
+
+In both cases the common nonexpanding norm bounds the spectral
+radius by one.
+\end{proof}
+

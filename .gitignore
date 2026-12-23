@@ -1,0 +1,6 @@
+/original-reviewed.pdf
+/original-manifest.sha256
+/*.log
+/reproduction/work/
+/reproduction/__pycache__/
+__pycache__/

@@ -1,0 +1,218 @@
+\section{The limiting spectra of asymptotically optimal rows}\label{sec:optimal}
+
+The resolvent transformation maps infinity to a finite point.
+To see which poles of $B$ in \eqref{eq:AB} can diverge before this
+transformation, we normalize the quotient at $\zeta=1$. We show
+that at most one pole can escape to infinity and characterize the
+limiting products as minimizers of a single functional. Optimality
+throughout this section refers to the price in \Def{def:feasible}.
+
+\subsection{Compactness before the resolvent transformation}
+
+Consider rows with feasible prices $c^{(n)}\to c_*$ along any
+sequence of dimensions tending to infinity. We call such rows
+asymptotically optimal. Let $-\ell_{nj}$ be the eigenvalues of
+$B$ and, for $n\ge2$, set
+\begin{equation}\label{eq:normalized}
+            \Prof_n(\zeta)=F_n(\zeta)/F_n(1),\qquad
+        F_n(\zeta)=\frac{\det(I-\zeta B)}{(1-\zeta/n)^n}.
+\end{equation}
+The first result identifies the possible loss of information in the
+limit at zero and at infinity.
+
+\begin{lemma}\label{lem:precompact}
+Except for at most one pole, the sums of $\real\ell_{nj}$ and
+$|\ell_{nj}|^2$ are bounded uniformly in $n$. For all the poles,
+\begin{equation}\label{eq:rawcount}
+        \#\{j:|\ell_{nj}|\ge r\}\le C/r\qquad(0<r\le1).
+\end{equation}
+Every subsequence of $\Prof_n$ has a further subsequence
+converging uniformly on every fixed compact disk, which is
+eventually free of poles as in the convention before
+\Prop{prop:necessary}. Every limit has the form
+\begin{equation}\label{eq:rawproduct}
+ \begin{gathered}
+    f(\zeta)=\zeta^{p}\ee^{a(\zeta-1)}
+                   \prod_j\frac{1+\ell_j\zeta}{1+\ell_j},
+       \qquad p\in\{0,1\},\quad a\ge1,\\
+    \ell_j\ne0,\qquad\real\ell_j\ge0,\qquad
+                  \sum_j(\real\ell_j+|\ell_j|^2)<\infty .
+ \end{gathered}
+\end{equation}
+The list is conjugation invariant. Along a convergent sequence,
+$p=1$ exactly when a real pole tends to $-\infty$. The list records
+the negatives of all the finite nonzero limiting poles with
+multiplicity, and
+\begin{equation}\label{eq:lost}
+        a-1=\lim_{r\downarrow0}\lim_{n\to\infty}
+                    \sum_{|\ell_{nj}|<r}\real\ell_{nj}
+\end{equation}
+where $r$ avoids the moduli of the $\ell_j$.
+\end{lemma}
+\begin{proof}
+We first bound the number of poles that can escape, then extract
+the limiting product.
+
+\par\noindent\textbf{Step 1. A bound on all but one pole.}
+By \Thm{th:formula} we may fix $c_*<c'<1$ and omit finitely many
+dimensions so that $c^{(n)}\le c'$. We choose $0<s<1/4$ so small
+that $c'/(1-sc')<1$. By \eqref{eq:resdiff} the trace of the
+resolvent difference is $s k_s b_s$. Using \eqref{eq:disks} with
+$\lambda_{nj}=\ell_{nj}/(1+s\ell_{nj})$, we obtain
+\begin{align*}
+ s\sum_j\real\lambda_{nj}
+ &\le \norm{(I-sA)^{-1}-(I-sB)^{-1}}-\frac{ns}{n-s}\\
+ &\le 1+\frac1{1-sc'}-\frac{ns}{n-s}
+ \le 2-s\left(1-\frac{c'}{1-sc'}\right)<2 .
+\end{align*}
+The first inequality uses equality between the operator norm of a
+rank-one map and the product of the two vector norms, and the bound
+of its trace by that product. Since
+\[
+   \real\frac{\ell}{1+s\ell}
+      =\frac{\real\ell+s|\ell|^2}{|1+s\ell|^2},
+       \qquad \frac{s\ell}{1+s\ell}\longrightarrow1
+                                        \quad(|\ell|\to\infty),
+\]
+at most one modulus can exceed a sufficiently large fixed bound.
+Indeed, if two moduli tended to infinity along a subsequence,
+their combined contribution would tend to two, contradicting
+the uniform gap in the estimate. An exceptional pole must be real
+by conjugation symmetry. On the remaining list $|1+s\ell|$ is uniformly bounded, so the
+sums of $\real\ell$ and $|\ell|^2$ are bounded.
+As $|\ell|\ge r$ implies $|\ell/(1+s\ell)|\ge r/(1+sr)$,
+\eqref{eq:countfinite} gives \eqref{eq:rawcount}.
+
+\noindent\textbf{Step 2. The limiting product.}
+We pass to a subsequence on which the largest modulus stays bounded
+or tends to infinity. In the latter case the corresponding normalized
+factor tends to $\zeta$. From the bounded list we extract limits of
+the ordered groups and of the sum of real parts. We have
+$\sum_{|\ell_{nj}|<r}|\ell_{nj}|^2\le C' r$ by \eqref{eq:rawcount}.
+Thus \eqref{eq:logtail} gives \eqref{eq:rawproduct} and
+\eqref{eq:lost} as in the proof of \Prop{prop:necessary}, with
+$\ee^{\zeta-1}$ contributed by the open-loop power. Every further
+extraction of a convergent sequence gives the same $p$ and list by
+the zeros of $f$, and then the same $a$. At a fixed admissible
+radius $r$ the inner limit in \eqref{eq:lost} is
+$a-1+\sum_{|\ell_j|<r}\real\ell_j$, by subtracting the retained
+factors in this extraction. These identifications prove the
+assertions for the full convergent sequence.
+\end{proof}
+
+\subsection{A variational minimum and an equality constraint}
+
+We next define a class directly by the normalized product and its
+shifted responses. Its definition makes sense even when $f(0)=0$
+or $f$ has zeros on the imaginary axis.
+
+\begin{definition}\label{def:prof}
+Let $\Prof$ consist of the functions in \eqref{eq:rawproduct} with
+conjugation invariant list and finite growth along the positive axis.
+More precisely, we require the existence of a finite limit
+\begin{equation}\label{eq:D}
+                   D_f=\lim_{x\to\infty}\frac{\log f(x)}x\ge2 .
+\end{equation}
+We further require that for every sufficiently small $s>0$ there
+exists a bounded continuous real kernel $h_s$ with
+\begin{equation}\label{eq:hs}
+      1-\Lap h_s(z)=\frac{f(s)}{f(s+1/z)}\qquad(z\in\Hp).
+\end{equation}
+Set $\Act(f)=\liminf_{s\downarrow0}\cost(h_s)$.
+\end{definition}
+
+We now characterize the limiting products of asymptotically
+optimal rows. For each limiting product the counting coefficient $\beta$
+of the finite nonzero poles in \eqref{eq:optimality} determines
+the total real part $a-1$ in \eqref{eq:lost}.
+\begin{theorem}\label{th:optimal}
+We have $c_*=\min_{f\in\Prof}\Act(f)$. The minimizers are exactly the
+locally uniform limits in \eqref{eq:normalized} along asymptotically
+optimal rows. Every minimizer can be realized in all sufficiently
+large integer dimensions, with strict margins at prices tending to
+$c_*$. For each minimizer, \eqref{eq:hs} holds for $0<s<1/4$ and
+\begin{align}
+ c_*&\le\cost(h_s)\le\frac{c_*}{1-sc_*},\label{eq:optbounds}\\
+ \beta&:=\lim_{r\downarrow0}\frac{\pi r}{2}
+               \#\{j:|\ell_j|\ge r\}=D_f-a,\qquad
+                 a=\max(1,2-\beta).\label{eq:optimality}
+\end{align}
+In particular the lower limit defining $\Act$ is a limit at every
+minimizer.
+\end{theorem}
+\begin{proof}
+We prove a lower bound on the whole class, identify limits attaining
+it, and realize each minimizer. A final dilation argument proves
+$a=\max(1,2-\beta)$ in \eqref{eq:optimality}.
+
+\par\noindent\textbf{Step 1. Lower bound.}
+For $f\in\Prof$ put $g_s(\zeta)=f(s+\zeta)/f(s)$.
+Shifting replaces $\ell_j$ by $\ell_j/(1+s\ell_j)$ and contributes
+one additional parameter $1/s$ when $p=1$. The shifted list
+satisfies \eqref{eq:profile}, since its real parts are bounded
+termwise by $\real\ell_j+s|\ell_j|^2$ apart from the extra factor.
+For $s$ small enough, \eqref{eq:hs} at $s/2$ yields
+$|1/g_s(\zeta)|\le C_s|1+\zeta|^2$ on $\real\zeta\ge0$.
+Indeed $1/g_s(\zeta)$ is a fixed multiple of
+$1-\Lap h_{s/2}(1/(\zeta+s/2))$, and
+$\real(1/(\zeta+s/2))\ge s/(2|\zeta+s/2|^2)$.
+
+The nonnegative harmonic function
+$U(\zeta)=\log(C_s|1+\zeta|^2|g_s(\zeta)|)$ satisfies
+$U(x)/x\to D_f$. For fixed $\zeta\in\Hp$, the lower bound in
+\eqref{eq:harnack} gives
+\[
+       U(\zeta)\ge D_f\real\zeta,\qquad
+       \lim_{x\to\infty}x\,\frac{1-|(\zeta-x)/(\zeta+x)|}
+                                   {1+|(\zeta-x)/(\zeta+x)|}
+                         =\real\zeta .
+\]
+This proves \eqref{eq:type} by continuity to the boundary. Hence
+$(g_s,h_s)\in\Adm$, and $\cost(h_s)\ge c_*$ by \Thm{th:formula}.
+
+\par\noindent\textbf{Step 2. Limits of optimal rows.}
+Let $\Prof_n\to f$ as in \Lem{lem:precompact}. For any fixed
+$0<s<1/4$, \eqref{eq:quotient} and \Prop{prop:necessary} give
+$(g_s,h_s)\in\Adm$ and \eqref{eq:Rnecess} with $c=c_*$. Indeed
+$\Prof_n(s+\zeta)/\Prof_n(s)$ already has limit $g_s$. For each $s$ we may extract a different subsequence, since the
+limiting product already determines the kernel uniquely.
+By \Prop{prop:count} applied to $g_s$ we obtain \eqref{eq:D} and
+the count in \eqref{eq:optimality}. The shift preserves $a$ and the
+ratio $|\ell/(1+s\ell)|/|\ell|$ tends to one as $\ell\to0$, so
+squeezing the counting radii by fixed factors tending to one gives
+the count for the unshifted list. We have proved \eqref{eq:optbounds}
+and $\Act(f)=c_*$. Such sequences exist by the definition of
+$c_n$ and \Thm{th:formula}, so the minimum is attained.
+
+\par\noindent\textbf{Step 3. Realizing an arbitrary minimizer.}
+We choose $s_i\downarrow0$ with $\cost(h_{s_i})\to c_*$. The
+normalization $g_{s_i}(\zeta)/g_{s_i}(1)=f(s_i+\zeta)/f(s_i+1)$
+converges locally uniformly to $f$ even when $p=1$. We apply Step~1
+and both parts of \Prop{prop:sufficient} to these shifted functions.
+
+For the diagonal choice we first take the shifts small enough that
+the error in the normalized function on $|\zeta|\le i$ and the
+error in the cost are both below $1/i$. At fixed $i$ we then
+choose data in $\Fam$ with additional error on this disk and
+additional cost at most $1/i$. Here we use continuity of normalization
+at a positive value. Then \eqref{eq:finitechange}, \Lem{lem:cost}
+and \Prop{prop:poly} give a starting index $N_i>2i$ above which the
+further errors in the function and in the upper bound for a feasible
+price are at most $2/i$. Choose the indices strictly increasing and
+use this design on $N_i\le n<N_{i+1}$. The resulting feasible price $c^{(n)}$ satisfies
+$c_n\le c^{(n)}\le c_*+4/i$. Since $c_n\to c_*$ by \Thm{th:formula},
+we obtain $c^{(n)}\to c_*$. At each fixed $n$ the change in
+\eqref{eq:slack} can be made arbitrarily small in both the price
+and the row, keeping the same disk accuracy up to another $1/i$.
+This gives strict margins. Step 2 now applies to every minimizer.
+
+\par\noindent\textbf{Step 4. Equality by dilation.}
+For $\sigma>0$ put $f_\sigma(\zeta)=f(\sigma\zeta)/f(\sigma)$.
+The parameters $a,D_f$ are multiplied by $\sigma$, and the kernel
+in \eqref{eq:hs} is $\sigma h_{\sigma s}(\sigma t)$. If $a>1$ and
+$D_f>2$, then for $\sigma<1$ close enough to one we have
+$f_\sigma\in\Prof$ and
+$\Act(f_\sigma)=\sigma\Act(f)<c_*$ by positivity and
+\Lem{lem:cost}. Thus $a=1$ or $D_f=2$. With $D_f=a+\beta$ this is
+exactly the last equality in \eqref{eq:optimality}.
+\end{proof}

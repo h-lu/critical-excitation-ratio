@@ -1,0 +1,154 @@
+\section{Separation of switching times in dimension three}
+\label{app:switch3}
+
+In order three we can bound the switching derivative using just the
+two-dimensional rotation and the scalar fast mode. Throughout this
+appendix $x,y,\epsilon,\omega$ refer to \eqref{eq:T3} at the
+isolated root. We make a further change of state in the $T_3$ coordinates
+using the matrix
+\[
+   S=\begin{pmatrix}
+    \sqrt{x}&y/(2\sqrt{x})&0\\0&\omega/\sqrt{x}&0\\0&0&1/1.78
+   \end{pmatrix}.
+\]
+Write the matrices in these coordinates as
+\[
+ N=\begin{pmatrix}L&u\\v\T&h_0\end{pmatrix},\qquad
+ D=\diag(H,-\beta_0),\qquad H=-\delta I+\omega R,\qquad
+ \delta=y/2-1,\quad \beta_0=1/\epsilon-1 ,
+\]
+where $R$ is the rotation generator in \app{app:small}.
+The bounds checked in \texttt{three/switches.py} at $112$ bits are
+\begin{equation}\label{eq:rotation}
+ \begin{gathered}
+ 0.054<\delta<0.055,\quad 0.507<\omega<0.509,\quad
+ 747<\beta_0<748,\quad 0.814<a_*<0.815,\\
+ \|L-H+I\|_2<0.006,\quad |u|_2,|v|_2<1.8,\quad
+             0<h_0<2.2,\quad \ab((N+N\T)/2)<3 .
+ \end{gathered}
+\end{equation}
+The last inequality, obtained by absolute row sums, justifies the
+choice $\bar b=3$ in \app{app:extreme}.
+
+\subsection{Which cross term is large at a zero}
+
+At a limiting zero of \eqref{eq:sw}, write $\ell(Y)=pYX$,
+$X=(\xi,z)$, $p=(q,m)$ in the slow and fast coordinates. Put
+$j=mz$. By \eqref{eq:zeros},
+\[
+      q\xi=1-j,\qquad qR\xi=B:=(\delta+(\beta_0-\delta)j)/\omega .
+\]
+Inserting a full-transmission interval in \eqref{eq:support} gives
+\[
+ \left|\ee^{-\delta\tau}\big((1-j)\cos(\omega\tau)
+                 +B\sin(\omega\tau)\big)+j\ee^{-\beta_0\tau}\right|\le1.
+\]
+At $\tau=0$ the expression inside the absolute value attains
+its maximum one. Its first derivative there vanishes and its
+second derivative there is nonpositive.
+Using also its lower bound at $\tau=4.6$, with $c=\cos(4.6\omega)$,
+$s=\sin(4.6\omega)$, gives
+\[
+ -0.00065<
+ \frac{-\ee^{4.6\delta}-c-\delta s/\omega}
+      {-c+(\beta_0-\delta)s/\omega+\ee^{4.6(\delta-\beta_0)}}
+ \le j\le\frac{\delta^2+\omega^2}{(\beta_0-\delta)^2+\omega^2}
+ <0.0000005 .
+\]
+The denominator on the left is positive. Rescale $X,p$ inversely
+at this zero to have $|\xi|_2=1$. Then
+$0.999<|q|_2=\sqrt{(1-j)^2+B^2}<1.32$.
+
+Let $U=quz$ and $V=mv\T\xi$. Since $qH\xi=\beta_0 j$,
+\begin{equation}\label{eq:UV3}
+     U+V=b+1-(1+\beta_0+h_0)j-q(L-H+I)\xi>1.8,\qquad
+     |UV|<0.0028.
+\end{equation}
+The product bound uses $|j|\,|q|_2|u|_2|v|_2$.
+Thus the larger term exceeds $1.79$ and the other has modulus
+below $0.0016$, by the quadratic equation for the two terms.
+
+To control the remaining terms of the derivative put $Q=\ee^{0.4N}$
+with blocks in the same splitting. Direct interval evaluation of
+$I+0.4N+0.08N^2$ gives
+\[
+      \|Q_{11}\|_2<1,\quad
+      0.8<\|Q_{12}\|_2,\|Q_{21}\|_2<1,\quad |Q_{22}|<2 .
+\]
+In the limit of \eqref{eq:support} we test $\ee^{\tau D}Q$ and
+$Q\ee^{\tau D}$, allowing the factor $\ee^{0.4 b}<3.33$.
+We take $\tau=0.02$ and $0.02+\pi/(2\omega)$ so that the rotations
+differ by a right angle. At both times $\ee^{\delta\tau}<1.2$ and
+$\ee^{-\beta_0\tau}<4\cdot10^{-7}$. Hence
+\begin{align*}
+ |q|_2 |Q_{11}\xi+Q_{12}z|_2
+   &\le\sqrt2\,(1.2)[3.33+4\cdot10^{-7}(|m|+2|j|)],\\
+ |qQ_{11}+mQ_{21}|_2
+   &\le\sqrt2\,(1.2)[3.33+4\cdot10^{-7}(1.32|z|+2|j|)] .
+\end{align*}
+Applying the reverse triangle inequality on the left for the larger
+of $|z|,|m|$ gives both less than $20$. In \eqref{eq:sw},
+\[
+        \dot{\mathcal H}=\beta_0(U-V)+q(HL-LH)\xi
+                                     +qHu z-mv\T H\xi.
+\]
+The last three terms have total absolute value less than $50$ by
+$\|H\|_2<0.52$, $\|L\|_2<1.53$ and \eqref{eq:rotation}.
+Thus the derivative is bounded away from zero in any limit.
+On an upward crossing $U>1.79$, and on a downward crossing
+$V>1.79$. From these bounds and $|mz|<0.00065$ we get
+\begin{equation}\label{eq:cross3}
+   \begin{array}{lcc}
+    \text{crossing}& |z| & |m|\\
+    \hline
+    \text{upward}& >0.75 & <0.00087\\
+    \text{downward}& <0.00066 & >0.99 .
+   \end{array}
+\end{equation}
+These strict bounds also hold for sufficiently small $\eta$ on
+the actual zeros. Indeed the normalized variables are continuous
+in the rank-one pairing up to simultaneous sign near each limit
+with $q\xi\ne0$. For example $|\xi|_2|q|_2$ is the Frobenius
+norm of the slow outer product. A contrary sequence has a limiting
+pairing by the compactness argument between \eqref{eq:sw}
+and \eqref{eq:zeros} in \sect{sec:zeros}.
+
+\subsection{Duration of a complete segment}
+
+Along a transmission segment, with the slow column normalized at
+each end, the final $|m|$ equals the initial $|m|$ times
+$\ee^{(\beta_0-\delta)t}$. The common subtraction $\eta$ cancels
+between state and adjoint. By \eqref{eq:cross3} and
+$\ee^{0.008(\beta_0-\delta)}<500$ we have $t>0.008$.
+
+For a complete interruption we normalize the initial slow column
+to unit length. Let $r$ be the norm of the final slow column
+without further rescaling. In terms of the separate normalization
+at the final time, the final row is $(q_1,m_1)/r$. We insert a
+transmission of duration $\tau\in[0,\pi/\omega]$ that rotates the
+initial slow column into a vector parallel to $q_1\T$. Equation~\eqref{eq:support} gives
+\[
+       r\ge\ee^{-\pi(\delta+\eta)/\omega}|q_1|_2-|m_1 z_0|>0.709
+\]
+for sufficiently small $\eta$, since
+$\ee^{-\pi\delta/\omega}>0.71$, $|q_1|_2>0.999$ and the
+initial fast component satisfies $|z_0|<0.00066$.
+
+Write the actual transition as
+$W=\ee^{-(b+\eta)s}(I+sN+s^2 N^2/2)$. To bound its blocks, it suffices to use $b=a_*$ and $\eta=0$,
+since the extra scalar factor is at most one. On $1100$ consecutive
+closed intervals of width $0.001$ the $112$-bit block tests in
+\texttt{checks/three/switches.py} give
+\[
+ \begin{array}{ll}
+    0\le s\le0.21 & \|W_{21}\|_2<0.42,\qquad |W_{22}|<2,\\
+    0.21\le s\le1.1 & \|W_{11}\|_2<0.70,\qquad\|W_{12}\|_2<2 .
+ \end{array}
+\]
+For the two-dimensional square block test positive definiteness
+of $0.70^2 I-W_{11}\T W_{11}$. In the first range the final fast
+component has modulus below $0.42+2\cdot0.00066$, contradicting
+the lower bound $0.75r$ at the upward crossing. In the second
+range $r<0.70+2\cdot0.00066$ is impossible. This proves the first
+row of \eqref{eq:mindur}.
+

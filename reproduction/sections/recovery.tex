@@ -1,0 +1,329 @@
+\section{Realization in every sufficiently large dimension}\label{sec:recovery}
+
+We prove \Prop{prop:sufficient} in two stages. First we realize
+the data in \eqref{eq:F} by modifying finitely many roots of a sum
+of two powers. We then approximate a product in $\Reg$ by choosing
+which roots to modify. In both stages we must control the reciprocal
+on the imaginary axis, especially near the origin in the Laplace
+variable $z$.
+
+\subsection{From the explicit family to polynomials}
+
+We give the realizing polynomials for the whole range $a+b\ge2$.
+The freedom in $b$ will be useful when prescribing a limiting
+distribution in \sect{sec:laws}.
+
+\begin{proof}[Proof of \Prop{prop:sufficient}\,(1)]
+For the data of \Def{def:F}, write $d=1/n$, $L=n-M+|E|$,
+$u=a+b-1$, $v=a-b-1$. Thus $u\ge1$ and $|v|\le u$. For $L>0$ let
+\begin{equation}\label{eq:two}
+              P_L(z)=\frac{(z+ud)^L+q(z+vd)^L}{1+q}.
+\end{equation}
+On $\real z\ge0$, $|z+vd|\le|z+ud|$, so $P_L$ is Hurwitz.
+For $b=0$ this is a single power. For $b>0$ its roots are simple
+and the negatives of its roots have the form
+\begin{equation}\label{eq:omegaroot}
+       \mu_{n,j}=d\,\frac{u-v\omega_j}{1-\omega_j},\qquad
+       \omega_j=\exp\!\left(\frac{-2+(2j+1)\pi\ii}{L}\right)
+                  \quad(0\le j<L).
+\end{equation}
+For each fixed $j\ge0$, $\mu_{n,j}\to\mu_j$ in \Def{def:F}.
+For each conjugate pair in $E$ we delete the corresponding pair
+of roots of $P_L$. Since $E$ is finite, all roots to be deleted are
+distinct for sufficiently large $n$. Denoting the corresponding numbers in \eqref{eq:omegaroot} by
+$\mu_n$, we obtain the real monic Hurwitz polynomial
+\begin{equation}\label{eq:finitechange}
+             p_n(z)=P_L(z)\,
+                    \frac{\prod_{j=1}^M(z+\xi_j)}
+                         {\prod_{\mu\in E}(z+\mu_n)}
+\end{equation}
+of degree $n$. We have locally uniformly in $\zeta$
+\[
+     \zeta^L P_L(1/\zeta)
+       \longrightarrow \frac{\ee^{u\zeta}+q\ee^{v\zeta}}{1+q}
+       =\ee^{-\zeta}G_{a,b}(\zeta).
+\]
+Hence $F_n\to F$ locally uniformly by \eqref{eq:finiteF}. To extend the convergence across the deleted zeros, we surround
+them by small disks with disjoint closures and apply the maximum
+modulus principle to the difference on each disk.
+
+Since $|z-d|\le|z+ud|$ for $\real z\ge0$, we have
+$|(z-d)^L/P_L(z)|\le (1+q)/(1-q)$. The remaining factor in
+$(z-d)^n/p_n(z)$ is
+\[
+             (z-d)^{M-|E|}
+              \frac{\prod_{\mu\in E}(z+\mu_n)}
+                   {\prod_{j=1}^M(z+\xi_j)}.
+\]
+This factor is uniformly bounded on the closed right half-plane.
+The numerator has bounded coefficients, and the fixed denominator
+has the same degree and no zeros there.
+On a fixed disk about $\zeta=0$, convergence of $1/F_n$ implies
+convergence of the linear coefficient and a uniform quadratic
+remainder on a smaller disk. The boundary remainders in
+\eqref{eq:invert} are thus dominated by $C/(1+y^2)$, and converge
+pointwise for $y\ne0$. By \Lem{lem:inverse},
+$\norm{h_{p_n}-h_F}_\infty\to0$.
+\end{proof}
+
+\subsection{Replacing poles close to zero}
+
+Let $f\in\Reg$ have parameters $a,\beta$. For a list $\lambda$ write
+$P^\lambda_{\ge r}(\zeta)=\prod_{|\lambda|\ge r}(1+\lambda\zeta)$,
+and use analogous notation for strict cutoffs and for the list
+$\mathcal M_b$. At a radius $r$ we retain all large factors of $f$
+and use the small factors from \eqref{eq:cosh}. The next lemma
+specifies the admissible density of this replacement.
+
+\begin{lemma}\label{lem:replace}
+Suppose $f\in\Reg$, $b\ge0$, $a+b\ge2$, and either $b=0$ or
+$b<\beta$. There exist radii $r\downarrow0$ and integers $k_r\ge0$
+with $rk_r\to0$ such that
+\begin{equation}\label{eq:replace}
+          F_r=G_{a,b}\frac{P^\lambda_{\ge r}}{P^\mu_{\ge r}}
+                            (1+r\zeta)^{k_r}\in\Fam,\qquad
+          F_r\to f\ \text{locally uniformly},\qquad
+          \norm{h_{F_r}-h_f}_\infty\to0.
+\end{equation}
+\end{lemma}
+
+Two integrals determine the comparison on either side of $|y|=r$
+for $z=\ii y$. For $0\le u,t\le1$ write
+\begin{equation}\label{eq:IJ}
+  I(u)=\int_1^\infty\log(x^2-u^2)\frac{\dd x}{x^2},
+  \qquad J_0(t)=-\int_0^1\log(1-t^2x^2)\frac{\dd x}{x^2}.
+\end{equation}
+They are continuous, $I$ is decreasing, and $J_0(t)/t^2$ extends
+to a positive continuous function with value one at zero. Substitution
+of $1/x$ in $I$ and integration by parts in $J_0$ give
+\begin{align*}
+ I(u)&=(1+1/u)\log(1+u)+(1-1/u)\log(1-u),\\
+ J_0(t)&=(1+t)\log(1+t)+(1-t)\log(1-t),
+\end{align*}
+with endpoint values by continuity. In particular
+$I(1)=J_0(1)=2\log 2$. \fig{fig:bands} shows $I(X)$ and $J_0(1/X)$
+meeting at $X=1$. For $b>0$ the comparison of the two lists of
+poles requires the weighted difference in \eqref{eq:densitygap}
+for $X\ge1$ and the estimates \eqref{eq:inner1}--\eqref{eq:inner3}
+for $X\le1$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.45cm,y=1.65cm,font=\small]
+\draw[->] (0,0) -- (3.32,0) node[right] {$X=|y|/r$};
+\draw[->] (0,0) -- (0,2.32);
+\foreach \v in {1,2,3} \draw (\v,.038)--(\v,-.038) node[below] {$\v$};
+\draw (0,0) node[below left] {$0$};
+\draw (.02,2) -- (-.02,2) node[left] {$2$};
+\draw[gray,dotted] (0,1.3862944) node[left,black] {$2\log 2$}
+      -- (1,1.3862944) -- (1,0);
+\input{figures/curves}
+\fill[lagoon] (1,1.3862944) circle (1.5pt);
+\node[lagoon] at (.61,2.2) {$I(X)$};
+\node[rust] at (1.75,.95) {$J_0(1/X)$};
+\end{tikzpicture}
+\caption{The two integrals in \eqref{eq:IJ} at the frequency cutoff.}
+\label{fig:bands}
+\end{figure}
+
+\begin{proof}[Proof of \Lem{lem:replace}]
+We insert real factors to control the error from the real parts
+of the small poles. We then compare the omitted factors for
+$|y|\ge r$ and the retained factors for $|y|\le r$.
+
+\par\noindent\textbf{Step 1. Real factors.}
+If $b>0$, take $r$ to be successive midpoints between distinct
+neighboring moduli in $\mathcal M_b$. Otherwise take any sequence
+$r\downarrow0$. Let $D_\lambda,D_\mu$ be the numbers of factors
+with modulus at least $r$ in the respective lists. Thus
+$rD_\lambda\to2\beta/\pi$ and $rD_\mu\to2b/\pi$. In particular
+$D_\lambda\ge D_\mu$ eventually, including when $b=0$.
+
+Take $0<\theta<1$ to be specified below, and let
+$C_\theta=3/(1-\theta)^2$. For $|y|\ge r$,
+\begin{equation}\label{eq:outerineq}
+ \log|P^\lambda_{<r}(1/(\ii y))|
+ \le \half\sum_{|\lambda|<r}\log(1-\theta|\lambda/y|^2)
+        +\frac{C_\theta}{y^2}\sum_{|\lambda|<r}(\real\lambda)^2 .
+\end{equation}
+Indeed, for a conjugate pair we have
+\begin{equation}\label{eq:paired}
+ \left|\left(1+\frac{\lambda}{\ii y}\right)
+        \left(1+\frac{\bar\lambda}{\ii y}\right)\right|^2
+       =(1-|\lambda/y|^2)^2+4(\real\lambda/y)^2 .
+\end{equation}
+For $|\lambda|<r$ we increase the first term to
+$(1-\theta|\lambda/y|^2)^2$ and use $\log(1+x)\le x$.
+For a real factor apply this estimate to two copies and divide by
+two. Set
+\begin{equation}\label{eq:kr}
+       k_r=\left\lceil4C_\theta r^{-2}
+                       \sum_{|\lambda|<r}(\real\lambda)^2\right\rceil .
+\end{equation}
+Then $rk_r\to0$ by summability of the real parts, and
+$k_r\log|1+r/(\ii y)|\ge k_r r^2/(4y^2)$. Thus the inserted factors
+compensate for the last term of \eqref{eq:outerineq}. We have
+$F_r\in\Fam$ for small $r$, and local convergence to $f$ follows
+from \eqref{eq:cosh}, since both small products tend locally to one.
+
+On the imaginary axis the product representations
+\eqref{eq:profile} and \eqref{eq:cosh} give an exact cancellation.
+For $\zeta=1/(\ii y)$ with $y\ne0$, the definition of $F_r$ gives
+\[
+     \frac{f(\zeta)}{F_r(\zeta)}
+      =\frac{P^\lambda_{<r}(\zeta)}{P^\mu_{<r}(\zeta)}
+         (1+r\zeta)^{-k_r}.
+\]
+We next bound the reciprocal separately on the two ranges to prove
+\begin{equation}\label{eq:need}
+               \sup_{r\ {\rm small},\ y\ne0}|1/F_r(1/(\ii y))|<\infty .
+\end{equation}
+
+\par\noindent\textbf{Step 2. The range $|y|\ge r$.}
+For $b=0$ the omitted model product is one, so
+\eqref{eq:outerineq} and \eqref{eq:kr} give $|f/F_r|\le1$ at
+$1/(\ii y)$. By \eqref{eq:reg} this suffices on $|y|\ge r$.
+
+For the rest of Step~2 suppose $b>0$. Then $\beta>b$. By the
+continuity of $J_0(t)/t^2$ at zero and on $[0,1]$, we can fix
+$\theta$ close enough to one and $\eta>0$ so that
+\begin{equation}\label{eq:densitygap}
+     \beta J_0(\sqrt\theta\,t)-bJ_0(t)\ge\eta t^2
+                          \qquad(0\le t\le1).
+\end{equation}
+Put $t=r/|y|$. The counting laws give, uniformly in $0<t\le1$,
+\begin{align}
+ \frac r2\sum_{|\lambda|<r}\log(1-\theta t^2|\lambda/r|^2)
+       &=-\frac\beta\pi J_0(\sqrt\theta\, t)+o(1)t^2,
+                                     \label{eq:outerlam}\\
+ r\log|P^\mu_{<r}(1/(\ii y))|
+       &\ge\frac r2\sum_{|\mu|<r}\log(1-t^2|\mu/r|^2)
+         =-\frac b\pi J_0(t)+o(1)t^2. \label{eq:outermu}
+\end{align}
+The inequality in \eqref{eq:outermu} follows from \eqref{eq:paired}. We
+detail the uniformity because the logarithm in \eqref{eq:outermu}
+is singular at the endpoint.
+
+Taking differences of tail counts gives convergence of the
+scaled counting measures $r\sum\delta_{|\lambda|/r}$ and
+$r\sum\delta_{|\mu|/r}$ on compact subintervals of $(0,\infty)$. Their tails above $x$ are at most
+$C/x$. After division by $t^2$ the integrands at zero are $O(x^2)$
+uniformly, giving an $O(\delta)$ contribution on $0<x<\delta$.
+On compact subintervals of $(0,1)$ the functions form a compact
+family in the uniform norm, so convergence of their integrals is
+uniform by a finite net. This extends through $x=1$ in
+\eqref{eq:outerlam} since $\theta<1$ and the limit has no atom there.
+
+For \eqref{eq:outermu} the power series gives
+$t^{-2}|\log(1-t^2x^2)|\le|\log(1-x^2)|$.
+Near $x=1$ consecutive distinct moduli $|\mu|/r$ are separated by
+distances between two positive multiples of $r$. Indeed the indices
+there are comparable to $1/r$ and the derivative of
+$b(1+\pi^2(j+1/2)^2)^{-1/2}$ in $j$ has modulus comparable to
+$r^2$. By the midpoint choice the closest point also has distance
+at least $c r$ from one. Thus the discrete contribution from
+$1-\delta<x<1$ is at most
+\[
+             C r\sum_{1\le j\le 1+C\delta/r}
+                              (1+|\log(c rj)|).
+\]
+Its upper limit is $O(\delta(1+|\log\delta|))$ by integral comparison.
+The continuous integral has the same tail estimate. This proves
+\eqref{eq:outermu}.
+
+In the logarithm of the quotient from Step~1,
+\eqref{eq:outerineq} and \eqref{eq:kr} allow us to drop the real-part
+error together with the compensating term
+$-k_r\log|1+r\zeta|$. Applying \eqref{eq:outerlam} to the remaining
+sum and \eqref{eq:outermu} to the denominator, we obtain
+\[
+  r\log\left|\frac{f(\zeta)}{F_r(\zeta)}\right|
+   \le -\frac{\beta J_0(\sqrt\theta\,t)-bJ_0(t)}{\pi}
+                         +o(1)t^2,\quad \zeta=1/(\ii y).
+\]
+By \eqref{eq:densitygap}, for all sufficiently small $r$ the right
+side is at most $-\eta t^2/(2\pi)$ uniformly in $0<t\le1$. Hence
+\begin{equation}\label{eq:outerratio}
+       |f(1/(\ii y))/F_r(1/(\ii y))|
+             \le\exp\!\left(-\frac{\eta t^2}{2\pi r}\right)
+                                      \qquad(|y|\ge r).
+\end{equation}
+By \eqref{eq:reg} this proves \eqref{eq:need} on the outer range.
+
+\par\noindent\textbf{Step 3. The range $0<|y|\le r$.}
+Take $y>0$ by symmetry. If $b=0$, the modulus of each retained
+pair is nondecreasing as $y$ decreases from $r$, by \eqref{eq:paired}. The same holds for the real and inserted factors,
+and $|G_{a,0}(1/(\ii y))|=1$. Thus the bound at $y=r$ suffices.
+
+Suppose $b>0$. Put $u=y/r$ and
+\[
+   L_r(u)=r\sum_{|\lambda|\ge r}\log|\ii u+\lambda/r|,
+   \qquad M_r(u)=r\sum_{|\mu|\ge r}\log|\ii u+\mu/r|.
+\]
+In $r\log |F_r(1/(\ii y))/G_{a,b}(1/(\ii y))|$ the terms besides
+$L_r-M_r$ are $-r(D_\lambda-D_\mu)\log u$ and
+$rk_r\log|1+1/(\ii u)|$, both nonnegative. We show that $L_r-M_r$
+is bounded below by a positive constant on $[0,1]$. For fixed
+$0<\delta<1$ we claim the uniform estimates
+\begin{align}
+ L_r(u)&\ge(\beta/\pi) I(u)-o(1) &&(0\le u\le1-\delta),\label{eq:inner1}\\
+ M_r(u)&\le(b/\pi)I(u)+o(1) &&(0\le u\le1),\label{eq:inner2}\\
+ M_r(1)&\longrightarrow(b/\pi)I(1). &&\label{eq:inner3}
+\end{align}
+For $x=|\lambda|/r\ge1$, the modulus for a pair in $L_r$ is
+$\sqrt{(x^2-u^2)^2+4u^2(\real\lambda/r)^2}\ge x^2-u^2$.
+This proves \eqref{eq:inner1} by the counting law, with real factors
+again counted twice and halved. The logarithmic growth at infinity
+is harmless by the $C/x$ tail bound. For the $\mu$ list we have
+$\real\mu/r=O_H(r)$ on $1+\delta'\le x\le H$.
+On $1\le x<1+\delta'$ the logarithms have a common upper bound
+and the scaled mass is $O(\delta')+o(1)$. The omitted integral has
+absolute value at most $O(\delta'(1+|\log\delta'|))$. Taking
+$\delta'\downarrow0$ and $H\uparrow\infty$ proves \eqref{eq:inner2}.
+At $u=1$ we also have the lower bound $x^2-1$ for the modulus
+of a pair. Applying the spacing estimate of Step~2 now to the points
+above one gives \eqref{eq:inner3}.
+
+At $u=1$, $|G_{a,b}(1/(\ii r))|\le1$, and the inserted factors
+contribute $o(1)$ to $r\log|F_r|$. Hence \eqref{eq:reg} and
+\eqref{eq:outerratio} imply $L_r(1)-M_r(1)\ge\eta/(3\pi)$ eventually.
+For $1-\delta\le u\le1$, the modulus of each pair in $L_r$ is at
+least $u$ times its value at one, and the same holds for a real
+factor. Thus
+\[
+      L_r(u)\ge L_r(1)+rD_\lambda\log(1-\delta).
+\]
+Since $rD_\lambda$ is bounded, \eqref{eq:inner2}--\eqref{eq:inner3}
+and continuity of $I$ at one give the desired positive gap for
+small fixed $\delta$. On $[0,1-\delta]$ use \eqref{eq:inner1} and
+\eqref{eq:inner2}, since $\beta>b$ and $I(u)\ge2\log2$.
+Finally \eqref{eq:Gbound} gives \eqref{eq:need} on the inner range.
+
+We now have \eqref{eq:need} on both ranges. Local convergence near
+$\zeta=0$ gives uniform quadratic remainders for the reciprocals,
+as in the proof of \Prop{prop:sufficient}\,(1). In \eqref{eq:invert}
+these bounds give an integrable majorant at infinity, while
+\eqref{eq:need} gives one near $y=0$. By \Lem{lem:inverse} and
+dominated convergence the kernels converge uniformly on the entire
+half-line, completing \eqref{eq:replace}.
+\end{proof}
+
+We can now choose the pole density separately for each damped
+product and then let the damping and the dilation tend to their
+limiting values.
+\begin{proof}[Proof of \Prop{prop:sufficient}\,(2)]
+We take $R\downarrow1$ in \Lem{lem:damping}. For each $R$ we
+choose $\eps$ so that the products approximate $f(R\zeta)$ on
+successively larger disks with errors tending to zero and have
+costs at most $R\cost(h)+o(1)$. For a product with parameters
+$a_\eps,\beta_\eps$ we set $b=\max(0,2-a_\eps)$. If $b>0$, then
+$b<\beta_\eps$ by \eqref{eq:reg}. We may therefore apply
+\Lem{lem:replace}. We choose $r$ small enough to approximate the
+product on the same disk and, by \Lem{lem:cost}, to increase the
+cost by at most $o(1)$.
+\end{proof}
+
+For each fixed choice of the resulting finite data,
+\eqref{eq:finitechange} gives one real feedback row in every
+sufficiently large dimension by pole placement. This completes the approximation arguments
+for \Thm{th:formula}.

@@ -1,0 +1,269 @@
+\begin{abstract}
+In a controllable real single-input linear system of dimension $n$,
+the measurable transmission coefficient in $[0,1]$ averages at least
+$\rho$ on every window of fixed length. For each prescribed rate we seek
+one constant feedback row giving uniform exponential decay at that
+rate for all such signals.
+We prove that arbitrarily fast stabilization is possible exactly
+when $\rho>\gamma_n$, with $\gamma_n$ depending only on $n$.
+At equality the attainable rates are bounded above.
+We obtain $\gamma_n=1-C_*/n+o(1/n)$ with effective convergence and
+a scalar variational formula for $C_*$.
+We also study auxiliary feedback rows with poles $-\ell_{nj}$ and
+asymptotically optimal growth bounds. We characterize the possible
+joint limits of normalized pole products and empirical distributions
+of $n\ell_{nj}$, and realize each combination along the full sequence
+of dimensions.
+Computer-assisted bounds give $1.656942<C_*\le5000/1689$.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+An actuator may be available often enough to stabilize a system
+even when the controller cannot predict when it will be available.
+For the double integrator, Chaillet, Chitour, Lor\'ia and Sigalotti
+\cite[Theorem~11]{CCLS} proved that any positive lower bound on the
+fraction of time available in each window suffices for stabilization.
+How large must that fraction be to allow arbitrarily fast decay?
+Chitour and Sigalotti \cite[Propositions~4.4 and~4.5]{CS} showed
+that arbitrarily fast decay is possible at sufficiently large
+fractions in each dimension and impossible at small positive
+fractions in dimension two. They asked how the threshold varies
+with dimension.
+
+\subsection{The critical ratio}
+
+Consider a real controllable pair $(A_0,b_0)$ of dimension $n$, with
+one input. For $T>0$ and $0\le\rho\le1$, let $\PE(T,\rho)$ consist of
+all measurable $\alpha\colon[0,\infty)\to[0,1]$ such that
+\begin{equation}\label{eq:pe}
+       \int_\tau^{\tau+T}\alpha(t)\dd t\ \ge\ \rho T
+       \qquad\text{for every }\tau\ge0.
+\end{equation}
+Write $\Phi_{\alpha,K}(t,s)$ for the transition matrix of
+\begin{equation}\label{eq:plant}
+       \dot x=(A_0-\alpha(t)b_0 K)x .
+\end{equation}
+We say that a real rate $v$ is attainable if there are a constant real
+row $K$ and a finite $M$ such that
+\begin{equation}\label{eq:rate}
+    \norm{\Phi_{\alpha,K}(t,s)}_2\le M\ee^{-v(t-s)}
+    \qquad(t\ge s\ge0,\ \alpha\in\PE(T,\rho)).
+\end{equation}
+For each $v$ we may choose $K$ and $M$ anew, but the same choices
+must work for every signal in \eqref{eq:pe}. We write
+$R_T(A_0,b_0;\rho)$ for the supremum of the attainable rates.
+
+Our first result identifies a single sequence of thresholds and gives
+its first-order asymptotics.
+\begin{theorem}\label{th:main}
+There are numbers $\gamma_n\in[0,1)$, with $\gamma_1=0$ and
+$\gamma_n>0$ for $n\ge2$, such that for every real controllable
+single-input pair of dimension $n$ and every $T>0$,
+\begin{equation}\label{eq:threshold}
+       R_T(A_0,b_0;\rho)=+\infty
+        \quad\Longleftrightarrow\quad \rho>\gamma_n .
+\end{equation}
+In particular the rates are bounded above at $\rho=\gamma_n$.
+There is a finite constant $C_*>1$ such that
+\begin{equation}\label{eq:law}
+       \lim_{n\to\infty} n(1-\gamma_n)=C_* .
+\end{equation}
+Given any rational $\eps>0$, an algorithm terminates with a rational
+interval of length less than $\eps$ and an integer $N$ such that the
+interval contains $C_*$ and all $n(1-\gamma_n)$ for $n\ge N$.
+\end{theorem}
+
+Thus the supremum of the admissible losses $1-\rho$ for arbitrarily
+fast decay is $1-\gamma_n\sim C_*/n$. We can also fix $0<\rho<1$
+and ask for the largest dimension $N_+(\rho)$ in which arbitrarily
+fast stabilization is possible. Then
+\[
+                   (1-\rho)N_+(\rho)\longrightarrow C_*
+                         \qquad(\rho\uparrow1).
+\]
+The same limit holds for the largest $N_-(\rho)$ for which all
+dimensions up to $N_-(\rho)$ admit arbitrarily fast stabilization.
+Indeed, for $0<\delta<C_*$ and all sufficiently large $n$, the test
+$n(1-\rho)<C_*-\delta$ suffices, whereas $n(1-\rho)>C_*+\delta$
+precludes arbitrarily fast decay. For any fixed finite set of dimensions,
+all of them admit arbitrarily fast decay once $\rho$ is close
+enough to one. Taking integer parts and then
+letting $\delta$ decrease to zero gives both limits.
+
+Chitour and Sigalotti \cite[(29), (33), (34)]{CS} use signalwise
+Lyapunov exponents. They optimize the gain separately for convergence
+($\RC$, using upper exponents) and divergence ($\RD$, using lower
+exponents), as in \eqref{eq:extrema}. For $0<\rho\le1$ we prove in
+\sect{sec:signalwise} that
+\[
+ \RC(A_0,T,\rho T)=+\infty
+      \quad\Longleftrightarrow\quad \rho>\gamma_n
+      \quad\Longleftrightarrow\quad \RD(A_0,T,\rho T)=+\infty .
+\]
+The equivalence of the two infinite rates was known in dimension
+two \cite[Proposition~4.3]{CS}. This answers Open Problem~1
+of \cite[Section~5]{CS} for the same plant in every dimension.
+
+For fixed $n$, Proposition~4.4 of \cite{CS} gives a number
+$r\in(0,1)$ such that both rates are infinite for every controllable
+single-input pair of order $n$, every $T>0$ and every $\rho\in(r,1]$.
+The infimum of all such $r$ is $\gamma_n$, so \eqref{eq:law}
+answers Open Problem~2. For each fixed pair and $T$, the infimum
+of the ratios with infinite $\RC$ in \cite[(48)]{CS} also equals
+$\gamma_n$. This answers Open Problem~4. Positivity for $n>2$
+extends the small-ratio obstruction of \cite[Proposition~4.5]{CS}
+to those dimensions, as conjectured in Open Problem~3.
+
+\subsection{How to compare systems of different orders}
+
+Two short interruptions can be separated by an arbitrarily long
+interval of full transmission. An approximation valid on a fixed time
+interval may therefore fail to describe even the response to two
+interruptions. To compare different dimensions, we need estimates
+that hold for every spacing of the interruptions.
+
+We first reduce the window constraint to two growth estimates in a
+common norm. A change of time and coordinates reduces the original
+plant to a small perturbation of a nilpotent chain. The strict decay
+estimate in \eqref{eq:close} allows us to remove this perturbation.
+In the resulting auxiliary problem the open-loop matrix is a single
+Jordan block at $1/n$, and feedback changes only the last row.
+We require the flow under full transmission to be nonexpanding and
+minimize the exponential growth allowed per unit of lost transmission. The infimum is
+\begin{equation}\label{eq:priceintro}
+                     c_n=\frac{1}{n(1-\gamma_n)} .
+\end{equation}
+Since the difference of the two generators has rank one, a scalar
+integral equation describes the response to any sequence of
+interruptions. The resulting growth functional is upper
+semicontinuous under uniform approximation of the scalar kernel on the
+whole positive half-line.
+
+In the reciprocal Laplace variable the open-loop factor contributes
+a pole of order $n$ at $n$ to the quotient $F_n$ in \eqref{eq:finiteF}.
+We work with its reciprocal, which has a zero of order $n$ there.
+After translation we remove this zero with its full multiplicity
+using a factor of unit modulus on a vertical line. The resulting
+exponential bound persists in the limit. From this bound we derive a counting law
+for small closed-loop poles. Conversely, we replace the tail of a limiting sequence of
+poles by the zeros of a sum of two powers. Using the counting law, we control the
+error in this replacement even at frequencies tending to zero. This construction
+works for every sufficiently large integer order. The variational
+formula \eqref{eq:cstar} of \Thm{th:formula} expresses $1/C_*$
+using only scalar kernels with finitely many free parameters.
+
+Write the closed-loop poles of the auxiliary matrix as $-\ell_{nj}$.
+When the allowed growth tends to $1/C_*$, \Thm{th:optimal}
+describes the limiting products that record a possible pole at
+infinity, the finite nonzero limiting poles and the total decay
+contributed by poles tending to zero. The second limit concerns the
+empirical distribution of $n\ell_{nj}$ in the closed right half-plane.
+In \Thm{th:bulk} we characterize and realize the two limits jointly.
+For a given limiting product, the limiting empirical
+distribution is unique precisely when the number of finite limiting poles with modulus at least $r$
+is asymptotic to $2/(\pi r)$ as $r\downarrow0$. In that case we
+obtain the standard Cauchy law on the imaginary axis.
+
+\subsection{Quantitative comparisons and related results}
+
+One consequence of \Thm{th:main} is that for each $\eta>0$ we have
+$\gamma_m>\gamma_n$ whenever $m\ge(1+\eta)n$ and $n$ is sufficiently
+large. To get an explicit comparison for all $n$, we bound $c_n$ in \eqref{eq:priceintro} from two sides.
+The finite checks in the next theorem use integer and rational
+arithmetic. The source and inputs for all computations are embedded
+in this PDF as \texttt{proof-data.zip} (\sect{sec:data}).
+
+\begin{theorem}[Computer-assisted]\label{th:numbers}
+For all $n\ge1$ we have $c_n\ge1689/5000$. For $n\ge5$ we have
+$c_n\le 0.6035213+0.11/n^2$. Consequently,
+\begin{equation}\label{eq:constants}
+     1.656942 < \frac{10^7}{6035213}\le C_*\le\frac{5000}{1689}<3,
+     \qquad
+     \gamma_m>\gamma_n\quad\text{if }m\ge\frac95 n .
+\end{equation}
+The following stronger comparison holds at twice the dimension.
+\begin{equation}\label{eq:doubling}
+        1-\gamma_{2n}<0.90(1-\gamma_n)\qquad(n\ge1).
+\end{equation}
+\end{theorem}
+
+In the first four dimensions we can identify the thresholds exactly.
+With $a_0>0$ defined by $a_0\ee^{a_0}=\ee^{-1}$ we find
+\[
+    0=\gamma_1<\gamma_2=\frac{a_0}{1+a_0}<\gamma_3<\gamma_4
+                         <\frac{34}{59}<\inf_{n\ge5}\gamma_n.
+\]
+In \Thm{th:small} we specify $\gamma_3$ and $\gamma_4$ by isolated
+solutions of finite systems involving two periodic products.
+At consecutive indices the first-order terms differ by only
+a quantity of order $n^{-2}$, so the asymptotic formula alone does not settle strict
+monotonicity.
+
+For $n\ge2$ and $0<\mu=\rho T<T$, Chitour, Colonius and Sigalotti
+\cite[Definitions~2.1--2.2, Theorem~6.5, (39), and Corollary~6.6]{CCS}
+proved for controllable single-input systems that
+$\RC(A_0)=\RD(-A_0)$, suppressing the fixed $T,\mu$.
+If $A_0$ is similar to $-A_0+2(\tr A_0)I/n$, they also proved
+$\RC(A_0)=\RD(A_0)-2(\tr A_0)/n$. Their gain has the opposite
+sign, which leaves the optimization unchanged. Their whole-line
+signals restrict to \eqref{eq:pe}. Conversely, extending any signal
+in \eqref{eq:pe} by one at negative times preserves the bound
+since $r+\int_0^{T-r}\alpha\ge\int_0^T\alpha$ for $0\le r\le T$.
+
+The published definitions assume $\mu<T$, while Definition~2.1
+of \cite{CCS} in arXiv version~2 allows equality.
+At $\mu=T$ both rates are infinite by pole assignment.
+For $n=1$ and $\rho>0$, integrating \eqref{eq:plant} with
+$b_0K\to+\infty$ for convergence and $b_0K\to-\infty$ for
+divergence gives the same conclusion,
+since $\int_0^t\alpha\ge\rho(t-T)$.
+Our equivalence for infinite rates on the same plant holds without
+a similarity assumption. With a common Lipschitz bound on the signals,
+Mazanti, Chitour and Sigalotti \cite[Theorem~3.1]{MCS} obtained
+arbitrarily fast convergence for every positive ratio in dimension two.
+
+For unrestricted
+continuous-time switching among a finite list of generators with convex
+combinations allowed, Bochi and Morris \cite[Theorem~3.9]{BM} study
+whether asymptotic stability for each periodic switching law implies
+uniform exponential stability. They obtain this implication in
+dimensions at most three. Morris \cite[Theorem~1]{Morris} gives a
+counterexample with four matrices of order four. In \Prop{prop:period}(2) we fix $T$ and test \eqref{eq:period}
+on all admissible piecewise constant binary signals of period $T$
+with one gain per prescribed exponent. Equal-integral approximation
+then extends this test to measurable periods.
+
+\paragraph{Organization.}
+The reduction in \sect{sec:threshold} and the scalar response in
+\sect{sec:response} lead to the variational formula in
+\sect{sec:formula}. Its proof requires two approximations.
+In Sections~\ref{sec:compact} through~\ref{sec:recovery} we extract
+limits from finite systems and construct finite systems of every
+sufficiently large order from limiting data. We use these arguments
+again to obtain effective bounds in \sect{sec:effective} and to
+characterize and realize the limiting spectra in
+Sections~\ref{sec:optimal} and~\ref{sec:laws}.
+
+For explicit comparisons between dimensions, \sect{sec:compare}
+connects the threshold to the finite calculations in the appendices.
+\app{app:dual} gives rational certificates for strict lower bounds
+on the price. Appendices~\ref{app:compression}--\ref{app:support}
+prove the quantitative estimates, and
+Appendices~\ref{app:small}--\ref{app:blocks} supply the calculations
+in dimensions three and four.
+
+\paragraph{Conventions and notation.}
+State spaces and feedbacks are real. We take spectra over $\C$.
+For a square matrix $D$, $\ab D$ and $\spr D$ denote the maximum real
+part and the maximum modulus of its eigenvalues. Roots are counted with
+multiplicity.
+
+The matrix $J=J_n$ has ones on the first superdiagonal
+and zeros elsewhere, $e=e_n$ is the last coordinate vector, and $I$
+is the identity of the indicated size. We put $d=1/n$ and write
+$\Hp=\{z\in\C:\real z>0\}$, $\ii^2=-1$, and
+$\Lap h(z)=\int_0^\infty \ee^{-zt}h(t)\dd t$.
+All terminating decimals used in inequalities denote rationals.

@@ -1,0 +1,9 @@
+coordinate bound [15.29739563930984935789242106365696261 +/- 3.12e-36]
+point upper bounds [0.0002991575644 +/- 1.84e-14] [0.02226213801 +/- 1.53e-12] [0.07872098557 +/- 2.30e-12] [0.2211987099 +/- 2.75e-11] [0.2828431180 +/- 1.21e-11] [0.2828431180 +/- 1.21e-11] [0.2379429118 +/- 1.17e-11] [0.2256369345 +/- 2.16e-11] [0.1432462548 +/- 1.42e-11] [0.2272742894 +/- 4.76e-11]
+segment endpoints, max residual incl. coordinate factor 0 [0.2666666667 +/- 3.34e-11] [7.319502573e-10 +/- 2.14e-20]
+segment endpoints, max residual incl. coordinate factor [0.2666666667 +/- 3.34e-11] [0.5333333333 +/- 3.34e-11] [5.135549609e-8 +/- 3.36e-19]
+segment endpoints, max residual incl. coordinate factor [0.5333333333 +/- 3.34e-11] [0.8000000000 +/- 3e-15] [2.084821429e-9 +/- 3.78e-19]
+segment endpoints, max residual incl. coordinate factor 0 [0.2166666667 +/- 3.34e-11] [3.838379396e-10 +/- 2.37e-20]
+segment endpoints, max residual incl. coordinate factor [0.2166666667 +/- 3.34e-11] [0.4333333333 +/- 3.34e-11] [6.918301871e-8 +/- 4.44e-18]
+segment endpoints, max residual incl. coordinate factor [0.4333333333 +/- 3.34e-11] [0.6500000000 +/- 1e-15] [2.011809831e-9 +/- 3.60e-19]
+PASS switching separation

@@ -1,0 +1,276 @@
+\section{A moving zero and a counting law for the poles}\label{sec:compact}
+
+To prove \Prop{prop:necessary}, we need estimates uniform in
+dimension even when the original closed-loop matrices have no
+uniform bound. We apply the same resolvent transformation to both
+generators. The reciprocal
+$1/F_n$ in \eqref{eq:finiteF} has a zero of order $n$ at $n$.
+For $0<s<1/4$ the transformation moves this zero to $n-s$ in
+$S_{n,s}(\zeta)=F_n(s)/F_n(s+\zeta)$, as in \eqref{eq:quotient}.
+Removing it gives a pole count uniform in dimension and explicit
+tail estimates for \sect{sec:effective}.
+
+\subsection{A bounded rank-one difference}
+
+Fix a feasible price $c^{(n)}\le2$ and work in its norm in
+\eqref{eq:feasible}. For $0<s<1/4$ set
+\[
+      D_s=D(I-sD)^{-1}=\frac{(I-sD)^{-1}-I}{s},
+                      \qquad D=A,B.
+\]
+Integrating $\ee^{svD}$ against $\ee^{-v}\dd v$ gives the resolvent
+$(I-sD)^{-1}$. Expanding the exponential of $D_s$ in powers of the
+resolvent gives
+\begin{align}
+ \norm{\ee^{tA_s}}&\le\exp\!\left(\frac{c^{(n)}t}{1-sc^{(n)}}\right),
+       &\norm{\ee^{tB_s}}&\le1, \label{eq:regularflow}\\
+ \norm{A_s}&\le3/s, & \norm{B_s}&\le2/s . \notag
+\end{align}
+Put $b_s=(I-sA)^{-1}e$ and $k_s=k(I-sB)^{-1}$. Since $A-B=ek$,
+the resolvent identity gives
+\begin{equation}\tag{5.1a}\label{eq:resdiff}
+       (I-sA)^{-1}-(I-sB)^{-1}=s b_s k_s,\qquad A_s-B_s=b_s k_s .
+\end{equation}
+The norm of $A_s-B_s$ equals $\norm{b_s}\norm{k_s}_*\le5/s$, where the star
+denotes the dual norm. Consequently, with $M_s=5/s$ and
+$h_{n,s}(t)=k_s\ee^{tB_s}b_s$,
+\begin{align}
+ |h_{n,s}^{(j)}(0)|&\le M_s(2/s)^j,\qquad
+       \norm{h_{n,s}}_\infty\le M_s ,\label{eq:deriv}\\
+ |R_{h_{n,s}}(t,0;u)|
+    &\le M_s\exp\!\left(\frac{c^{(n)}}{1-sc^{(n)}}\off(t,0)\right).
+          \label{eq:regularR}
+\end{align}
+Indeed, let $\Phi_{u,s}$ be the transition for
+$B_s+u b_s k_s=(1-u)B_s+u A_s$. As in the proof of
+\Prop{prop:poly}, variation of constants shows that
+$k_s\Phi_{u,s}(t,0)b_s$ solves \eqref{eq:volterra} with kernel
+$h_{n,s}$ and initial time zero. Thus
+\begin{equation}\tag{5.3a}\label{eq:resresponse}
+        k_s\Phi_{u,s}(t,0)b_s=R_{h_{n,s}}(t,0;u).
+\end{equation}
+The bound \eqref{eq:regularR} follows by applying
+\eqref{eq:regularflow} to binary products and then using
+equal-integral approximation for measurable $u$ as in
+\sect{sec:unrestricted}.
+
+The eigenvalues of $A_s$ equal $1/(n-s)$. If $-\ell_{nj}$ are the
+eigenvalues of $B$, put $\lambda_{nj}=\ell_{nj}/(1+s\ell_{nj})$.
+These are the negatives of the eigenvalues of $B_s$ and satisfy
+\begin{equation}\label{eq:disks}
+ \real\lambda_{nj}\ge s|\lambda_{nj}|^2,\quad
+ \frac{n}{n-s}+\sum_j\real\lambda_{nj}=k_s b_s\le M_s,\quad
+ \sum_j|\lambda_{nj}|^2\le M_s/s .
+\end{equation}
+Here the first inequality uses $\real\ell_{nj}\ge0$ and the equality
+is the trace of the rank-one difference.
+
+\subsection{Removing the full multiplicity before taking limits}
+
+Write $P_{n,s}(\zeta)=\prod_j(1+\lambda_{nj}\zeta)$. By
+\eqref{eq:ranklap} and the definition of $D_s$ we have, for
+$\zeta\in\Hp$,
+\begin{equation}\label{eq:quotient}
+   S_{n,s}(\zeta)
+      :=\frac{(1-\zeta/(n-s))^n}{P_{n,s}(\zeta)}
+       = \frac{F_n(s)}{F_n(s+\zeta)}
+       = 1-\Lap h_{n,s}(1/\zeta) .
+\end{equation}
+At $\zeta=n-s$ we use the removable value zero for the quotient
+involving $F_n$. Taking the limit of the numerator alone would give only
+$\ee^{-\zeta}$. To retain the effect of all $n$ zeros we estimate
+the quotient on a slightly larger half-plane.
+
+\begin{lemma}\label{lem:remove}
+Let $K_s=10^9/s^2$ and $Q_s=400/s^2$. For $\real\zeta\ge0$,
+\begin{equation}\label{eq:half}
+    K_s|1+\zeta|^2 |P_{n,s}(\zeta)|
+          \ \ge\ \left|1+\frac{\zeta+s/2}{n-s}\right|^n .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:countfinite}
+            \#\{j:|\lambda_{nj}|\ge r\}\le Q_s/r\qquad(r>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $v=s/2$. By \eqref{eq:quotient},
+$S_{n,s}(\zeta)=S_{n,v}(\zeta+v)/S_{n,v}(v)$.
+For $\real\zeta\ge-s/4$, the Laplace integral and \eqref{eq:deriv}
+give
+\[
+        |S_{n,v}(\zeta+v)|\le 1+(5/v)(4/s)|\zeta+v|^2 .
+\]
+Also $|1/S_{n,v}(v)|\le\ee^9$. Indeed,
+$-n\log(1-v/(n-v))\le nv/(n-2v)<1$, and by
+\eqref{eq:disks} with parameter $v$,
+\[
+  \log |P_{n,v}(v)|\le
+           v\sum_j\real\lambda_{nj}(v)
+           +\tfrac12v^2\sum_j|\lambda_{nj}(v)|^2\le 15/2 .
+\]
+It follows that $S_{n,s}(\zeta)/(1+\zeta)^2$ is bounded there by
+$K_s$. Here $|1+\zeta|\ge 1-s/4$ and $|\zeta+v|\le|1+\zeta|$.
+
+Let $N=n-s$. To remove the zero of order $n$ while preserving the
+boundary estimate, we divide $S_{n,s}(\zeta)/(1+\zeta)^2$ by
+\[
+                   \left(\frac{\zeta-N}{\zeta+N+s/2}\right)^n .
+\]
+The singularity at $N$ is removable. The divisor has modulus one
+on the line $\real\zeta=-s/4$ and tends to one at infinity.
+The maximum modulus principle therefore gives the same bound for
+the quotient. Cancelling the numerator yields \eqref{eq:half}.
+
+To deduce the counting estimate we use Harnack's inequality. For a nonnegative
+harmonic $U$ in $\Hp$, $x>0$ and $\zeta\in\Hp$, one has
+\begin{equation}\label{eq:harnack}
+  \frac{1-\theta}{1+\theta}U(x)\le U(\zeta)
+       \le\frac{1+\theta}{1-\theta}U(x),\qquad
+             \theta=\left|\frac{\zeta-x}{\zeta+x}\right|.
+\end{equation}
+This follows by mapping $x$ to the disk center and bounding the
+Poisson kernel on circles with radii tending to one. In particular
+$U(x)/x$ is nonincreasing on the positive axis. By \eqref{eq:half},
+\begin{equation}\label{eq:Un}
+  U_{n,s}(\zeta)=\log\big(K_s |1+\zeta|^2 |P_{n,s}(\zeta)|\big)
+        -n\log\left|1+\frac{\zeta+s/2}{n-s}\right|
+\end{equation}
+is nonnegative and harmonic in $\Hp$. By \eqref{eq:disks},
+$U_{n,s}(1)\le\log(4K_s)+5/s+5/(2s^2)\le100/s^2$.
+For $x\ge1$ it follows that
+$\log P_{n,s}(x)\le(100/s^2+2)x$.
+Each factor has modulus at least one, and each with
+$|\lambda_{nj}|\ge1/x$ contributes at least $(\log 2)/2$ to this
+logarithm. This gives \eqref{eq:countfinite} for $r\le1$.
+For $r>1$ use the sum of squares in \eqref{eq:disks}.
+\end{proof}
+
+We can now take limits without a quadratic term in the exponential.
+\begin{proof}[Proof of \Prop{prop:necessary}]
+We group the parameters $\lambda_{nj}$ into real singletons and
+conjugate pairs, order the groups by decreasing modulus and pad
+the list with zeros. Passing to a subsequence, we may assume that
+each group has a fixed type and a limiting value and that the
+total real part tends to $T_s$. The two members of a conjugate
+pair may have the same real limit.
+For group $j$ the modulus is at most $Q_s/j$, so the sum of squares
+beyond group $m$ is at most $2Q_s^2/m$. On any fixed disk we may use
+\begin{equation}\label{eq:logtail}
+          |\log(1+w)-w|\le 2|w|^2\qquad(|w|\le1/2)
+\end{equation}
+on the entire tail for $m$ sufficiently large.
+Writing $\lambda_j$ for the individual nonzero limits, we get locally
+uniform convergence
+\[
+     P_{n,s}(\zeta)\longrightarrow
+     P(\zeta)=\exp\!\left((T_s-\textstyle\sum_j\real\lambda_j)\zeta\right)
+                                 \prod_j(1+\lambda_j\zeta).
+\]
+The exponential coefficient is nonnegative by the finite partial
+sum bounds. Each nonzero limit lies in $\Hp$ by \eqref{eq:disks}.
+Thus $F_n(s+\zeta)/F_n(s)\to f(\zeta)=\ee^\zeta P(\zeta)$, which
+satisfies \eqref{eq:profile}. Taking limits in \eqref{eq:half}
+gives $K_s|1+\zeta|^2|P(\zeta)|\ge\ee^{\real\zeta+s/2}$.
+The exponential in this bound and the factor $\ee^\zeta$ in
+$f$ each contribute one unit to the exponent in \eqref{eq:type}.
+
+By \eqref{eq:deriv}, after a further diagonal extraction the Taylor
+coefficients of $h_{n,s}$ converge and the series converge locally
+uniformly on $\C$ to an entire function $h$ bounded by $M_s$ on
+the positive real axis. Dominated convergence in \eqref{eq:quotient}
+gives \eqref{eq:transform}. On each fixed time interval, convergence
+of \eqref{eq:ordered} passes \eqref{eq:regularR} to the limit, giving
+\eqref{eq:Rnecess}.
+\end{proof}
+
+\subsection{Counting poles from growth on a ray}
+
+To approximate a limiting product by polynomials we need a sharper
+count than \eqref{eq:countfinite}. This is a Tauberian question.
+Differentiating the logarithmic integral below leads to a Stieltjes
+transform. For a fixed nonzero positive measure $\sigma$ with
+$\int(1+t)^{-1}\dd\sigma(t)<\infty$, Karamata's theorem relates regular
+variation of the transform and of the distribution function
+\cite[Theorem~A.7]{LW}. We give a direct proof for varying measures
+and allow the leading coefficient to vanish. We use vague convergence
+on $(0,\infty)$, that is, convergence against continuous functions of
+compact support.
+
+\begin{lemma}\label{lem:measure}
+Suppose positive measures $\nu_i$ on $(0,\infty)$ satisfy
+$\nu_i([v,\infty))\le C/v$ for all $v>0$, and
+\begin{equation}\label{eq:measure}
+      \frac12\int\log(1+t^2v^2)\dd\nu_i(v)\longrightarrow \beta t
+                                          \qquad(t>0).
+\end{equation}
+Then $\nu_i$ converge vaguely to $(2\beta/\pi)v^{-2}\dd v$, and
+$\nu_i([v,\infty))\to 2\beta/(\pi v)$ for every $v>0$.
+\end{lemma}
+\begin{proof}
+The tail bound gives subsequential vague compactness, for instance
+by diagonal selection of the monotone tail functions at rational
+arguments. In \eqref{eq:measure} the integrals over $(0,\eta)$
+and $(L,\infty)$ are $O_t(\eta)$ and $O_t((1+\log L)/L)$ for
+$0<\eta<1<L$, by summation on dyadic intervals. Using continuous cutoffs in \eqref{eq:measure} and then removing
+them, we obtain for
+each vague limit $\nu$
+\[
+          \frac12\int_{(0,\infty)}\log(1+t^2v^2)\dd\nu(v)=\beta t
+                                  \qquad(t>0).
+\]
+Integration by
+parts verifies this identity for $(2\beta/\pi)v^{-2}\dd v$.
+
+Differentiating in $t^2$ determines all integrals of
+$v^2/(1+t^2v^2)$. On compact positive parameter intervals the
+derivatives are dominated by a constant times $\min(v^2,1)$.
+We push the finite measure $v^2(1+v^2)^{-1}\dd\nu$ forward by
+$w=v^2/(1+v^2)$. For the resulting measure we thus know the
+integrals of $1/(1+(t^2-1)w)$. Expanding about $t^2=1$ determines
+all its moments.
+Polynomial approximation on $[0,1]$ proves uniqueness. The limit
+has no atoms, and the uniform tail bound then gives convergence
+on $[v,\infty)$.
+\end{proof}
+
+For a product as in \eqref{eq:profile}, write
+$N_f(r)=\#\{j:|\lambda_j|\ge r\}$. The exponent $a$ is uniquely
+determined by $f$ since its zeros determine the entire list and the
+grouped product is fixed.
+\begin{prop}\label{prop:count}
+For $(f,h)\in\Adm$ there is $\beta\ge0$ such that
+\begin{equation}\label{eq:count}
+        D:=\lim_{x\to\infty}\frac{\log f(x)}x=a+\beta\ge2,\qquad
+        \lim_{r\downarrow0}rN_f(r)=\frac{2\beta}{\pi}.
+\end{equation}
+More precisely $r\sum_j\delta_{|\lambda_j|/r}$ converges vaguely
+to $(2\beta/\pi)v^{-2}\dd v$.
+\end{prop}
+\begin{proof}
+By \eqref{eq:type} and $(1+|\zeta|)^2\le2|1+\zeta|^2$ on $\Hp$,
+\[
+       U(\zeta)=\log(2K|1+\zeta|^2|f(\zeta)|)-2\real\zeta
+\]
+is nonnegative harmonic. By \eqref{eq:harnack}, $U(x)/x$ has a
+finite nonnegative limit as $x\to\infty$. Thus $D$ exists and
+$D\ge2$. The factors have modulus at least one on the positive
+axis, so $\beta=D-a\ge0$. Counting factors at $x=1/r$ as in
+\Lem{lem:remove} gives $N_f(r)\le C/r$. For each factor,
+\begin{equation}\label{eq:logreal}
+ 0\le\log|1+x\lambda|-\half\log(1+x^2|\lambda|^2)
+ =\half\log\!\left(1+\frac{2x\real\lambda}{1+x^2|\lambda|^2}\right)
+ \le x\real\lambda .
+\end{equation}
+After division by $x$ the difference tends to zero for each fixed
+$\lambda$. Since the real parts are summable, the sum of the
+normalized differences tends to zero by dominated convergence.
+Taking $x=t/r$ now gives
+\eqref{eq:measure} for $r\sum_j\delta_{|\lambda_j|/r}$.
+\Lem{lem:measure} proves both assertions.
+\end{proof}
+
+In particular, if $a<2$, infinitely many poles must approach zero.
+A finite change to the pole list cannot affect the coefficient
+$\beta$. We use this freedom first to damp the response and then to
+approximate the remaining small poles by an explicit sequence.
+

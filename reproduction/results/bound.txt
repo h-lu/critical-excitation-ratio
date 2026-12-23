@@ -1,0 +1,9 @@
+tail from 73 PASS
+S coefficients SHA256 bd8c2253d4670774c42bd59f11975a760e8e2eb65c4de097d68a0b7a9282503e
+Bernstein rows 73 leaves 384 max depth 9
+rows 12 to 72 count 61 cells 0 1000 1001 101 11
+rows 4 to 11 count 8 cells 0 10000 10001 1001 101 11
+rows 1 to 3 count 3 cells 0 100000 100001 10001 1001 101 11
+rows 0 to 0 count 1 cells 0 1000000 10000010 100000110 100000111 100001 10001 1001 101 11
+positive for all s>0 and 0<=v<=1/25 PASS
+second Gram recurrence PASS

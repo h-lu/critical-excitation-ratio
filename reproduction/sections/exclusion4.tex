@@ -1,0 +1,325 @@
+\section{Excluding the other rows in dimension four}\label{app:exclude4}
+
+To prove \Prop{prop:onepulse} for $n=4$, we first exclude a cone
+of large coefficients by homogeneous rescaling. Outside this cone,
+the polynomial of every sufficiently large row has a real root
+that we can isolate. We use this root to parametrize the remaining
+rows on a bounded set. Near the contact point, the neutral
+full-transmission eigenvalue leads to a one-sided condition in
+addition to stationarity in the three variables of \eqref{eq:nine}.
+
+\subsection{A homogeneous exclusion}
+
+Use the Pascal change of coordinates of \app{app:exclude3} in
+dimension four. In these coordinates $D_1$ is the companion
+matrix $H$ of
+\[
+                p(z)=z^4+Uz^3+Vz^2+Wz+X .
+\]
+The interruption matrix at $a_*$ is $O(s)=\ee^{-a_*s}\ee^{sN_c}$
+where
+\[
+               N_c=PJP^{-1}=
+               \begin{pmatrix}
+                -1&1&0&0\\0&-1&1&0\\0&0&-1&1\\-1&4&-6&3
+               \end{pmatrix}.
+\]
+Suppose $\spr M_k(a_*;s,t)\le1$ for every $s,t>0$, as in
+\Prop{prop:onepulse}. As in order three,
+all roots of $p$ lie in the closed left half-plane. Pairing the
+real roots and grouping the conjugate pairs, we can write $p=(z^2+g z+h)(z^2+j z+l)$ with
+$g,h,j,l\ge0$. It follows that
+\begin{align}
+ U,V,W,X&\ge0,\qquad UV\ge W,\qquad V^2\ge4X,\qquad
+                W(UV-W)\ge U^2X,\label{eq:hur4}\\
+ \det(I+\sigma O(s)\ee^{tH})&\ge0\qquad(\sigma=\pm1,\ s,t>0).
+                                      \label{eq:det4}
+\end{align}
+For instance $W(UV-W)-U^2X=gj[(h-l)^2+(g+j)(gl+hj)]$.
+In \eqref{eq:det4} we use the sign convention with a plus sign
+in front of $\sigma$.
+
+We first verify
+\begin{equation}\label{eq:cone4}
+        \mathcal L:=0.314V+0.191W+0.064X<6.420+0.372U .
+\end{equation}
+If it fails, put $(q,u,v,w,x)=(1,U,V,W,X)/\mathcal L$.
+Then
+\begin{equation}\label{eq:coneregion}
+ \begin{gathered}
+  0\le(q,u,v,w)\le(5/32,11/4,13/4,21/4),\qquad
+  x=(1000-314v-191w)/64\ge0,\\
+  6420q+372u\le1000,\qquad uv\ge wq,\qquad
+            v^2\ge4qx,\qquad w(uv-wq)\ge u^2 x .
+ \end{gathered}
+\end{equation}
+With $H'=qJ-e(x,w,v,u)$ we have $\ee^{\tau H'}=\ee^{q\tau H}$.
+The subdivision in \sect{sec:replay4} gives a finite closed
+cover of the rectangle in \eqref{eq:coneregion}. For each terminal
+box either one necessary inequality fails throughout the box or
+$\det(I+O(s)\ee^{\tau H'})<0$ throughout it at a single pair
+$(s,\tau)$ chosen from
+\begin{equation}\label{eq:coneinputs}
+ \begin{gathered}
+ (1.4,2.5),\ (1.75,4.25),\ (1.25,1.8),\ (1.8,2),\ (0.95,2.3),\\
+ (1.75,7),\ (1.2,3.2),\ (1.8,10),\ (1.75,1.2).
+ \end{gathered}
+\end{equation}
+Here and below, extension of a search box to zero reciprocal
+parameter only enlarges the set to be excluded. This argument
+requires no prior bound on the number of fast roots.
+
+\subsection{The two remaining regions}
+
+If $U\le32$, \eqref{eq:cone4} implies
+\[
+       (U,V,W,X)\in[0,32]\times[0,60]\times[0,100]\times[0,300].
+\]
+On each terminal box of this rectangle, \sect{sec:replay4}
+either excludes it by \eqref{eq:hur4}--\eqref{eq:cone4} or
+certifies transfer to the large-root region by
+\begin{equation}\label{eq:fast4}
+           U>6,\qquad (V-2(U-2))(U-2)^2+X<0.
+\end{equation}
+In fact \eqref{eq:fast4} implies $p(-(U-2))<0$.
+When $U\ge32$ this condition holds automatically, since
+\[
+       V+X/(U-2)^2\le\mathcal L/0.314
+        < (6.42+0.372U)/0.314<2(U-2).
+\]
+Thus in both cases there is a real root $-r$ with $r>U-2>4$.
+
+Write $p=(z+r)(z^3+Az^2+Bz+C)$ and $x=1/r$.
+Then $(U,V,W,X)=(r+A,rA+B,rB+C,rC)$ and $0\le A<2$.
+By \eqref{eq:cone4},
+$(0.314+0.191r)B\le6.42+0.372r+(0.372-0.314r)A$,
+whence $B\le8$. The cubic has $0\le C\le AB\le16$.
+The remaining region is contained in
+\begin{equation}\label{eq:fastregion}
+ \begin{gathered}
+   (A,B,C,x)\in[0,2]\times[0,8]\times[0,16]\times[0,1/4],
+                                               \qquad C\le AB,\\
+   314(A+xB)+191(B+xC)+64C\le6420x+372(1+xA).
+ \end{gathered}
+\end{equation}
+Let $F$ be the cubic companion and
+\[
+ T=\begin{pmatrix}
+  1&0&0&-x^3\\0&1&0&x^2\\0&0&1&-x\\-C&-B&-A&1
+ \end{pmatrix}.
+\]
+Its determinant is $1-Ax+Bx^2-Cx^3\ge(1-Ax)(1+Bx^2)\ge1/2$.
+The first three columns give the invariant graph of $F$, and the
+last is a fast eigenvector. By \eqref{eq:det4},
+\begin{equation}\label{eq:graph}
+    D_\sigma(s,t):=
+      \det\!\left(T+\sigma O(s)T\diag(\ee^{tF},f_0)\right)\ge0,
+             \qquad f_0=\ee^{-t/x}.
+\end{equation}
+For $t=xd$ with $d>0$ the fast factor is exactly $\ee^{-d}$.
+For a duration bounded away from zero we may enclose the factor by
+$[0,\exp(-\inf t/\sup x)]$ throughout a box.
+
+\subsection{Strict concavity and a one-sided derivative}\label{sec:local4}
+
+The closed cover in \sect{sec:replay4} reduces
+\eqref{eq:fastregion} to the following neighborhood of the
+solution. Put
+\[
+ (A_0,B_0,x_0)=(2u_*,u_*^2+w_*^2,h_* /(1-h_*)),\quad
+   (l,m,j)=(A-A_0,B-B_0,x-x_0).
+\]
+The neighborhood has $|l|,|m|\le0.002$, $|j|\le0.0003$,
+$0\le C\le0.0002$. Take moving durations
+\begin{align*}
+ s&=s_{1*}-0.16l+0.05m-1.50j,
+       & t&=x(t_{1*}/x_0-\log(x/x_0)),\\
+ v&=s_{2*}+0.24l+0.05m-1.07j,
+       & y&=t_{2*}-0.65l-3.03m+1.03j .
+\end{align*}
+All four are strictly positive on the box. Set
+$\Psi=D_+(s,t)+\theta_*D_+(v,y)$ with the sign of \eqref{eq:graph}.
+The calculation in \texttt{four/local.py} checks two strict
+derivative conditions at $126$ bits. For each condition unresolved
+boxes are bisected in $A,B,x$ by the largest width divided by
+the corresponding initial radius $0.002,0.002,0.0003$, with the
+first maximizer chosen.
+
+\paragraph{The transverse derivative.}
+We first check $\partial_C\Psi<0$ throughout the box. The derivative of
+$\ee^{tF}$ is the upper right block of
+\[
+     \exp\!\left(t\begin{pmatrix}F&-e_3 e_1\T\\0&F\end{pmatrix}\right)
+\]
+by the exponential series. We differentiate each determinant one
+column at a time and add the results, including the dependence
+of $T$ on $C$. The check uses $4095$ nodes in $A,B,x$, keeping the
+full $C$ interval.
+
+\paragraph{Strict concavity on the face.}
+On the face $C=0$ the two nonreal slow roots are $r'$ and its
+conjugate, where $r'=-A/2+\ii\omega$ and $\omega=\sqrt{B-A^2/4}$.
+Use $b(0)$, $\real b(r')$ and $\imag b(r')$ from \eqref{eq:T4}
+as the first three columns of $T$. From their first three components
+the determinant of the change of basis is $B\omega>0$. The function tested is
+$\Phi=B\omega\,\Psi|_{C=0}$. The first fast factor now equals
+$(x/x_0)\ee^{-t_{1*}/x_0}$. In $511$ nodes, second-order
+differentiation gives signs $-,+,-$ for the three leading minors
+of the Hessian of $\Phi$ in $A,B,x$.
+
+At $C=0$ the two determinant terms in $\Phi$ are the normalized
+determinants of \eqref{eq:nine} multiplied by the same positive
+basis determinant, with $u=A/2$, $w=\omega$, $h=x/(1+x)$.
+Both vanish at the center. The duration derivatives vanish there
+and the combined parameter derivatives vanish by \eqref{eq:nine}.
+Thus $\Phi=0$ and $\nabla\Phi=0$ there exactly. Strict concavity
+gives $\Phi<0$ elsewhere on the face. The transverse inequality
+then excludes $C>0$ throughout. Hence the only possible row in
+this neighborhood is $k_*$.
+
+
+\subsection{Reconstructing the global exclusion}\label{sec:replay4}
+
+The file \texttt{checks/four/partition.json} embedded as specified
+in \sect{sec:data} contains a separate byte stream for each of
+twelve initial trees. The keys are \texttt{cone-0},
+\texttt{bounded-}$l$ and \texttt{fast-}$l$, where $l$ denotes the
+integer left endpoint in the lists for $U$ and $1024x$ below.
+After Base64 decoding and zlib decompression, each stream lists
+the nodes in preorder. A byte $32+j$, $0\le j\le3$, splits
+coordinate $j$ at the midpoint, with coordinates numbered from zero
+in the displayed order. The lower closed child comes first.
+Each other byte is a leaf test number, starting at one.
+The streams contain $541990$ nodes, including $271001$ leaves.
+
+Each initial leaf defines a reference box for both computations
+in Table~\ref{tab:trees4}. If the selected test is inconclusive,
+we subdivide further. Every descendant retains the test number
+and midpoints of the reference box, but we evaluate the variable
+terms on the current subbox. In particular the $x$ in $t=xd$ varies even
+when $d$ is fixed. Each computation checks interior splits, complete
+consumption of the streams and a valid whole-box test on every
+terminal subbox. Internal nodes need no sign decision.
+
+\paragraph{Tests for the homogeneous and bounded regions.}
+For \eqref{eq:coneregion} we start with one box. Test 1 discards
+a box if an inequality in \eqref{eq:coneregion} fails throughout it.
+Tests 2 through 10 seek a negative determinant at the respective
+pairs in \eqref{eq:coneinputs}, with $\sigma=1$.
+
+For the bounded region we split $U$ at $0,3,6,10,32$. Test 1
+discards a box only if one of the inequalities in \eqref{eq:hur4}
+or \eqref{eq:cone4} fails throughout the box. For \eqref{eq:cone4}
+we require the strict reverse inequality on the box. Test 2
+transfers the whole box to the large-root case when
+\eqref{eq:fast4} holds throughout. The remaining tests seek a negative
+determinant in \eqref{eq:det4}. With $m,p$ the reference midpoints
+of $U,V$, respectively, write $\tau=(1.42+\log(1+0.46m))/(1+m)$.
+The durations in Table~\ref{tab:bounded} have $\sigma=1$ except
+for test 8, which has $\sigma=-1$.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rllrll}
+\toprule
+Test & $s$ & $t$ & Test & $s$ & $t$\\
+\midrule
+3 & $1.535-\frac{0.58}{1+0.19m}$ & $\tau$ & 6 & $1.82$ & $6.05$\\
+4 & $1.45$ & $\min(0.31,0.62\tau)$ & 7 & $1.8$ & $8$\\
+5 & $1.68$ & $\min(0.20,\tau)$ & 8 & $1.72$ & $2.7$\\
+9 & $1.45$ & $\min(0.85,1.2\tau)$ & 10 & $1.8$ & $5.2$\\
+14 & $0.94+0.06\min(6,m)$ & $1.55/\sqrt{p+0.32m^2}$ & 11 & $1.8$ & $6.6$\\
+15 & $1.25$ & $\min(0.44,0.85\tau)$ & 12 & $1.9$ & $10$\\
+16 & $1.45$ & $0.54$ & 13 & $1.8$ & $4$\\
+\bottomrule
+\end{tabular}
+\caption{Single-product tests for bounded quartic coefficients.}
+\label{tab:bounded}
+\end{table}
+
+\paragraph{Tests for a large real root.}
+For \eqref{eq:fastregion} we split $1024x$ at
+$0,8,16,24,40,80,160,256$. Test 1 discards a box if an inequality in \eqref{eq:fastregion}
+fails throughout it. Test 2 transfers a box contained in the
+neighborhood of \sect{sec:local4} to the local argument.
+In \eqref{eq:graph} we use $\sigma=-1$ for test 10 and $\sigma=1$
+for tests 3 through 9. The following choices specify
+the durations, with $m$ the reference midpoint of $x$.
+\begin{itemize}
+\item In test 3 use $s=1.536-2.6m/(1+6m)$, $t=xd$,
+$d=4.60904-\log(m/0.01831450178)$. In test 4 use $s=1.38$
+and replace $d$ by $\min(1.45,d)$.
+\item In test 5 put $(l,m',j)=(A-0.214831285924,B-0.742733373911,
+x-0.018314501778)$ and use
+\[
+  s=1.82531177+0.24l+0.05m'-1.07j,\qquad
+  t=6.06201417-0.65l-3.03m'+1.03j .
+\]
+Use $(1.8,6)$ instead when the enclosures extend below $s=1$,
+below $t=3$ or above $t=10$. Test 6 uses the sum of test 3 and
+$0.43955238836$ times test 5.
+\item Tests 7 to 10 use $(1.8,7.9),(1.815,5.95),(1.9,10)$ and
+$(1.8,2.8)$ respectively.
+\end{itemize}
+These choices are legitimate because the necessary condition holds
+at every pair of positive durations for each row. The lower bounds
+on the durations, or on $d$ in a duration $xd$, are checked when
+used. In particular, the decimal weight in test 6 is a positive
+rational, whereas the local argument uses the exact $\theta_*$.
+
+\paragraph{Enclosure on a box.}
+With normalized coordinates $|z_i|\le1$ we represent a scalar
+or matrix by $M+\sum_{i=1}^4 z_i G_i+E$, where $|E|\le R$
+entrywise and $H_0=\sum_i |G_i|$. In a product with primed data
+we retain the constant and linear terms. The entrywise remainder
+is bounded by
+\[
+        |M|R'+R|M'|+(H_0+R)(H_0'+R').
+\]
+For matrix exponentiation keep $\ee^M$ and the four Fr\'echet
+derivatives $\mathrm d\exp(M)[G_i]$, using upper triangular
+block exponentials as for the transverse test. A remainder bound is
+\[
+      \exp(|M|+H_0+R)-\exp(|M|)
+                            -\mathrm d\exp(|M|)[H_0] .
+\]
+Indeed these are the terms of the ordered series left after removing
+the pure center terms and terms with exactly one linear insertion,
+with absolute values taken in the factors. For a scalar one can
+use $\ee^M(\ee^{H_0+R}-1-H_0)$. The program \texttt{four/cover.py}
+scales the argument by a power of two before exponentiating and
+then squares back. It expands each determinant by the two-row
+minors, propagating all four linear terms to the end. A result is
+declared negative only when its center plus the sum of absolute
+linear bounds and the remainder is strictly negative.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Region & Initial nodes & Initial leaves & Extra splits I & Extra splits II\\
+\midrule
+Homogeneous &21129 &10565 &9 &73\\
+Bounded &367074 &183539 &3298 &2510\\
+Large real root &153787 &76897 &5025 &24259\\
+\bottomrule
+\end{tabular}
+\caption{Full covers in the two quartic calculations.}
+\label{tab:trees4}
+\end{table}
+
+For additional subdivisions, choose the first coordinate maximizing
+$r_j/(d_j+m_j)$, where $r_j,m_j$ are the current radius and midpoint.
+For the large-root region use $d=(0.33,0.25,0.26,0.04)$ in the
+first calculation and $(0.35,0.27,0.25,0.045)$ in the second.
+Both use $(2,1,1,0.9)$ elsewhere.
+
+Table~\ref{tab:trees4} gives the counts at $100$ bits for the
+first computation and $128$ bits for the second. The latter,
+\texttt{four/second.py}, shares the initial partition and test
+identifiers. It evaluates the matrix exponential by the degree-$14$
+Taylor polynomial after scaling to maximum absolute row sum
+$b\le0.45$, adding the entrywise error
+$b^{15}/(15!(1-b/16))$ before squaring back. It expands determinants
+by pairs of columns. Both computations exhaust all twelve trees.
+The only transfer out of the last region is to the neighborhood of \sect{sec:local4}. This finishes \Prop{prop:onepulse} for $n=4$.
+

@@ -1,0 +1,453 @@
+\section{Simultaneous limits after scaling the poles by dimension}\label{sec:laws}
+
+For every fixed positive radius, only a bounded number of poles
+can lie outside the disk of that radius by \eqref{eq:rawcount}.
+The product in \eqref{eq:normalized} therefore describes only
+part of the spectrum. We now count all poles at scale $1/n$.
+For each minimizer of \Thm{th:optimal}, we determine which limiting
+distributions can occur together with that minimizer at asymptotically
+optimal prices.
+
+\subsection{A harmonic inequality for the limiting law}
+
+Fix a minimizer $f$ and use $a,\beta,D_f$ from
+\eqref{eq:optimality}. Put $A_f=a-1$. We have
+\begin{equation}\label{eq:Af}
+     0\le A_f\le1,\qquad D_f=1+A_f+\beta\ge2,\qquad
+                       A_f(D_f-2)=0.
+\end{equation}
+For an asymptotically optimal sequence with $\Prof_n\to f$, consider
+the probability measures
+\begin{equation}\label{eq:bulk}
+           \nu_n=\frac1n\sum_{j=1}^n\delta_{n\ell_{nj}}
+                      \qquad\text{on }\overline\Hp .
+\end{equation}
+Since the eigenvalues are $-\ell_{nj}$, the points $n\ell_{nj}$
+belong to the closed right half-plane. We use weak convergence against
+bounded continuous functions.
+
+For a conjugation invariant probability $\nu$ on $\overline\Hp$
+with $\int\log(1+|w|)\dd\nu(w)<\infty$, put
+\begin{equation}\label{eq:V}
+  m_\nu=\int\real w\dd\nu(w),\qquad
+  V_\nu(\zeta)=\int\log|1+\zeta w|\dd\nu(w)-\log|1+\zeta|
+                                  \quad(\zeta\in\Hp).
+\end{equation}
+On compact subsets of $\Hp$, $|1+\zeta w|/(1+|w|)$ has a positive
+uniform lower bound, since $-1/\zeta$ lies strictly on the left.
+Thus $V_\nu$ is harmonic. When $V_\nu\ge0$, the limit
+$\delta_\nu=\lim_{x\downarrow0}V_\nu(x)/x$ exists, possibly infinite,
+by \eqref{eq:harnack}.
+
+\begin{theorem}\label{th:bulk}
+For a fixed minimizer $f$, the measures \eqref{eq:bulk} are tight
+along every asymptotically optimal sequence with $\Prof_n\to f$.
+Their possible weak limits, over all such sequences, are precisely
+the probabilities in \eqref{eq:V} satisfying
+\begin{equation}\label{eq:conditions}
+          \boxed{\quad m_\nu\le A_f,\qquad V_\nu\ge0
+                     \ \text{in }\Hp,\qquad \delta_\nu\le D_f-2 .\quad}
+\end{equation}
+Each such law can be realized together with $f$ by rows in all
+sufficiently large dimensions with strict margins at prices tending
+to $c_*$. Every such law satisfies
+\begin{equation}\label{eq:tailnu}
+          \nu(\{0\})=0,\qquad
+          \lim_{R\to\infty}R\nu\{|w|\ge R\}
+                     =\frac2\pi(1+\delta_\nu-m_\nu).
+\end{equation}
+The law is unique for this $f$ if and only if $\beta=1$. In that
+case it is the law of $\ii Y$ for a standard Cauchy random variable
+$Y$.
+\end{theorem}
+
+We prove necessity by bounding the real-part moment and the potential
+separately. We then derive the tail and uniqueness assertions from
+the three inequalities. The next two subsections construct rows
+realizing every admissible law together with the prescribed product.
+
+\begin{proof}[Necessity in \Thm{th:bulk}]
+\noindent\textbf{Step 1. Tightness and the real-part moment.}
+For $n\ge R\ge1$, \eqref{eq:rawcount} gives
+$\nu_n\{|w|\ge R\}\le C/R$. Enlarging the disk to contain the
+supports for $n<R$ proves tightness. For a weak limit $\nu$, apply
+the open-set inequality to $\{|w|>r\}$ for $1\le r<R$ and let
+$r\uparrow R$. Thus $\nu\{|w|\ge R\}\le C/R$ for $R>1$, giving
+logarithmic integrability. Symmetry is preserved. For a continuous cutoff supported on a fixed disk with
+values in $[0,1]$, the integral of $\real w$ times this cutoff is
+bounded for large $n$ by $\sum_{|\ell_{nj}|<r}\real\ell_{nj}$ for
+each fixed $r>0$. Taking limits as in \eqref{eq:lost} and increasing
+the cutoffs to one gives $m_\nu\le A_f$.
+
+\noindent\textbf{Step 2. The potential at two scales.}
+A pole tending to infinity may affect logarithmic integrals even
+though its mass tends to zero. We fix
+$0<s<1/4$ and replace $\ell_{nj}$ by
+$\lambda_{nj}=\ell_{nj}/(1+s\ell_{nj})$. For $|n\ell_{nj}|\le R$
+the corresponding scaled points differ by at most $sR^2/n$. Thus the
+weak limit is unchanged. By \eqref{eq:countfinite} the transformed
+probabilities have a uniform $Q_s/R$ tail bound for all $R>0$, so
+their logarithmic integrals converge by truncation. For
+$U_{n,s}$ of \eqref{eq:Un}, along the weakly convergent subsequence
+this gives
+\begin{align}
+    \frac1n U_{n,s}(n\zeta)&\longrightarrow V_\nu(\zeta)
+                              &&(\zeta\in\Hp),\label{eq:Unlarge}\\
+    U_{n,s}(y)&\longrightarrow
+          \log\big(K_s(1+y)^2 f(y+s)/f(s)\big)-2y-s/2
+                              &&(y>0).\label{eq:Unsmall}
+\end{align}
+Since $U_{n,s}\ge0$ by \eqref{eq:Un}, \eqref{eq:Unlarge} gives
+$V_\nu\ge0$. For \eqref{eq:Unsmall} we use \eqref{eq:quotient}
+and \eqref{eq:normalized} at fixed $y$. To compare the two
+scales, take $nx\ge y>0$. Then
+$U_{n,s}(nx)/(nx)\le U_{n,s}(y)/y$ by \eqref{eq:harnack}.
+Letting $n\to\infty$ and then $y\to\infty$ gives
+$V_\nu(x)/x\le D_f-2$ for every $x>0$. Passing to the limit as
+$x\downarrow0$ proves the last bound in \eqref{eq:conditions}.
+\end{proof}
+
+\paragraph{Mass at zero and the tail.}
+We now work directly with any law satisfying \eqref{eq:conditions},
+without assuming it has already been realized by a sequence of rows.
+Along the positive real axis divide \eqref{eq:V} by $\log x$ and
+let $x\to\infty$. The integral divided by $\log x$ tends to
+$1-\nu(\{0\})$ by logarithmic integrability. Thus $V_\nu\ge0$
+gives $\nu(\{0\})=0$. As $x\downarrow0$, the difference in
+\eqref{eq:logreal} divided by $x$ tends to $\real w$ and is
+dominated by it. Therefore
+\begin{equation}\label{eq:lawlog}
+    \half\int\log(1+x^2|w|^2)\dd\nu(w)
+                    =(1+\delta_\nu-m_\nu)x+o(x).
+\end{equation}
+Taking $x=1/R$ first gives a $C/R$ tail bound for large $R$.
+Now take $x=t/R$ and apply \Lem{lem:measure} to $R$ times the
+distribution of $|w|/R$. This proves \eqref{eq:tailnu}.
+
+\paragraph{Uniqueness for a fixed minimizer.}
+At $\beta=1$ both of the following restrictions apply.
+First, if $\beta\le1$, then $D_f=2$. By \eqref{eq:conditions},
+$V_\nu$ vanishes on the positive axis and hence everywhere by
+nonnegativity. For symmetric measures this is equivalent to
+\begin{equation}\label{eq:reslaw}
+              \int\frac{\dd\nu(w)}{z+w}=\frac1{z+1}
+                                      \qquad(z\in\Hp).
+\end{equation}
+Indeed differentiation on the positive axis, symmetry and analytic
+continuation give \eqref{eq:reslaw}. Conversely the analytic
+logarithms of $1+\zeta w$ in $\Hp$ can be chosen real in conjugate
+average on the positive axis. Their integrated derivative agrees
+by \eqref{eq:reslaw} with that of $\log(1+\zeta)$, and the
+integration constant vanishes by taking $\zeta\downarrow0$.
+One must still impose $m_\nu\le1-\beta$.
+
+Second, if $\beta\ge1$, then $A_f=0$, so the law is supported on the
+imaginary axis. When also $\beta=1$, \eqref{eq:reslaw} uniquely
+determines it. In fact at $z=x-\ii t$ the real part divided by
+$\pi$ is the convolution of the imaginary-coordinate law with
+$x/(\pi(x^2+t^2))$. This approximate identity converges weakly
+to the law as $x\downarrow0$. The right side gives the standard
+Cauchy density $1/(\pi(1+t^2))$ in the limit.
+
+To see why uniqueness fails on either side of $\beta=1$, let
+$w=u+\ii vY$ with $u,v\ge0$.
+Closing a contour in the lower half-plane gives
+\[
+   \int_{\R}\frac{\dd y}{\pi(1+y^2)(z+u+\ii v y)}
+       =\frac1{z+u+v},\qquad
+   V_\nu(\zeta)=\log|1+(u+v)\zeta|-\log|1+\zeta|.
+\]
+The potential identity follows by integration as for
+\eqref{eq:reslaw}. When $\beta<1$, take $0\le u\le1-\beta$ and
+$v=1-u$. When $\beta>1$, take $u=0$ and $1\le v\le\beta$.
+These give distinct admissible laws in each case. Their realization
+will complete the uniqueness assertion.
+
+
+\subsection{Finite distributions with a strict inequality on the axis}
+
+In the polynomial construction we need to round atom weights to
+integer multiplicities without losing the bound on the imaginary
+axis. For this purpose we first approximate the law by finite
+distributions with a positive margin proportional to $t^2/(1+t^2)$
+in \eqref{eq:atomV}. The real-part mean $M$ of the approximating
+law tends to $1+\delta_\nu$, which can exceed $m_\nu$ because
+weak convergence need not preserve this moment.
+
+\begin{lemma}
+If $\nu$ satisfies \eqref{eq:conditions},\label{lem:atoms} there is a sequence of
+finitely supported conjugation invariant probabilities $\sigma$
+in $\Hp$, each with a positive real atom, converging weakly to
+$\nu$, such that
+\begin{align}
+ M:=\int\real w\dd\sigma(w)&\ge1,\qquad M\to1+\delta_\nu,
+                                                   \label{eq:atomM}\\
+ \int\log|1+\ii t w|\dd\sigma(w)&\ge
+  \log|1+\ii t|+\epsilon_\sigma\,\frac{t^2}{1+t^2}
+                      \qquad(t\in\R) \label{eq:atomV}
+\end{align}
+with $\epsilon_\sigma>0$ for each member of the sequence.
+\end{lemma}
+\begin{proof}
+Write $V=V_\nu$ and $\delta=\delta_\nu$. We first obtain bounded
+support, compensate for the possible decrease of the potential
+there, and then discretize.
+
+\par\noindent\textbf{Step 1. A bounded image.}
+For $s\downarrow0$ we push $\nu$ forward by
+$T_s(w)=(1+s)w/(1+sw)$. The image is bounded in $\overline\Hp$.
+The logarithmic difference on the left of \eqref{eq:atomV} after
+subtracting $\log|1+\ii t|$ becomes
+\begin{equation}\label{eq:TV}
+                  V(s+\ii(1+s)t)-V(s).
+\end{equation}
+This follows by factoring $1+\ii tT_s(w)$ as a quotient. The
+mean real part becomes $1+(1+s)\partial_x V(s)$.
+
+We claim $V(sz)/s\to\delta\real z$ in $\Hp$, locally uniformly
+with the first two derivatives. The functions are nonnegative
+harmonic and bounded at one. Harnack's inequality and the Poisson
+formula on smaller disks give local bounds on every fixed order of
+derivatives, hence subsequential compactness. Every limit equals
+$\delta x$ on the positive axis and is symmetric under conjugation.
+Its difference from $\delta\real z$ has zero values and zero normal
+derivative on the axis. By the harmonic equation all Taylor
+coefficients there vanish, so the limit is unique. In particular
+the transformed mean tends to $1+\delta$.
+
+\par\noindent\textbf{Step 2. Compensation by one real atom.}
+For fixed $0<\eps<1$ we give the image measure weight $1-\eps s$
+and place mass $\eps s$ at $1/s$. The added atom contributes the
+following term to the logarithmic difference.
+\begin{equation}\label{eq:atomcomp}
+           \frac{\eps s}{2}
+                 \log\frac{1+t^2/s^2}{1+t^2}.
+\end{equation}
+For sufficiently small $s$ the mixture has nonnegative difference
+for every $t$. To see this, write $y=(1+s)t$.
+
+If $|y|\le s$, Step 1 and symmetry give the lower bound
+$-o(s)(y/s)^2$ in \eqref{eq:TV} by Taylor's theorem.
+Expression \eqref{eq:atomcomp} is at least $c\eps s(y/s)^2$ for
+an absolute $c>0$, using $\log(1+x)\ge x/2$ on $[0,1]$ in the
+numerator. For $|y|\ge s$ the same expression is at least
+$c\eps s$, decreasing $c$ if necessary, by monotonicity in $|t|$.
+
+Given $\eta>0$, for sufficiently small $h>0$ and $0<s\le h$,
+$|y|\le h$ we have $V(s+\ii y)\ge(\delta-\eta)s$.
+Indeed choose $x>0$ with $V(x)/x$ close to $\delta$ and apply
+\eqref{eq:harnack} in the form
+\[
+           V(z)\ge\frac{4x\real z}{(|z+x|+|z-x|)^2}V(x).
+\]
+Thus on $s\le|y|\le h$, choosing $\eta<c\eps/3$ compensates
+the negative part of \eqref{eq:TV} for $s$ small. Finally on
+$|y|\ge h$ the difference in \eqref{eq:TV} is at least $-V(s)$
+and \eqref{eq:atomcomp} divided by $s$ tends to infinity uniformly.
+This proves the claim. Letting $\eps\downarrow0$ with $s$ sufficiently
+small at each stage gives weak convergence to $\nu$ and convergence
+of the means to $1+\delta$, since the real atom contributes $\eps$
+to the mean.
+
+\par\noindent\textbf{Step 3. A strict margin and discretization.}
+By Step~2 the means tend to a limit at least one. We may therefore
+translate each support to the right by a positive amount $\eta$
+tending to zero so that every translated mean is strictly above one. For each $w$ the increase in
+$|1+\ii t w|^2$ is $(2\eta\real w+\eta^2)t^2$. The support before
+translation is bounded for each fixed measure. Hence the logarithmic
+difference increases by at least a positive multiple of
+$t^2/(1+t^2)$, with the multiple allowed to depend on the measure.
+
+On a compact set strictly inside $\Hp$ the function
+\[
+    \frac{1+t^2}{t^2}\left(
+       \frac{\log|1+\ii t w|+\log|1+\ii t\bar w|}{2}
+                             -\log|1+\ii t|\right)
+\]
+extends continuously to $0\le t\le\infty$, by the second-order
+expansion at zero and the limit $\log|w|$ at infinity. We discretize in conjugate pairs, keeping the real atom.
+A sufficiently fine partition preserves the strict mean bound and
+a positive lower bound on the integral of this normalized difference,
+including at $t=0$ by continuity. This gives $\epsilon_\sigma>0$
+in \eqref{eq:atomV}, where the unnormalized inequality is an
+equality at zero. Taking the errors in weak
+approximation and in the mean to zero proves the lemma.
+\end{proof}
+
+\subsection{Realizing the two limits with one row}
+
+To match the exponential coefficient of the prescribed product,
+we must account for the excess real part in the approximating
+laws. We use two products of the same degree whose factors at
+scale $1/n$ agree except on a set of small mass.
+
+\begin{proof}[Sufficiency in \Thm{th:bulk}]
+We first approximate $f$ and allocate part of the real components
+of the atom locations. With these data fixed, we let the degree
+increase and then choose a diagonal sequence.
+
+\par\noindent\textbf{Step 1. Parameters of the approximating product.}
+As in Step 3 of \Thm{th:optimal}, shift $f$ by $s_i\downarrow0$
+and apply \Lem{lem:damping} with $R_i\downarrow1$, $R_i>1$.
+This gives products in $\Reg$ with parameters $a'=1+A',\beta'$
+such that
+\begin{equation}\label{eq:regbulk}
+ A'>A_f,\qquad A'\to A_f,\qquad \beta'=R_i\beta .
+\end{equation}
+Indeed the shift preserves $a,\beta$ and at fixed $R_i$ the
+damped exponent tends to $R_i a>a$. Take the damping small enough
+to meet \eqref{eq:regbulk}, convergence of the products normalized at
+one on increasing disks, and the upper cost bound $c_*+o(1)$ from
+\eqref{eq:dampkernel} and \eqref{eq:optbounds}.
+
+\par\noindent\textbf{Step 2. Allocating the excess real part.}
+Fix one such product. Choose a large disk about zero with
+$\nu$-null boundary and exterior mass less than $1/i$.
+Take $\sigma=\sum p_j\delta_{w_j}$ sufficiently far along
+\Lem{lem:atoms}. Let $J_0'$ denote the indices outside this disk.
+Before any translation we require
+\begin{align}
+ \sum_{j\in J_0'} p_j&<2/i,\label{eq:outmass}\\
+ \sum_{j\notin J_0'}p_j\real w_j&<A',\label{eq:inmoment}\\
+ M=\sum_j p_j\real w_j&<A'+\beta'.\label{eq:premoment}
+\end{align}
+Weak convergence and the choice of disk give \eqref{eq:outmass}.
+The truncated moment converges to at most $m_\nu\le A_f<A'$,
+giving \eqref{eq:inmoment}. For \eqref{eq:premoment} use
+\eqref{eq:atomM} and $1+\delta_\nu\le A_f+\beta<A'+\beta'$.
+Take the approximation indices tending to infinity.
+
+If $M<A'$, we translate every $w_j$ to the right by $A'-M$.
+For these translated data we set $M=A'$ and $J_0'=\varnothing$. The translation tends
+to zero since the original mean is at least one and $A'\to A_f\le1$.
+It preserves \eqref{eq:atomV} by Step 3 of \Lem{lem:atoms}.
+When $\beta'=0$, \eqref{eq:premoment} always calls for this
+translation.
+
+With the adjusted data set $b=M-A'\ge0$, so $a'+b=1+M\ge2$.
+If $b>0$, there was no translation. Then $b<\beta'$ by
+\eqref{eq:premoment} and $\sum_{j\in J_0'}p_j\real w_j>b$ by
+\eqref{eq:inmoment}. We can therefore choose $b_j$ equal on
+conjugate atoms with
+\begin{equation}\label{eq:split}
+  0\le b_j\le\real w_j,\qquad b_j=0\ (j\notin J_0'),\qquad
+                              \sum_j p_j b_j=b .
+\end{equation}
+For $b>0$ take a common proportion of the real parts on $J_0'$.
+For $b=0$ set every $b_j=0$. In either case
+$\sum_j p_j(\real w_j-b_j)=A'$.
+Now apply \Lem{lem:replace} to the fixed product with this $b$.
+We get data of the form \eqref{eq:F} with $a=a'$ to the required
+local accuracy after normalization and with arbitrarily small
+additional cost by \Lem{lem:cost}.
+
+\par\noindent\textbf{Step 3. A sum of two products.}
+Keep all data fixed, writing $M_+$ and $M_-$ for the numbers of
+added and deleted factors in \eqref{eq:F}, so $M_+\ge M_-$.
+Let $L=n-M_++M_-$. Choose integer multiplicities with
+$\sum L_j=L$, $L_j/L\to p_j$, and equal multiplicities on
+conjugate pairs. We round down and assign the remaining multiplicity to a
+real atom. By Step~3 of \Lem{lem:atoms}, the normalized integrand is
+continuous on the compactified interval. Hence for all large $n$
+the rounding error is smaller than the strict margin, and
+\eqref{eq:atomV} still holds with zero margin. In place of \eqref{eq:two} take
+\begin{equation}\label{eq:twoprod}
+    P_L(z)=
+    \frac{\prod_j(z+w_j/n)^{L_j}
+         +q\prod_j(z+(w_j-2b_j)/n)^{L_j}}{1+q}.
+\end{equation}
+On $\real z\ge0$ the modulus of each factor of the second product
+is at most that of its counterpart in the first by \eqref{eq:split}.
+Thus $P_L$ is real, monic and Hurwitz. For $z=\ii y\ne0$ apply
+the rounded \eqref{eq:atomV} at $t=-1/(ny)$. It follows that
+\[
+             \left|(z-1/n)^L/P_L(z)\right|\le(1+q)/(1-q).
+\]
+By continuity and the maximum modulus principle the bound holds
+throughout the closed right half-plane, since the quotient tends
+to one at infinity. On compact $\zeta$-sets,
+\[
+ \ee^\zeta\zeta^L P_L(1/\zeta)
+   \longrightarrow
+       \frac{\ee^{(1+M)\zeta}+q\ee^{(1+M-2b)\zeta}}{1+q}
+       =G_{a',b}(\zeta)
+\]
+uniformly, by the linear term in each logarithm and conjugate
+symmetry. We surround the designated zeros of $G_{a',b}$ by disjoint small
+circles. Since these zeros are simple, Rouch\'e's theorem gives
+a single zero inside each circle for all large $n$, converging to
+the designated zero. We delete the corresponding roots and insert
+the prescribed finite list as in \eqref{eq:finitechange}. The half-plane bound and
+local convergence are exactly those used in the proof of
+\Prop{prop:sufficient}\,(1), so we again have uniform convergence
+of the kernels on the whole half-line.
+
+\par\noindent\textbf{Step 4. The empirical distribution.}
+For $j\notin J_0'$ the factor $(z+w_j/n)^{L_j}$ is common to
+both products. Hence all but at most
+$\sum_{j\in J_0'}L_j+M_++M_-$ poles have the prescribed scaled
+locations, with at most $M_-$ deletions. For any test function
+bounded in modulus by one, the difference between its integrals
+against the scaled empirical measure and $\sigma$ is bounded by
+$2\sum_{j\in J_0'}p_j+o(1)$ for the fixed data as $n\to\infty$.
+The $o(1)$ is uniform over these tests since there are finitely
+many atoms and finitely many deletions and insertions at fixed $i$.
+Choose increasing starting indices as in \Thm{th:optimal} so this
+term is at most $1/i$ in modulus. Separately,
+$2\sum_{j\in J_0'}p_j<4/i$ by \eqref{eq:outmass} or the reset
+to the empty set. This gives both limits and prices tending to
+$c_*$. To obtain strict margins we use \eqref{eq:slack} at each fixed
+$n$. By continuity of the multiset of roots, we can choose the
+perturbation so small that corresponding scaled poles move by less
+than $1/n$. Weak convergence is preserved,
+as one sees by testing against bounded Lipschitz functions. This
+finishes the proof of \Thm{th:bulk}.
+\end{proof}
+
+
+\subsection{Logarithmic growth and pole counts at intermediate scales}
+
+For $\beta\le1$, \eqref{eq:optimality} gives $D_f=2$.
+The harmonic bounds \eqref{eq:harnack} and \eqref{eq:Unsmall}
+then control the logarithmic sums between the two scales.
+At $\beta=1$ we also have $A_f=0$, so the contribution in
+\eqref{eq:lost} vanishes and \Lem{lem:measure} yields a pole count.
+
+\begin{cor}\label{cor:middle}
+Suppose $\Prof_n\to f$ along asymptotically optimal rows,
+$x_n\to\infty$ and $x_n/n\to0$. Fix $0<s<1/4$ and put
+$\lambda_{nj}=\ell_{nj}/(1+s\ell_{nj})$. If $\beta\le1$, then
+\begin{equation}\label{eq:middle}
+        \frac1{x_n}\sum_j\log|1+x_n\lambda_{nj}|\longrightarrow1.
+\end{equation}
+If $\beta=1$, then for every $t>0$,
+\[
+       \frac1{x_n}\#\{j:|\ell_{nj}|\ge t/x_n\}
+                                 \longrightarrow\frac{2}{\pi t}.
+\]
+\end{cor}
+\begin{proof}
+When $\beta\le1$, $D_f=2$. For every fixed $y>0$ and all large $n$,
+$0\le U_{n,s}(x_n)/x_n\le U_{n,s}(y)/y$. By \eqref{eq:Unsmall}
+the upper bound tends to zero on taking $n\to\infty$ followed by
+$y\to\infty$. Since
+$n\log(1+(x_n+s/2)/(n-s))/x_n\to1$, \eqref{eq:Un} gives
+\eqref{eq:middle}.
+
+When $\beta=1$ we also have $A_f=0$. Apply \eqref{eq:middle} at
+$u x_n$ for fixed $u>0$. In \eqref{eq:logreal} the total error
+divided by $x_n$ for $|\ell_{nj}|<r$ is bounded by
+\[
+     u\sum_{|\ell_{nj}|<r}\big(\real\ell_{nj}+s|\ell_{nj}|^2\big).
+\]
+It tends to zero in the successive limits $n\to\infty$, $r\downarrow0$
+by \eqref{eq:lost} and \eqref{eq:rawcount}. For the other poles the
+count is bounded at fixed $r$ and $|\lambda_{nj}|\le1/s$, so the
+normalized error tends to zero. Thus \Lem{lem:measure} applies to
+$x_n^{-1}\sum_j\delta_{x_n|\lambda_{nj}|}$ on $(0,\infty)$ with
+coefficient one, by \eqref{eq:countfinite}. This proves the count
+for the transformed parameters. The ratio of moduli tends uniformly
+to one on small nonzero poles, and the larger poles have negligible
+normalized count. Squeezing $t$ proves the result.
+\end{proof}
+

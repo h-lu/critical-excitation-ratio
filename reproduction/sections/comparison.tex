@@ -1,0 +1,218 @@
+\section{Strict comparisons between dimensions}\label{sec:compare}
+
+The limit gives a strict comparison at any fixed relative separation
+once the smaller dimension is sufficiently large. For a comparison
+valid from dimension one onward, we combine an explicit construction
+of feedback rows with a lower bound valid for every row.
+
+\subsection{Comparisons from the limit and from finite certificates}
+
+First suppose $\eta>0$. Choose $0<L<c_*<U$ with $U<(1+\eta)L$.
+By \sect{sec:effective}, eventually
+\[
+              \frac{1-\gamma_m}{1-\gamma_n}
+                =\frac{n c_n}{m c_m}\le\frac{U}{(1+\eta)L}<1
+                           \qquad(m\ge(1+\eta)n).
+\]
+For rational $\eta$ the starting dimension can be computed by refining
+the price interval until this strict inequality holds.
+
+A bound using just the last three coordinates will suffice for
+several small dimensions. In particular \Thm{th:numbers}
+does not require the exact thresholds in dimensions three and four.
+
+\begin{lemma}\label{lem:triple}
+For $n\ge3$ we have $nc_n\ge 1+\log(13/2)/3>3/2$.
+\end{lemma}
+\begin{proof}
+For $a>nc_n-1$ take a common nonexpanding unit ball in
+\eqref{eq:paid}. Denote the last three coordinates by $x,y,z$
+and put $F(t)=\max(x+ty)$ over that ball. At every supporting
+point the right derivative along full transmission gives
+$y+tz\le-F(t)$. At $t=0$ take the negative of such a point
+to obtain $F(2)\ge F(0)$. For $t>0$ an interruption of length $s>0$
+at a supporting point gives
+\[
+ -\ee^{as}F(t)\le F(t)+s(y+tz)+s^2z/2
+       \le (1-s)F(t)-\frac{s^2}{2t}(F(t)+y).
+\]
+The positive convex function $F$ is locally Lipschitz. Wherever it
+is differentiable, $y=F'(t)$ by the supporting line inequality.
+Integrating
+$(\log F)'(t)\le -1+2t(\ee^{as}+1-s)/s^2$ from $0$ to $2$
+yields $\ee^{as}\ge s^2/2+s-1$. Take $s=3$ and let
+$a\downarrow nc_n-1$.
+\end{proof}
+
+\begin{proof}[Proof of \Thm{th:numbers}]
+We first establish the price bounds. We then compare dimensions,
+treating the four smallest values of $n$ separately.
+
+\par\noindent\textbf{Step 1. Bounds on the prices and their limit.}
+The compression estimate of \sect{sec:uniformupper} gives
+$c_n\le0.6035213+0.11/n^2$ for $n\ge5$. The repeated resolvent
+tests of Sections~\ref{sec:all8}--\ref{sec:sub8} give
+$c_n\ge0.3378$ for $n\ge8$. These two estimates alone give the
+bounds on $C_*$ in \eqref{eq:constants} by taking limits and
+reciprocals. For the lower price bound at $n=7$ use the sign
+test \eqref{eq:seven}. For $n=5,6$ use $nc_n>59/25$ by
+\sect{sec:tail5}, for $n=3,4$ use \Lem{lem:triple}, and for
+$n\le2$ use $c_n\ge1/n$.
+
+\noindent\textbf{Step 2. Comparisons for $n\ge5$.}
+For $n\ge5$ and $m\ge9n/5$ we have
+\begin{equation}\label{eq:numericgap}
+    c_n\le0.6079213<0.60804=\tfrac95\cdot0.3378
+                                    \le (m/n)c_m .
+\end{equation}
+Here $m\ge9$, so the lower bound from Step~1 applies to $c_m$.
+We obtain $\gamma_m>\gamma_n$. Since
+$0.60804=0.90\cdot2\cdot0.3378$, it also gives
+$nc_n<0.90\cdot 2n c_{2n}$.
+
+\noindent\textbf{Step 3. Comparisons for $n=1,2,3,4$.}
+The last two columns separate the estimate for all larger orders
+in the stated range from the estimate at exactly twice the order.
+\[
+\begin{array}{c|c|c|c|c}
+ n&\lceil9n/5\rceil & nc_n\ \text{at most}
+ &mc_m\ \text{at least for }m\ge9n/5&2n c_{2n}\ \text{at least}\\
+ \hline
+ 1&2&1&10/9&10/9\\
+ 2&4&4/3&3/2&3/2\\
+ 3&6&1.86&59/25&59/25\\
+ 4&8&2.444&8\cdot0.3378&8\cdot0.34
+\end{array}
+\]
+The defining equation in \Prop{prop:planar} gives $1/9<a_0<1/3$,
+since $x\ee^x$ is increasing for $x>0$ and
+$\ee^{10/9}<9$, $\ee^{4/3}>3$. Thus $mc_m\ge1+a_0>10/9$
+for $m\ge2$, with $2c_2=1+a_0<4/3$. This gives strictness in
+the last two columns of the first row. The second row uses
+\Lem{lem:triple}. The last two upper bounds are
+\eqref{eq:compresssmall}. The third row uses \sect{sec:tail5}.
+For the last entry we need \eqref{eq:eight}, since
+\[
+  0.90\cdot8\cdot0.3378=2.43216<2.444
+          <2.448=0.90\cdot8\cdot0.34 .
+\]
+Thus in each row $nc_n<mc_m$ and $nc_n<0.90\cdot2n c_{2n}$.
+By \eqref{eq:priceintro} these prove the comparison in
+\eqref{eq:constants} and the stronger inequality \eqref{eq:doubling}.
+\end{proof}
+
+\subsection{The first four dimensions}
+
+In dimensions three and four, two periodic products enter the
+stationary equations for each threshold. The critical multipliers are $-1,+1$ in order three
+and $-1,-1$ in order four. Global tests are needed to identify
+the stationary solutions with the thresholds.
+\begin{theorem}[Computer-assisted]\label{th:small}
+Let $a_n=\gamma_n/(1-\gamma_n)=nc_n-1$. For $n=3,4$, $a_n$ is
+the fourth coordinate $a_*$ of the isolated solution of
+\eqref{eq:nine} in the box of \Def{def:nine} and
+Table~\ref{tab:roots}. In particular
+\begin{align*}
+     0.4487691093494692&<\gamma_3<0.4487691093494693,\\
+     0.5759755962412662&<\gamma_4<0.5759755962412664 .
+\end{align*}
+Moreover $\inf_{n\ge5}\gamma_n>34/59$. Thus
+$\gamma_1<\gamma_2<\gamma_3<\gamma_4<\inf_{n\ge5}\gamma_n$.
+\end{theorem}
+
+The separation for $n\ge5$ follows from \sect{sec:tail5}.
+For $n=3,4$ the inclusion test \eqref{eq:rootcheck} isolates a
+unique solution in the box of \Def{def:nine} centered at the
+corresponding column of Table~\ref{tab:roots}. This solution
+determines the feedback row $k_*$, the weight $a_*$ and the
+durations $(s_{i*},t_{i*})$, $i=1,2$. To see how the two results
+of \sect{sec:bothcert} apply, write
+\[
+       M_k(b;s,t)=\ee^{s(J-bI)}\ee^{t(J-ek+I)}
+\]
+as in \eqref{eq:lowpair}. Each test concerns one transmission of
+length $t$ followed by one interruption of length $s$.
+By \Prop{prop:onepulse}, if $\spr M_k(a_*;s,t)\le1$ for every
+$s,t>0$, then $k=k_*$. By \eqref{eq:nine}, the contact product
+$M_{k_*}(a_*;s_{i*},t_{i*})$ has the eigenvalue
+$\sigma_i\in\{-1,1\}$ specified in \Def{def:nine}. Decreasing the weight to $0\le b<a_*$ multiplies
+that eigenvalue by $\ee^{(a_*-b)s_{i*}}>1$.
+
+For sufficiency, \Prop{prop:allpulse} gives a common nonexpanding
+norm at $a_*$ for $k_*$ under every measurable switching law.
+In the contradiction argument of \sect{sec:allswitch}, we use
+\eqref{eq:mindur} only on trajectories that preserve the extremal
+norm. A complete segment runs from one zero of the switching
+function \eqref{eq:sw} to the next, with no zero in its interior.
+We apply \eqref{eq:blocks} to successive pairs of such segments,
+each consisting of a transmission followed by an interruption.
+
+Strict margins above the auxiliary threshold follow from
+\eqref{eq:slack}. For the original plant, \eqref{eq:paid} and
+\Prop{prop:period} require a strict margin for arbitrarily fast
+stabilization. Thus the rates at $\rho=\gamma_n$ are bounded above,
+including the endpoint $n=1,\rho=0$ treated in \sect{sec:signalwise}.
+
+\subsection{Scope of the conclusions}
+
+The threshold determines whether the supremal rate is infinite.
+The finite value can vary with the plant. For example, adding a
+scalar matrix preserves controllability and \eqref{eq:plant} gives
+\[
+ R_T(A_0+\lambda I,b_0;\rho)=R_T(A_0,b_0;\rho)-\lambda .
+\]
+For each fixed $n$, \Thm{th:dual} certifies $c<c_n$ for rational
+$0\le c<1$, with no prescribed degree or word length bound.
+\Cor{cor:strict} certifies $c>c_n$ for rational $c>0$. Together
+they give arbitrary precision at fixed order, while \sect{sec:effective}
+gives a common bound for an entire tail. These procedures give no
+general test for equality. For $n\ge5$ we leave open a finite description
+of each $\gamma_n$ like \Def{def:nine} and strict increase from
+$n$ to $n+1$.
+
+It is also open whether $\beta$ in \eqref{eq:optimality} is common
+to all minimizers, or even whether $\beta\le1$ always holds.
+\Cor{cor:middle} and the uniqueness statement of \Thm{th:bulk}
+identify consequences of particular values of this coefficient.
+
+
+\subsection{Source and data for the finite computations}\label{sec:data}
+
+This PDF contains one attachment, \texttt{proof-data.zip}, with the
+source of the paper, the verification programs, their exact inputs
+and reference outputs. Its SHA256 digest is
+\begin{center}
+\small\texttt{\proofdigest}
+\end{center}
+Save the attachment from the PDF viewer or run
+\texttt{pdfdetach -saveall paper.pdf} in a directory containing
+only the PDF. After extracting the ZIP, the following commands
+check its manifest, decode the inputs and run all proof computations.
+\begin{verbatim}
+sha256sum -c DATA.sha256
+python3 -B audit_data.py --export decoded
+python3 -B reproduce.py --regenerate --compare
+\end{verbatim}
+The reference environment uses Python 3.14.4 with assertions enabled,
+python-flint 0.9.0 and FLINT 3.6.0. Adding \verb|--rational| to
+the last command restricts it to the standard-library calculations
+for \Thm{th:numbers}.
+
+Three files in \texttt{checks/four} specify the finite data.
+The directions and positive combination in \sect{sec:tail5} are in
+\texttt{tail.json}. The split and test streams in \sect{sec:replay4}
+are in \texttt{partition.json}. The basis and both sets of multipliers
+in \app{app:switch4} are in \texttt{support.json}. The file \texttt{INPUTS.md} describes the
+decoded tables and the corresponding programs. The supplement
+\texttt{audit\_focus.py} reports the first interval of
+\sect{sec:root3} and each of the $42$ bounds in \eqref{eq:arctest}.
+
+The test in \sect{sec:sub8} checks a supplied tree and also rebuilds
+it from the root. In \sect{sec:replay4} the two calculations start
+with identical trees and may refine them differently. Elsewhere
+the programs generate the covers during verification. Reported
+node counts describe these runs. A new subdivision proves the
+same bound if its closed boxes cover the required domain and each
+terminal box satisfies its stated test. The optional
+\verb|--compare| checks transcript equality separately from the
+mathematical inequalities.

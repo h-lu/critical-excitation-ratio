@@ -1,0 +1,4 @@
+898 leaves, prefix and Kraft equality PASS
+879 negative determinant enclosures PASS
+Arb norm upper times 10^-8 99999842
+Direct-series recheck PASS

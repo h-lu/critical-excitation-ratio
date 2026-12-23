@@ -1,0 +1,119 @@
+\section{A uniform separation from dimension four}\label{app:support}
+
+For $n\ge5$ the last five coordinates alone give an obstruction
+in the normalization of \eqref{eq:paid}. We use the support function
+of a projection of the unit ball, so the argument allows dependence
+of the feedback on every earlier coordinate.
+
+\subsection{Transport of supporting directions}
+
+Assume there is a common nonexpanding norm for
+$J_n-aI,J_n-e_n k+I$ with $a\ge0$. Let $C$ be the projection of
+its unit ball onto the last five coordinates. For a row $w$ put
+$H(w)=\max_{X\in C} wX$, and choose a maximizer $X_w$.
+Rescale the ball so that $H(w_0)=1$, where $w_0=(1,0,0,0,0)$.
+Writing $J=J_5$, we have
+\begin{equation}\label{eq:fivebasic}
+   w(I+J)X_w\le0\quad((w)_5=0),\qquad
+   |w\ee^{tJ}X|\le \ee^{at}H(w)\quad(t\ge0,\ X\in C).
+\end{equation}
+For the first inequality we lift $X_w$ to the unit ball and take
+the right derivative along the full-transmission flow.
+The last component of the supporting row is zero, so the feedback
+term vanishes. The other flow projects exactly to
+$\ee^{t(J-aI)}$ and the ball is symmetric.
+
+Take $w=(1,A,B,C_0,0)$ and $h>0$. Define
+\begin{align*}
+  P(x)&=C_0 x+B x^2/2+A x^3/6+x^4/24,\\
+  D(x)&=B+Ax+x^2/2+(A+x)h/3+h^2/12,\qquad
+  q(x)=D(x)-\sqrt{D(x)^2-2P(x)} .
+\end{align*}
+We use this path on $[0,x_0]$ only when
+\begin{equation}\label{eq:fivepoly}
+   D>0,\quad D^2-2P>0,\quad D'\ge0,\quad
+       2DD'P'-(P')^2-2P(D')^2\ge0
+\end{equation}
+throughout. Then $q(0)=0$ and $q'\ge0$ because
+$D'\sqrt{D^2-2P}\ge |DD'-P'|$. Define
+\begin{align}
+ W(x)&=w\exp\!\left(xJ-\frac{2q(x)}{h^2}(\ee^{hJ}-I-hJ)\right)
+       \notag\\
+     &=(1,A+x,B+Ax+x^2/2-q,P'-qD',0).
+                                      \label{eq:fivepath}
+\end{align}
+Expansion using $J^5=0$ gives last entry $P-Dq+q^2/2=0$.
+The function $\log H(W(x))$ is Lipschitz on the interval since
+$W$ never vanishes and $H$ is a norm. At each differentiability
+point its derivative is $W' X_W/H(W)$ for any maximizer, by
+taking the two one-sided differences with that same maximizer.
+In \eqref{eq:fivepath} the matrices commute, and the coefficient
+of $J$ in the differentiated exponent is $1+2q'/h$ when the term
+$\ee^{hJ}$ is kept intact. Using both parts of \eqref{eq:fivebasic},
+\[
+       \frac{\dd}{\dd x}\log H(W(x))
+              \le-1+\frac{2q'}{h^2}(\ee^{ah}+1-h).
+\]
+Write $X_i=X_{w_i}$ for each chosen direction $w_i$, and use
+$W_i$ for the path starting at $w_i$. Integration followed by
+an interruption gives
+\begin{equation}\label{eq:fiverule}
+ \sigma\exp\!\left(x-\frac{2q(x)}{h^2}(\ee^{ah}+1-h)-at\right)
+              W_i(x)\ee^{tJ}X_j-w_i X_i\le0
+                 \qquad(\sigma=\pm1,\ t\ge0).
+\end{equation}
+For $x=0$ this uses only the second bound in \eqref{eq:fivebasic},
+with $W_i(0)=w_i$ and $q(0)=0$ by convention.
+
+\subsection{A finite positive combination}\label{sec:tail5}
+
+At $a=34/25$ the certificate uses $63$ rational rows and $255$
+positive rational multipliers. The file \texttt{checks/four/tail.json} in the attachment
+described in \sect{sec:data} contains the array $[a,W,R]$.
+The list $W[i]=w_i$ begins with $w_0$. Each entry of the second
+list has the form $R[l]=[\text{rule},c_l]$ with $c_l>0$.
+We read all decimals as exact rationals, including integral
+indices written with a decimal point. The $59$ rules $(i)$ denote the first inequality
+in \eqref{eq:fivebasic} for $X_i$. The other $196$ rules
+$(i,x,h,t,j,\sigma)$ denote \eqref{eq:fiverule}. All indices start
+at zero. We multiply each left side by its coefficient $c_l$ and add the
+results, keeping a separate block of five coefficients for each
+$X_i$. The test for a polynomial
+$g=\sum_{j=0}^m g_j x^j$ in \eqref{eq:fivepoly} uses the signs of
+the rational Bernstein coefficients
+$\sum_{j\le l}g_j x_0^j\binom lj/\binom mj$ for $0\le l\le m$.
+The zero polynomial is allowed only for weak signs.
+
+For any supporting point all five coordinates have modulus less
+than $1252$. Indeed use the second part of \eqref{eq:fivebasic}
+with $w_0$ at $t=0,1/2,1,3/2,2$. The inverse of the matrix with
+these five rows $\ee^{-at}w_0\ee^{tJ}$ has maximum absolute row
+sum less than $1252$. For example, if $\ell_t$ is the Lagrange
+cardinal polynomial of node $t$ on these five nodes, the inverse
+entry in row $j+1$ and column $t$ is
+$\ee^{at}j![u^j]\ell_t(u)$ for $0\le j\le4$.
+
+The following interval operations suffice for the inverse and the
+positive combination. In \texttt{checks/support\_exact.py} set
+$G=10^{48}$. For $\sqrt{v}$ take consecutive multiples of $1/G$
+starting with $\lfloor\sqrt{\lfloor G^2v\rfloor}\rfloor/G$.
+To bound an exponential use monotonicity, reciprocals for negative
+arguments and repeated halving down to $0\le u\le1$. Use the Taylor
+sum through degree $48$ and add $u^{49}/(49!(1-u/50))$ for the upper
+endpoint. Round outwards to multiples of $1/G$ before evaluating
+exponentials, after the Taylor bounds and after each squaring or
+reciprocal. Other interval operations are exact on rational endpoints.
+A second evaluation in \texttt{checks/four/tail.py} uses $180$-bit
+real balls.
+
+The coefficient of $(X_0)_1$ exceeds $0.00055714$, and the sum of
+absolute values of all other coefficients is less than $2\cdot10^{-14}$.
+Since $(X_0)_1=1$ and the other coordinates have modulus less
+than $1252$, the combination is strictly positive. This contradicts
+the nonpositivity of each of its terms.
+The strict inequalities on this finite set of coefficients and on
+the inverse norm persist on a right neighborhood of $34/25$ by
+continuity. The path tests \eqref{eq:fivepoly} are independent of
+$a$. The neighborhood is therefore common to all $n\ge5$, proving
+$\inf_{n\ge5}\gamma_n>34/59$ by \eqref{eq:paid}.
+

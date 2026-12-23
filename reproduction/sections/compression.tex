@@ -1,0 +1,158 @@
+\section{A uniform upper bound by orthogonal compression}
+\label{app:compression}
+
+To prove the constructive half of \Thm{th:numbers} it suffices by
+\Lem{lem:compression} to verify a Euclidean inequality. We reduce
+it to positivity of a polynomial on a rectangle and give all
+subdivisions for the finite calculation.
+
+\subsection{A scalar majorant with polynomial coefficients}
+
+Let $A=A^\circ$ and $w$ be as in \eqref{eq:triangular}. We use
+the projection $P=I-ww\T$ of \sect{sec:compression}. Write
+\[
+     d=1/n,\qquad v=d^2,\qquad c(v)=6035213/10^7+11v/100 .
+\]
+For $f_t=P\ee^{tA\T}w$ put
+\begin{equation}\label{eq:Z}
+       Z(s)=P\ee^{sA\T}P\ee^{sA}P-P
+                 =2\int_0^s f_t f_t\T\dd t-f_s f_s\T .
+\end{equation}
+The identity follows by differentiating $\ee^{tA\T}\ee^{tA}$
+and using $A+A\T=2ww\T$. Since $Z$ is symmetric and the square of
+the norm in \eqref{eq:compress} is the largest eigenvalue of $P+Z$,
+it suffices to show
+\begin{equation}\label{eq:Ztarget}
+     \tr(Z(s)^2)=\sum_{k\ge2} S_k(v)\frac{s^k}{k!}
+                            \le(\ee^{2c(v)s}-1)^2\qquad(s\ge0).
+\end{equation}
+
+To bound the degrees of $S_k$ let $p_i=w\T A^i w$ and
+$q_{ij}=w\T A^i(A\T)^j w$. By $A-2ww\T=-A\T$ and the rank-one
+determinant identity,
+\[
+        1+2\sum_{i\ge0}p_i x^{i+1}
+                      =\left(\frac{1+dx}{1-dx}\right)^n .
+\]
+Differentiating and using $A=2ww\T-A\T$ yields
+\begin{align}
+ p_0=p_1&=1,\qquad (i+1)p_i=2p_{i-1}+(i-1)v p_{i-2}
+                                  &&(i\ge2),\label{eq:pr}\\
+ q_{0j}&=p_j,\qquad q_{i+1,j}=2p_i p_j-q_{i,j+1}
+                                  &&(i,j\ge0).\label{eq:qr}
+\end{align}
+Thus $\deg q_{ij}\le\lfloor(i+j)/2\rfloor$. The coefficient of
+$t^i u^j/(i!j!)$ in $\langle f_t,f_u\rangle$ is $q_{ij}-p_i p_j$.
+We square this series and apply
+$g\mapsto 2\int_0^s g(t)\dd t-g(s)$ in each variable. By
+\eqref{eq:Z} the result is $\tr(Z(s)^2)$. In particular
+$\deg S_k\le\lfloor k/2\rfloor$.
+
+\subsection{The tail and the finite rational calculation}\label{sec:uniformupper}
+
+Let $n\ge5$, $R=7/2$ and $C=(17/3)^5$. The inverse $(I-RA)^{-1}$
+has nonnegative entries. Its largest row and column sums both equal
+\[
+       \frac{(1+Rd)^{n-1}}{(1-Rd)^n}
+            \le\left(\frac{1+R/n}{1-R/n}\right)^n\le C.
+\]
+Indeed consecutive row sums have ratio $(1+Rd)/(1-Rd)$ by forward
+substitution, and the column sums are in reverse order. For the
+last bound expand the logarithm of the middle expression in powers
+of $1/n^2$ with positive coefficients. Since the inverse is a sum of
+nonnegative powers, $\|A^i\|_2\le CR^{-i}$. The absolute series of
+$\langle f_t,f_u\rangle^2$ is therefore dominated coefficientwise
+by $C^4\exp(2(t+u)/R)$. Replacing each subtraction by addition in
+the two functionals gives
+\[
+                 |S_k(v)|\le C^4(4/R)^k(1+2k)^2 .
+\]
+Indeed, each integral of $\exp(2t/R)$ is bounded coefficientwise
+by $s\exp(2s/R)$. Squaring $(1+2s)\exp(2s/R)$ and using $4/R>1$
+gives the stated bound. At $k=73$ this bound is less than $(12/5)^k/2$
+and the ratio of successive bounds is less than $12/5$ and
+decreasing. Hence for all $k\ge73$,
+$|S_k(v)|<(4c(v))^k-2(2c(v))^k$.
+
+For the remaining terms put
+$B_k(v)=(4c(v))^k-2(2c(v))^k-S_k(v)$. The finite assertion is
+\begin{equation}\label{eq:bern}
+        \sum_{k=2}^{72}B_k(v)\frac{s^{k-2}}{k!}>0
+                         \qquad(0\le v\le1/25,\ s\ge0).
+\end{equation}
+The following are the exact operations used in \texttt{checks/bound.py}.
+The degree bound permits interpolation of all $S_k$ from $37$ values
+at $v=1/n^2$, $1\le n\le37$. These small integer dimensions are used
+only for coefficient recovery. With $T=nA$, $R_0=nP$, set
+\[
+  D_0=R_0,\qquad D_{i+1}=T\T D_i+D_iT,\qquad
+  Z^{(i)}(0)=R_0D_iR_0/n^{i+3}\quad(i\ge1).
+\]
+The last equality follows by differentiating \eqref{eq:Z}.
+Taking the trace of the differentiated square gives the samples.
+A second computation in \texttt{checks/gram.py} uses
+\eqref{eq:pr}--\eqref{eq:qr} as polynomial recurrences and agrees
+coefficient by coefficient.
+
+In \eqref{eq:bern} we substitute $v=x/(25(1+x))$, multiply by
+$(1+x)^{72}$ and take the coefficient of $x^j$. In each resulting
+row we set $s=6y/(1-y)$ and multiply by $(1-y)^{70}$.
+For $0\le i\le70$ the degree-$70$ Bernstein coefficients of row
+$j$ are
+\begin{equation}\label{eq:bernrow}
+       \frac{6^i}{\binom{70}i(i+2)!}
+          \sum_{l=0}^j [v^l]B_{i+2}(v)
+                       \binom{72-l}{j-l}25^{-l}.
+\end{equation}
+The table specifies a subdivision of $[0,1]$ for each row.
+On every subinterval of that subdivision all the Bernstein
+coefficients are strictly positive. A bit selects
+the left ($0$) or right ($1$) half of the current interval. For
+each split form successive rows of adjacent arithmetic means
+until one entry remains. The left edge from top to bottom and
+right edge from bottom to top give the two child lists by the
+binomial formula.
+
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+$j$ & Binary paths to the subintervals\\
+\midrule
+$0$ & \texttt{0 1000000 10000010 100000110 100000111 100001 10001 1001 101 11}\\
+$1$--$3$ & \texttt{0 100000 100001 10001 1001 101 11}\\
+$4$--$11$ & \texttt{0 10000 10001 1001 101 11}\\
+$12$--$72$ & \texttt{0 1000 1001 101 11}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The strict signs on all $384$ subintervals of the $73$ rows were
+verified by integer arithmetic after clearing positive denominators.
+Positivity of the last row includes $v=1/25$ by taking the leading
+coefficient in $x$. This proves \eqref{eq:bern}, hence
+\eqref{eq:Ztarget}. Applying \Lem{lem:compression} yields
+$c_n\le c(1/n^2)$ for all $n\ge5$.
+
+\subsection{Coarser comparisons in dimensions three and four}
+
+To prove \eqref{eq:doubling} without
+computing either small threshold, we also use
+\begin{equation}\label{eq:compresssmall}
+                   c_3\le 0.62,\qquad c_4\le0.611 .
+\end{equation}
+With $R=5/2$, the maximum row sum and the maximum column sum of
+$(I-RA)^{-1}$ both equal $(1+R/n)^{n-1}/(1-R/n)^n$ and are at most
+$C=11^3$ for $n=3,4$. Now $C^4(4/R)^k(1+2k)^2<(4\cdot0.611)^k/2$
+at $k=97$, and the ratio of successive bounds is already less
+than $4\cdot0.611$. With $T=nA$ and $R_0=nP$, we compute $S_k$ through $k=96$
+from $D_0=R_0$ and $D_{i+1}=T\T D_i+D_iT$ as in
+\sect{sec:uniformupper}. For each indicated price $c$, after
+$s=6y/(1-y)$ the degree-$94$ Bernstein coefficients to test are
+\[
+  \frac{6^i\big((4c)^{i+2}-2(2c)^{i+2}-S_{i+2}(1/n^2)\big)}
+       {\binom{94}i(i+2)!}\qquad(0\le i\le94).
+\]
+They are strictly positive after subdivision along the paths
+\texttt{0 1} for $n=3$ and \texttt{0 10 11} for $n=4$.
+These are the two univariate tests in \texttt{checks/small\_bounds.py}.
+

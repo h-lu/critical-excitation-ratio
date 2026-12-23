@@ -1,0 +1,115 @@
+% The only figure is a native TikZ drawing. No external EPS conversion is used.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{164B70}
+\definecolor{lagoon}{HTML}{007574}
+\definecolor{rust}{HTML}{B24E21}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=lagoon,urlcolor=navy,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdftitle={The critical excitation ratio for arbitrarily fast stabilization},
+  pdfkeywords={persistent excitation, single-input linear systems, stabilization},
+  pdfauthor={Haibo Lu}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Hp}{\mathbb H}
+\newcommand{\Lap}{\mathcal L}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\Prof}{\mathcal P}
+\newcommand{\Act}{\mathcal A}
+\newcommand{\Reg}{\mathcal R}
+\newcommand{\Adm}{\mathcal H}
+\newcommand{\PE}{\mathcal G}
+\newcommand{\off}{o_u}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spr}{\operatorname{spr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\ab}{\operatorname{ab}}
+\newcommand{\RC}{\operatorname{RC}}
+\newcommand{\RD}{\operatorname{RD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\app}[1]{Appendix~\ref{#1}}
+\newcommand{\Thm}[1]{Theorem~\ref{#1}}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Prop}[1]{Proposition~\ref{#1}}
+\newcommand{\Cor}[1]{Corollary~\ref{#1}}
+\newcommand{\Def}[1]{Definition~\ref{#1}}
+\newcommand{\fig}[1]{Figure~\ref{#1}}
+
+\title{The critical excitation ratio for arbitrarily fast stabilization}
+\author{Haibo Lu\\ \small Shanghai Institute of Technology}
+\date{}
+
+% make_data.py produces the attachment and the digest outside its source list.
+\input{proof-id}
+\immediate\pdfobj stream attr {/Type /EmbeddedFile /Subtype /application\string#2Fzip}
+  file {proof-data.zip}
+\edef\proofobject{\the\pdflastobj}
+\immediate\pdfobj{<< /Type /Filespec /F (proof-data.zip) /UF (proof-data.zip)
+  /Desc (Source, exact proof inputs, verification programs and reference outputs)
+  /EF << /F \proofobject\space 0 R /UF \proofobject\space 0 R >> >>}
+\edef\prooffile{\the\pdflastobj}
+\pdfnames{ /EmbeddedFiles << /Names [(proof-data.zip) \prooffile\space 0 R] >> }
+
+\begin{document}
+\maketitle
+\input{sections/intro}
+\input{sections/threshold}
+\input{sections/response}
+\input{sections/formula}
+\input{sections/compactness}
+\input{sections/damping}
+\input{sections/recovery}
+\input{sections/effective}
+\input{sections/optimal}
+\input{sections/laws}
+\input{sections/comparison}
+\appendix
+\input{sections/dual}
+\input{sections/compression}
+\input{sections/determinants}
+\input{sections/support}
+\input{sections/small}
+\input{sections/exclusion3}
+\input{sections/exclusion4}
+\input{sections/extremals}
+\input{sections/switch3}
+\input{sections/switch4}
+\input{sections/blocks}
+\input{sections/endmatter}
+\end{document}

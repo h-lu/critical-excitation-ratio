@@ -1,0 +1,8 @@
+second root enclosure radius 1e-30, derivative norm of iteration [6.4769091e-19 +/- 7.94e-28]
+companion residual [4.2629482e-71 +/- 3.89e-79] Jacobian difference [1.6977751e-144 +/- 3.39e-152]
+time weights 0,1,2 [0.07655132414884080 +/- 3.77e-18] [0.2941373677507551 +/- 6.07e-18] [0.6293113081004041 +/- 9.84e-18]
+commutator, B e, k B, trace and determinant residual upper bounds [6.722706e-30 +/- 2.88e-37] [1.185953e-32 +/- 3.58e-40] [1.786708e-27 +/- 5.05e-35] [6.386453e-30 +/- 2.46e-37]
+local Hessian difference [1.6766667e-29 +/- 3.50e-37] C-derivative difference [1.6549745e-33 +/- 2.73e-41]
+local Hessian difference [1.6240638e-29 +/- 3.09e-37] C-derivative difference [1.6571827e-33 +/- 1.13e-41]
+local Hessian difference [1.7280167e-29 +/- 9.75e-38] C-derivative difference [1.6535434e-33 +/- 2.38e-41]
+PASS companion derivatives, contact residuals and local charts

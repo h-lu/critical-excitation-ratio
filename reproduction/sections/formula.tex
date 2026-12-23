@@ -1,0 +1,231 @@
+\section{The limiting variational problem}\label{sec:formula}
+
+Both the numerator and the class of denominators in
+\eqref{eq:finite} depend on the order. We give a variational formula
+in which neither depends on $n$. The two directions of approximation
+play different roles. A subsequence suffices for the lower bound on
+the limiting price, whereas the upper bound requires a construction
+in every sufficiently large dimension.
+
+\subsection{An explicit family of scalar kernels}
+
+Use the reciprocal variable $\zeta=1/z$. For a monic Hurwitz
+polynomial $p$ with roots $-\ell_j$, formula \eqref{eq:finite}
+involves the reciprocal of
+\begin{equation}\label{eq:finiteF}
+        F_n(\zeta)=\frac{\prod_{j=1}^n(1+\ell_j\zeta)}
+                               {(1-\zeta/n)^n}.
+\end{equation}
+We also allow $\real\ell_j\ge0$. The numerator is nonzero at
+$\zeta=n$, so $F_n$ has a pole of order $n$ there. On each
+fixed disk these quotients are holomorphic for all sufficiently
+large $n$. Any locally uniform finite limit on expanding disks is
+therefore entire. To recover the corresponding kernels we need an inversion
+formula that also applies when the reciprocal has no boundary
+value at $z=0$.
+
+\begin{lemma}\label{lem:inverse}
+Let $F$ be analytic near zero with $F(0)=1$, and suppose
+$S(z)=1/F(1/z)$ is bounded and analytic in $\Hp$, continuous on
+$\overline\Hp\setminus\{0\}$ and real on the positive axis. Put
+$m=F'(0)$ and $D(z)=1-S(z)-m/(1+z)$. Then
+\begin{equation}\label{eq:invert}
+ h_F(t)=m\ee^{-t}+\frac1{2\pi}\int_{\R}\ee^{\ii yt}D(\ii y)\dd y
+                                     \qquad(t\ge0)
+\end{equation}
+is continuous, real and tends to zero at infinity, with
+$1-\Lap h_F=S$. For two such functions $F,G$,
+\[
+ \norm{h_F-h_G}_\infty\le |m_F-m_G|
+       +(2\pi)^{-1}\norm{D_F(\ii\,\cdot)-D_G(\ii\,\cdot)}_{L^1(\R)} .
+\]
+\end{lemma}
+\begin{proof}
+The remainder $D$ is bounded near zero and $O(|z|^{-2})$ at infinity.
+Its inverse Fourier integral is real by conjugation, continuous and
+vanishes at infinity. It is zero for $t\le0$ by closing a semicircle
+in the right half-plane, with a small semicircle about zero removed.
+In the Laplace integral for $\real z>0$, integration first in $t$
+gives the kernel $(z-\ii y)^{-1}$. Cauchy's formula on the same
+half-annuli gives $D(z)$. The last estimate follows directly from
+\eqref{eq:invert}.
+\end{proof}
+
+We start with a sum of two exponentials. We may remove finitely
+many of its zeros, provided we insert at least as many new zeros.
+This restriction will keep the reciprocal bounded on the right
+half-plane.
+
+\begin{definition}\label{def:F}
+Take real $a>1$, $b\ge0$, $a+b\ge2$, and set $q=\ee^{-2}$. Define
+\begin{equation}\label{eq:G}
+       G_{a,b}(\zeta)
+          =\ee^{a\zeta}\frac{\cosh(1+b\zeta)}{\cosh 1}
+          =\frac{\ee^{(a+b)\zeta}+q\ee^{(a-b)\zeta}}{1+q}.
+\end{equation}
+If $b>0$, let $\mathcal M_b$ consist of
+\[
+          \mu_j=\frac{b}{1-\ii\pi(j+1/2)},\qquad j=0,1,\ldots,
+\]
+and their conjugates. Let $\mathcal M_0$ be empty. Denote by $\Fam$
+the family
+\begin{equation}\label{eq:F}
+       F(\zeta)=G_{a,b}(\zeta)
+           \frac{\prod_{j=1}^{M}(1+\xi_j\zeta)}
+                {\prod_{\mu\in E}(1+\mu\zeta)} ,
+\end{equation}
+where $E\subset\mathcal M_b$ is finite, $M\ge |E|$ and
+$\xi_j\in\Hp$. Both $E$ and the list of $\xi_j$ are closed under
+conjugation. Repetitions are allowed in the latter list. In
+$\Fam_0$ we require $a,b,\real\xi_j,\imag\xi_j$ to be rational.
+\end{definition}
+
+Throughout, we take products over conjugate pairs together. We have
+\begin{equation}\label{eq:cosh}
+           G_{a,b}(\zeta)=\ee^{a\zeta}
+                         \prod_{\mu\in\mathcal M_b}(1+\mu\zeta).
+\end{equation}
+Indeed, the polynomials
+$((1+x/N)^N+(1-x/N)^N)/2$ have zeros
+$\pm\ii N\tan(\pi(j+1/2)/N)$ for positive angles below $\pi/2$.
+The squared inverse moduli are bounded by
+$1/(\pi(j+1/2))^2$. Taking the limit of the paired products on
+compact sets gives the product for $\cosh x$. Dividing its values
+at $1+b\zeta$ and $1$ proves \eqref{eq:cosh}. In particular
+\eqref{eq:F} is entire. By \eqref{eq:G}, the rational modification
+in \eqref{eq:F} leaves
+$\lim_{x\to\infty}x^{-1}\log F(x)=a+b\ge2$ unchanged. The
+corresponding bound for limiting products is proved in
+\eqref{eq:count}. For $\real\zeta\ge0$,
+\begin{equation}\label{eq:Gbound}
+     |1/G_{a,b}(\zeta)|\le\frac{1+q}{1-q}\ee^{-(a+b)\real\zeta}.
+\end{equation}
+The rational factor in $1/F$ is bounded there, since $M\ge |E|$
+and $\real\xi_j>0$. Thus \Lem{lem:inverse} defines $h_F$.
+For example, $a=2,b=0$ with empty lists gives
+$1-\Lap h_F(z)=\ee^{-2/z}$. One may recover the kernel directly by
+the series $\sum_{j\ge0}(-1)^j 2^{j+1}t^j/(j!(j+1)!)$.
+
+For fixed deletion indices and $M$, the kernel varies continuously
+in the supremum norm under perturbations of the parameters within
+the stated domain, with $b>0$ or with $b=0$ fixed. Indeed
+\eqref{eq:Gbound} gives a locally uniform bound on the imaginary
+axis, and analyticity near $\zeta=0$ gives locally uniform
+$O(|y|^{-2})$ remainders after the subtraction in
+\eqref{eq:invert}. Dominated convergence proves the assertion.
+Rational parameters are dense on each such branch. By
+\Lem{lem:cost} the infimum of $\cost(h_F)$ over $\Fam$ therefore
+equals the one over $\Fam_0$ used in \eqref{eq:cstar}.
+
+\subsection{Two approximation statements and the limit}
+
+The family of explicit kernels gives trial values for the limiting
+price. To bound the price from below we need a class that also
+contains the limits obtained from finite systems. For these limits
+we require only boundedness of the kernel, since convergence on
+bounded time intervals need not preserve decay at infinity.
+
+\begin{definition}\label{def:H}
+A pair $(f,h)$ belongs to $\Adm$ if $h$ is a bounded continuous
+real function on $[0,\infty)$ and
+\begin{align}
+ f(\zeta)&=\ee^{a\zeta}\prod_j(1+\lambda_j\zeta),
+     &a&\ge1,\quad \lambda_j\in\Hp,\quad
+       \sum_j(\real\lambda_j+|\lambda_j|^2)<\infty ,
+        \label{eq:profile}\\
+ 1-\Lap h(z)&=1/f(1/z) &&(z\in\Hp),\label{eq:transform}\\
+ |1/f(\zeta)|&\le K(1+|\zeta|)^2\ee^{-2\real\zeta}
+                         &&(\real\zeta\ge0) \label{eq:type}
+\end{align}
+for some finite $K$. The list is finite or countable and closed
+under conjugation. Empty products are allowed.
+\end{definition}
+
+The product converges locally uniformly since each real factor differs
+from one by $\lambda_j\zeta$ and a paired factor differs from one by
+$2\real\lambda_j\,\zeta+|\lambda_j|^2\zeta^2$. The kernel, if it
+exists, is unique by uniqueness of Laplace transforms.
+
+We first pass from feasible rows to $\Adm$. We work with prices at
+most two, which suffice since $c_n\le1$. For rational functions of
+the form \eqref{eq:finiteF}, local uniform convergence means that
+each fixed compact set is eventually free of poles and convergence
+is uniform there.
+\begin{prop}\label{prop:necessary}
+Suppose that along a strictly increasing sequence of dimensions
+there are feasible prices $c^{(n)}\le2$ tending to $c$.
+For every $0<s<1/4$ there exists $(f,h)\in\Adm$ such that
+\begin{equation}\label{eq:Rnecess}
+ |R_h(t,0;u)|\le(5/s)\exp\!\left(\frac{c}{1-sc}\off(t,0)\right)
+                          \qquad(t\ge0,\ 0\le u\le1).
+\end{equation}
+The function $f$ can be obtained as a locally uniform subsequential
+limit of $F_n(s+\zeta)/F_n(s)$.
+\end{prop}
+
+To return to polynomials, we use $\Fam$ as an intermediate class.
+A uniform limit of kernels of Hurwitz polynomials vanishes at
+infinity. For the bounded kernels in \Def{def:H} we only need
+approximation of the cost from above.
+\begin{prop}\label{prop:sufficient}
+For each polynomial $p_n$ use $F_n$ from \eqref{eq:finiteF} and
+$h_{p_n}$ from \eqref{eq:finite}.
+\begin{enumerate}
+\item For each $F\in\Fam$ there are real monic Hurwitz polynomials
+$p_n$ of degree $n$ for every sufficiently large $n$ such that
+$F_n\to F$ locally uniformly and $h_{p_n}\to h_F$ uniformly on
+$[0,\infty)$.
+\item For each $(f,h)\in\Adm$ there are $F_j\in\Fam$ with
+$F_j\to f$ locally uniformly and
+$\limsup_j\cost(h_{F_j})\le\cost(h)$.
+\end{enumerate}
+\end{prop}
+
+For the limiting price we need only the estimates on the kernels.
+The local convergence of products in \Prop{prop:sufficient} will
+also identify the limiting spectra in Sections~\ref{sec:optimal}
+and~\ref{sec:laws}.
+\begin{theorem}\label{th:formula}
+Define $c_*$ independently of the finite-dimensional optimization by
+\begin{equation}\label{eq:cstar}
+   \boxed{\displaystyle
+      c_*=\inf_{\substack{F\in\Fam_0\\l\in\N,\ l\ge1}}
+                  \frac{\log(1+l S_{h_F}(l))}{l}.}
+\end{equation}
+Then
+\[
+        0<\lim_{n\to\infty}c_n=c_*
+            =\inf_{(f,h)\in\Adm}\cost(h)<1,\qquad C_*=1/c_* .
+\]
+\end{theorem}
+\begin{proof}
+By \Lem{lem:cost} and parameter continuity, the infimum in
+\eqref{eq:cstar} equals $\inf_{F\in\Fam}\cost(h_F)$.
+Let $\underline c=\liminf_n c_n$. Along a subsequence approaching
+$\underline c$, choose feasible prices with errors tending to zero.
+For each $0<s<1/4$, we obtain the following inequalities from \eqref{eq:finite},
+\eqref{eq:Rnecess} and \Prop{prop:sufficient}.
+\begin{equation}\label{eq:chain}
+   \limsup_n c_n
+      \le \inf_{F\in\Fam}\cost(h_F)
+      \le \inf_{(f,h)\in\Adm}\cost(h)
+      \le \frac{\underline c}{1-s\underline c}.
+\end{equation}
+For the first inequality, fix $F\in\Fam$. By part~(1), the kernels
+of a sequence of polynomials, one in each sufficiently large
+dimension, converge uniformly to $h_F$. Upper semicontinuity
+therefore bounds the full limit superior by $\cost(h_F)$.
+For the second inequality, part~(2) gives trial functions whose
+costs have limit superior at most the cost of the given pair.
+For the third, we apply the response bound to the chosen subsequence
+at this fixed shift. Letting $s\downarrow0$ now gives equality
+throughout in the limit.
+The strict upper bound follows from \Lem{lem:compression}.
+
+If $\underline c=0$, \Prop{prop:necessary} gives a bounded response
+even for $u\equiv1$. Writing $r(t)=R_h(t,0;1)$ and taking Laplace
+transforms in $r=h+h*r$ gives $\Lap r(z)=f(1/z)-1$ for $z>0$.
+Consequently $|f(x)-1|\le(5/s)x$ for $x>0$. But
+\eqref{eq:profile} gives $f(x)\ge\ee^x$ there. This contradiction proves
+positivity. By \eqref{eq:priceintro} we obtain \eqref{eq:law}.
+\end{proof}

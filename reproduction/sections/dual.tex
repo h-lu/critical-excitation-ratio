@@ -1,0 +1,183 @@
+\section{A finite algebraic certificate for every strict lower price bound}
+\label{app:dual}
+
+A strict lower bound must rule out an unbounded set of feedback rows.
+We compactify the characteristic coefficients of these rows on
+a simplex. At a common time step we construct two matrices whose
+entries are rational functions of the coefficients. The trace tests
+will apply even on the boundary of the simplex, where the second
+matrix may be singular.
+
+\subsection{Two letters at a common rational step}
+
+Fix $n\ge1$, $d=1/n$, $A=J+dI$ and a rational $0\le c<1$. On
+$\Delta=\{x\in\R^{n+1}:x_i\ge0,\ \sum_{i=0}^n x_i=1\}$ write
+$P(y)=\sum_{i=0}^n x_i y^i$. Define the row $v=v(x)$ by
+\begin{equation}\label{eq:homog}
+         P(y)=x_0(1-dy)^n+y v\adj(I-yA)e .
+\end{equation}
+This specifies a rational linear function of $x$. Indeed dividing by
+$(1-dy)^n$ and comparing the first $n$ nonconstant coefficients
+uses the basis $e,Ae,\ldots,A^{n-1}e$. For an integer $m\ge2$
+put $h=1/m$, $R_h=(I-hA)^{-1}$, and take the two letters
+\begin{equation}\label{eq:letters}
+      E=(1-hc)R_h,\qquad
+      S=R_h-\frac{h(1-hd)^n}{P(h)}R_h e v R_h .
+\end{equation}
+Here $R_h$ denotes a matrix, locally in this appendix.
+The denominator $P(h)$ is positive on all of $\Delta$.
+For each word $W$ in $E,S$, let $j(W)$ count the appearances
+of $S$ and define the homogeneous rational polynomials
+\begin{equation}\label{eq:tracetest}
+        H_{W,\pm}(x)=(n\pm\tr W)\,P(h)^{j(W)} .
+\end{equation}
+
+A certificate is a finite sum of polynomials \eqref{eq:tracetest}
+times homogeneous polynomials with nonnegative rational coefficients.
+All products must have the same degree, and the coefficient of
+\emph{every} monomial of that degree in the sum must be strictly
+negative. For fixed words and degree these conditions are linear
+inequalities over the rationals.
+
+\begin{theorem}\label{th:dual}
+The inequality $c<c_n$ holds if and only if there is such a
+certificate for some $m\ge2$. In fact, if $c<c_n$, a certificate
+exists at every step $h=1/m$ satisfying
+\begin{equation}\label{eq:dualprice}
+                     \frac{c(1-hd)}{1-hc}<c_n .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We show how a feasible sequence passes all trace tests, how to
+recover a price bound from the traces, and how to turn failure on
+the whole simplex into coefficient inequalities.
+
+\par\noindent\textbf{Step 1. A certificate implies $c<c_n$.}
+If $c\ge c_n$, take rows feasible at $c+1/i$ for $i$ large.
+Since $\ab B\le0$, the real linear factors and conjugate
+quadratic factors of $\det(I-yB)$ have nonnegative coefficients.
+We divide the coefficients of the product by their sum to obtain
+a point of $\Delta$.
+Now $v=x_0 k$ by the determinant identity, and $S=(I-hB)^{-1}$
+by rank-one inversion. Integrating the exponential bound for $B$ shows that $S$ is
+nonexpanding in the corresponding norm, and
+$\|E\|\le(1-hc)/(1-h(c+1/i))$. For each fixed word the upper
+limit of $|\tr W|$ is therefore at most $n$. At any subsequential
+limit in the simplex all \eqref{eq:tracetest} are nonnegative
+by continuity. Evaluating the proposed sum at this point contradicts
+strict negativity.
+
+\par\noindent\textbf{Step 2. Recovering a price from the traces.}
+Fix a step satisfying \eqref{eq:dualprice} and suppose some
+point passes all the trace tests at this step. The real span of
+all words, including the empty word, is an algebra containing $R_h$,
+hence $R_h^{-1}$ by Cayley--Hamilton and therefore $J$. By
+\eqref{eq:letters} it also contains $ev$. Evaluating
+\eqref{eq:homog} at $y=1/d$ gives $v e_1\ne0$, since $P(1/d)>0$
+and $\adj(I-yA)=y^{n-1}J^{n-1}$ there. Thus the columns $J^i e$
+and rows $vJ^j$ for $0\le i,j<n$ each form a basis. Their outer products belong to the word span and form a basis
+of the matrix algebra. In particular this span contains every
+matrix unit. Expressing each unit
+as a fixed linear combination of words and taking traces against
+arbitrary words gives a uniform bound on every entry of every word.
+The supremum of the Euclidean norm after applying all words is
+therefore a norm in which $E,S$ are nonexpanding.
+
+Let $A'=(R_h-I)/h$, $B'=(S-I)/h$. The exponential series in this norm
+gives
+\[
+             \|\ee^{tA'}\|\le \ee^{tc/(1-hc)},\qquad
+             \|\ee^{tB'}\|\le1 .
+\]
+The image of $A'-B'$ lies in the span of $R_h e$. The rational
+function $z/(1-hz)$ has nonzero derivative at $d$, so $A'$ has a
+single Jordan block at $d/(1-hd)$ with cyclic vector $R_h e$.
+Explicitly $A'-dI/(1-hd)=J R_h/(1-hd)$, whose $(n-1)$st power
+is nonzero on $R_h e$. After scaling both matrices by $1-hd$ and
+using the Jordan chain of that vector, we obtain \eqref{eq:AB}
+with feasible price $c(1-hd)/(1-hc)$. This contradicts
+\eqref{eq:dualprice}. The argument used no inverse of $S$.
+
+\par\noindent\textbf{Step 3. Coefficientwise negativity.}
+If $c<c_n$, all sufficiently large $m$ satisfy \eqref{eq:dualprice}.
+At each such step, the sets where a polynomial in
+\eqref{eq:tracetest} is strictly negative cover $\Delta$ by Step~2.
+We take a finite subcover and multiply the selected polynomials by
+powers of $s=\sum x_i$ to equalize degrees. Write $H_i$ for the
+resulting forms. Some $\eta>0$ satisfies
+$\min_i H_i(x)\le-\eta$ throughout $\Delta$.
+For each multi-index $\alpha$ with $|\alpha|=l$, choose an index
+$i(\alpha)$ minimizing $H_i(\alpha/l)$. Put
+\[
+              G_l=\sum_{|\alpha|=l}\binom l\alpha
+                                   x^\alpha H_{i(\alpha)}(x).
+\]
+On $\Delta$ this is a multinomial expectation. If $D$ is a common
+Lipschitz constant for the forms, $G_l\le-\eta+D/\sqrt l$ because
+the expected squared Euclidean deviation of the frequency vector
+from $x$ is $(1-\sum x_j^2)/l$. Fix $l$ making $G_l$ strictly
+negative.
+
+The last step is the coefficient argument of P\'olya's theorem on
+the simplex \cite[Section~1]{PR}. To see it here, write
+$G_l=\sum_{|\beta|=a}g_\beta x^\beta$. The coefficient of $x^\alpha$ in $s^{b-a}G_l$, $|\alpha|=b\ge a$,
+divided by $\binom b\alpha$, is
+\[
+           \sum_{|\beta|=a}g_\beta
+                 \frac{\prod_j(\alpha_j)_{\beta_j}}{(b)_a}
+                    =G_l(\alpha/b)+O(1/b),
+\]
+where the parentheses denote falling factorials. The error is
+uniform by comparing highest-degree terms. For large $b$ every
+coefficient is negative. All the multipliers used have nonnegative
+integer coefficients. This gives the required certificate.
+\end{proof}
+
+Both the step and the degree may depend on the strict gap.
+Enumeration of the step, word length and degree is sufficient.
+\Thm{th:dual} does not imply that a single periodic product realizes
+the threshold.
+
+
+\subsection{Rational certificates on the other side}
+
+For comparison, the strict upper bound has a short certificate
+using a polyhedral norm. The two kinds of certificate together
+give two-sided rational approximation at any fixed order.
+
+\begin{cor}\label{cor:strict}
+For $c\in\Q_{>0}$, we have $c>c_n$ if and only if some
+$k\in\Q^{1\times n}$, $h\in\Q_{>0}$ and polytope $P=-P$ with rational
+vertices and $0\in\operatorname{int}P$ satisfy
+\[
+             (I+hD_i)P\subset\operatorname{int}P\qquad(i=0,1),
+       \qquad D_0=A-cI,\quad D_1=A-ek .
+\]
+In particular the sequence $(c_n)$ is computable uniformly in $n$.
+\end{cor}
+\begin{proof}
+The inclusions can be tested on vertices by rational linear
+inequalities. They imply $\|I+hD_i\|_P\le q<1$ for the norm with
+unit ball $P$. Expanding $\exp(tD_i)$ in powers of $I+hD_i$ gives
+the common strict rate $(1-q)/h$, hence $c>c_n$.
+
+Conversely, take the strict margin at $c$ from \eqref{eq:slack}
+and its norm $N$. As $h\downarrow0$,
+\[
+        \|I+hD_i\|_N\le\ee^{-\delta h}+O(h^2)<1 .
+\]
+Fix a sufficiently small rational $h$. Strictness persists under
+rational approximation of $k$ and of the unit ball $B_N$. Indeed
+a finite symmetric set of rational points in $B_N$ can be chosen
+as an $\eta$-net in $N$ of $B_N$ for each $\eta>0$, by first
+shrinking the ball slightly. Its convex hull $P$ contains
+$(1-\eta)B_N$, by evaluating supporting functionals of dual norm
+one. The loss in the operator bound is at most the factor
+$(1-\eta)^{-1}$.
+
+We interleave this search and the one in \Thm{th:dual} to find
+rational brackets of arbitrarily small prescribed length, starting
+from $0<c_n\le1$. Both searches succeed for strict brackets
+around $c_n$. Neither search needs to terminate on equality.
+\end{proof}

@@ -1,0 +1,5 @@
+n = 3 price <= 31/50 cutoff 96 paths 0 1
+n = 4 price <= 611/1000 cutoff 96 paths 0 10 11
+n = 8, price >= 17/50 tests 5
+495 degree-four interpolation coefficients, each < -4
+PASS rational comparisons at orders 3, 4 and 8

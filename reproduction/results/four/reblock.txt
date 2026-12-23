@@ -1,0 +1,4 @@
+Hessian square radius [0.00010000 +/- 1e-13] leading minor and determinant lower bounds [0.38996 +/- 2.03e-6] [24.011 +/- 2.47e-4]
+Hessian square radius [0.00010000 +/- 1e-13] leading minor and determinant lower bounds [0.98429 +/- 4.65e-6] [0.89016 +/- 3.28e-6]
+PASS direct matrix hulls, total nodes, strict, local [1272, 675, 3]
+PASS direct matrix hulls, total nodes, strict, local [42, 27, 0]

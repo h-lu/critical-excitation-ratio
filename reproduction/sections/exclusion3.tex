@@ -1,0 +1,248 @@
+\section{Excluding the other rows in dimension three}\label{app:exclude3}
+
+We prove \Prop{prop:onepulse} first for $n=3$. A trace inequality bounds
+the remaining coefficients of the full-transmission polynomial
+in terms of its quadratic coefficient. When that coefficient is
+large, we isolate a real root and use its reciprocal after a shift.
+The resulting bounded region covers arbitrarily large gains.
+
+\subsection{A bounded coefficient region}
+
+Fix $a=a_*$ and assume $\spr M_k(a_*;s,t)\le1$ for every $s,t>0$
+as in \Prop{prop:onepulse}. By letting
+$s\downarrow0$, all roots of the characteristic polynomial
+$z^3+Uz^2+Vz+W$ of $D_1$ have nonpositive real parts. Grouping a
+real root and the other two roots gives
+$U,V,W\ge0$ and $W\le UV$.
+
+Let $P$ be the lower triangular Pascal matrix with entries
+$P_{ij}=\binom{i-1}{j-1}$ for $j\le i$. Multiplication by $P$
+takes the monomial column at $z$ to the one at $z+1$. Thus $P D_1 P^{-1}=D_c$ is the companion
+matrix with last row $(-W,-V,-U)$ and first rows those of $J$.
+Indeed the top rows act by the shift by the binomial identity, and
+the last row follows from the characteristic coefficients. Write
+$O_s=\ee^{-as}P\ee^{sJ}P^{-1}$.
+
+Every product $O_s\ee^{tD_c}$ has positive determinant, hence
+at least one positive real eigenvalue in this odd dimension. Its
+trace is at least $-2$. Averaging this scalar inequality gives
+\[
+   2+\tr\big(O_s(I-\tau D_c)^{-1}\big)
+    =\int_0^\infty \ee^{-v}
+         \big(2+\tr(O_s\ee^{\tau vD_c})\big)\dd v\ge0 .
+\]
+Multiplication by the positive determinant at $s=2.2$,
+$\tau=0.15$ gives the necessary inequality
+\begin{equation}\label{eq:affine3}
+ B_0+B_1 U+B_2 V+B_3 W
+ =2\det(I-0.15D_c)+\tr\!\big(O_{2.2}\adj(I-0.15D_c)\big)\ge0.
+\end{equation}
+All minors are affine since the parameters occur in only one row.
+Evaluation at the origin and three unit vectors
+gives coefficients of $(1,U,V,W)$ within $10^{-8}$ of
+\[
+             (2.292026841,\ 0.188497933,\ -0.066001721,\ -0.061221980).
+\]
+In particular,
+\begin{equation}\label{eq:trace3}
+                         0.065 V+0.06 W\le2.30+0.19 U .
+\end{equation}
+
+For $0\le U\le22$ we enclose the coefficients of \eqref{eq:affine3}
+directly. In a band $[l,h]$ of Table~\ref{tab:small3} we start with
+$0\le V\le-(B_0+B_1h)/B_2$ and $0\le W\le-(B_0+B_1h)/B_3$,
+rounding the upper bounds outwards. First, if $l\ge9$ and
+\begin{equation}\label{eq:transfer3}
+                     0.52V+0.36W<6.48+0.25U,
+\end{equation}
+throughout the box, we transfer it to \sect{sec:root3}.
+Next we discard boxes violating \eqref{eq:affine3} or $W\le UV$
+throughout. For each remaining box we seek a strictly negative
+value of
+\begin{equation}\label{eq:small3}
+ \begin{aligned}
+   \det(I-\sigma O_s\ee^{tD_c})
+     &=1-\sigma\tr(O_s\ee^{tD_c})\\
+     &\quad+\ee^{-2as}\tr(P\ee^{-sJ}P^{-1}\ee^{t(-D_c-UI)})
+                         -\sigma\ee^{-3as-Ut}.
+ \end{aligned}
+\end{equation}
+This follows from the adjugate and $\tr D_c=-U$.
+The determinant must be nonnegative for $\sigma=\pm1$ by the
+real roots and conjugate pairs of the product. The interval matrix
+exponential can be used also at multiple roots.
+
+With $m$ the midpoint of the current $U$ interval, put
+$s=2.21-0.57/(1+0.15m)$ and $t=(1.1+\log(1+m))/(1+m)$.
+The four tests $(\sigma,s,t)$ in order are
+\[
+     (-1,s,t),\quad(-1,1.95,0.23),\quad(1,2.45,4.9),\quad
+                                           (-1,1.85,0.6t).
+\]
+Test 2 is enabled for $V_{\rm mid}+W_{\rm mid}>8$, test 3 for
+$V_{\rm mid}+W_{\rm mid}<15$. Both can be enabled. We stop at the
+first strict exclusion. Otherwise we bisect the coordinate of
+largest width divided by one plus its midpoint, taking the first
+maximizer in the order $U,V,W$. Table~\ref{tab:small3} records the $96$-bit
+calculation in \texttt{three/small.py} under \texttt{checks}. Each
+number after the node count is a count of terminal boxes.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrrrrr}
+\toprule
+$U$ & Nodes & Test 1 & Test 2 & Test 3 & Test 4 & Algebra & \eqref{eq:transfer3}\\
+\midrule
+$[0,6]$   &68505 &12602 &286 &19315 &601 &1449 &0\\
+$[6,9]$   &61973 &8306  &97  &22170 &2   &412  &0\\
+$[9,14]$  &283   &56    &27  &0     &40  &8    &11\\
+$[14,22]$ &355   &102   &0   &0     &45  &9    &22\\
+\bottomrule
+\end{tabular}
+\caption{Exclusion or transfer for the cubic coefficient boxes.}
+\label{tab:small3}
+\end{table}
+
+\subsection{An unbounded real root and the contact point}\label{sec:root3}
+
+For $U\ge9$ with \eqref{eq:transfer3}, or for $U\ge22$ with
+\eqref{eq:trace3}, respectively, we have
+\begin{align*}
+ 6^3-36U+6V-W&\le216-36U+6(6.48+0.25U)/0.52<0,\\
+ 12^3-144U+12V-W&\le1728-144U+12(2.30+0.19U)/0.065<0 .
+\end{align*}
+These are the negatives of the polynomial values at $-6$ and
+$-12$. Thus there is a root $-r$ with $r>6$ or $r>12$ respectively.
+Write the polynomial as $(z+r)(z^2+qz+v)$, so
+\[
+  U=r+q,\quad V=rq+v,\quad W=rv,\quad
+  \epsilon=1/(1+r),\quad y=2+q,\quad x=1+q+v .
+\]
+Here $q,v\ge0$. In the first case,
+$(0.52r-0.25)q+(0.52+0.36r)v\le6.48+0.25r$, so $q,v\le3$.
+In the second case,
+$(0.065r-0.19)q+(0.065+0.06r)v\le2.30+0.19r$, so $q,v\le8$.
+It suffices to check the two closed regions
+\begin{equation}\label{eq:largereg}
+ \begin{array}{ll}
+  0\le\epsilon\le1/13,&0\le q,v\le8,\\
+  1/13\le\epsilon\le1/7,&0\le q,v\le3 .
+ \end{array}
+\end{equation}
+In both regions $H_0=1-\epsilon y+\epsilon^2 x>0$ in
+\eqref{eq:T3} since $\epsilon y\le\max(10/13,5/7)$. We can use
+\eqref{eq:F3} with $\omega^2=v-q^2/4$. Including $\epsilon=0$ in the closed boxes lets us cover
+arbitrarily small positive values. We require a feedback row
+only for positive $\epsilon$.
+
+Let $q_*=y_*-2$, $v_*=x_*-y_*+1$ and
+$b_{\rm t}=t_{1*}/\epsilon_*+\log\epsilon_*>1$.
+The subscript in $F_{\pm1}(s,t)$ is the multiplier sign in
+\eqref{eq:F3}. Thus at the two contact durations the functions
+$F_{-1}$ and $F_{+1}$ give respectively $F_1$ and $F_2$ of
+\eqref{eq:nine}. To exploit stationarity, use moving durations
+\begin{align}
+      t&=\epsilon(b_{\rm t}-\log\epsilon),&
+      t'&=t_{2*}-2.6(q-q_*)-5.7(v-v_*),\label{eq:moving3}\\
+      A_1'&=F_{-1}(s_{1*},t),&
+      A_2'&=F_{+1}(s_{2*},t'),\qquad H=A_1'+\theta_* A_2' .
+                                                \notag
+\end{align}
+Where $t'>0$, nonnegativity is necessary for each of the three
+quantities. The fast exponential at the first duration equals
+$\epsilon\ee^{t-b_{\rm t}}$. At the starred point $H=0$ and
+$\nabla_{q,v,\epsilon} H=0$ exactly by \eqref{eq:nine} and the
+chain rule. This cancels variations of the durations as well as
+the combined variation of the feedback.
+
+\paragraph{Finite tests on \eqref{eq:largereg}.}
+The program \texttt{three/large.py} uses $112$ bits and starts
+with the $20$ intervals cut by the endpoints
+$0,2^{-21},2^{-20},\ldots,2^{-4},1/13,1/7$.
+Each box must pass at least one of the following tests or be
+bisected into two closed subboxes.
+
+\begin{itemize}
+\item Reject a strict violation of \eqref{eq:trace3} after
+multiplying by $\epsilon$ and substituting $U,V,W$.
+
+\item Test $F_{-1}$ at $s_{1*}-2.55(\epsilon_{\rm mid}-\epsilon_*)$
+with $t$ from \eqref{eq:moving3}, replacing $t$ by $2\epsilon$
+if the midpoints of $q,v$ sum to more than two. In the latter
+case the fast exponential is $\ee^{2\epsilon-2}$. On a box
+touching zero include its positive-side limit, and also zero.
+For the logarithmic choice use monotonicity of $t$ to zero.
+If the first sign test fails to exclude the box, test
+$F_{+1}(s_{2*},\tau)$ with
+\[
+ \tau=\begin{cases}
+  6.4 & v_{\rm mid}<0.08,\\
+  5.4 & 0.08\le v_{\rm mid}<0.19,\\
+  4.75 & v_{\rm mid}\ge0.19 .
+ \end{cases}
+\]
+For this duration the fast
+exponential is in $[0,\exp((1-1/\epsilon_{\max})\tau)]$.
+A strictly negative determinant excludes the box.
+
+\item We try a Taylor test if $q,v<0.65$ with radii below
+$0.06$, $v-q^2/4>0.02$ and $t'>0.5$ on the box. Away from
+$\epsilon=0$ we test $G=H,A_1',A_2'$ in that order in
+\eqref{eq:moving3}. An upper bound using the center
+$m$, radii $\Delta_i$ and interval Hessian $J_G$ on the box is
+\[
+ G(m)+\sum_i |G_i(m)|\Delta_i
+  +\half\sum_i\max(0,\sup(J_G)_{ii})\Delta_i^2
+  +\sum_{i<j}\sup|(J_G)_{ij}|\Delta_i\Delta_j .
+\]
+The diagonal terms can be increased to absolute bounds.
+\par
+\textbf{Taylor test on boxes meeting $\epsilon=0$.}
+On the first interval we use a different necessary test. With $h_1$ the upper endpoint of the enclosure of $\epsilon$,
+put $t_0=h_1(b_{\rm t}-\log h_1)>0$ and replace $A_1'$ by
+$\widetilde A_1=F_{-1}(s_{1*},t_0)$ throughout, including in
+$\widetilde H=\widetilde A_1+\theta_* A_2'$. This choice is
+allowed by the quantifier over all positive durations in
+\Prop{prop:onepulse}. All of $r_0,C,S$ in the first determinant
+of \eqref{eq:F3} use $t_0$. For $0<\epsilon\le h_1<1$,
+\[
+ 0<\ee^{(1-1/\epsilon)t_0}\le h_1\ee^{t_0-b_{\rm t}},\qquad
+ 0<\ee^{(1-1/\epsilon)t'}\le\ee^{(1-1/h_1)/2}.
+\]
+We enclose the two fast factors independently between zero and
+their respective upper bounds. Holding both factors and $\epsilon$
+fixed, we apply Taylor's inequality only in $q,v$, first to
+$\widetilde H$, then to $\widetilde A_1$ and $A_2'$ in that order. The bounds are uniform in the
+three interval parameters. The slow part of $A_2'$ retains the
+dependence of $t'$ on $q,v$.
+
+\item Off the first interval, when $|q-q_*|,|v-v_*|<0.001$
+and $|\epsilon-\epsilon_*|<0.0005$ within the Taylor test, we
+enlarge the box to its rectangular hull with the root enclosure.
+On this hull we check that the three leading principal minors
+of the Hessian of $H$ have signs $-,+,-$.
+By strict concavity and the exact stationary value, only the
+starred point can remain.
+\end{itemize}
+
+In the direct tests if $\omega^2$ straddles zero one can bound
+the entire series of $C$ and $S/t$ by their absolute series
+after the constant term. When $|\omega^2t^2|\le p<0.6$ the
+calculation keeps terms through degree four in $-\omega^2 t^2$.
+Each remainder is at most $p^5/3000000$, by $10!$ and the subsequent
+ratio bound $0.6/(11\cdot12)$. For strictly negative $\omega^2$
+one can equivalently use hyperbolic functions.
+
+For unresolved boxes we bisect along the largest weighted width
+in the order $q,v,\epsilon$, taking the first maximum. The weights
+are $1,1,3+8/(1+250\epsilon_{\rm mid})$. On the first interval
+only $q,v$ are eligible. Its $471$ nodes include $4,33,67$ leaves
+excluded by $\widetilde A_1,A_2',\widetilde H$, respectively.
+
+The $149146$ nodes of the calculation give $40933$ and $23695$
+leaves for the two direct determinant tests, $903,870,3452$ for
+the three Taylor tests, $14$ for strict concavity and $4716$ for
+the affine constraint. No box remains unresolved. Together with
+Table~\ref{tab:small3} this leaves only the row specified by
+\Def{def:nine}, proving \Prop{prop:onepulse} for $n=3$.
+

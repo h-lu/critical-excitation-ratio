@@ -1,0 +1,401 @@
+\section{From a sliding window to two generators}\label{sec:threshold}
+
+To identify the threshold in \eqref{eq:threshold}, we show that
+the infimum in \eqref{eq:priceintro} governs both uniform and
+signalwise rates. The key step is to deduce growth bounds under
+unrestricted switching from decay on admissible windows. We close
+a long trajectory into an admissible period using estimates that
+remain uniform as the prescribed rate increases. The relative sizes
+of the closed-loop poles may be arbitrary.
+
+There is a related approach for a fixed family of generators.
+Chitour, Mason and Sigalotti \cite[Sections~II-B and III-A,
+Theorem~7]{CMS} use concatenable subfamilies of signals. For
+persistent excitation their finite segments end with full
+transmission for a duration $T-\rho T$. Under their assumptions
+A0--A3, including irreducibility of the associated semigroup,
+they obtain trajectories comparable to maximal exponential growth
+up to constant factors. Here the generators change with the gain.
+We need uniform control of the factors as the prescribed rate tends
+to infinity, and the completed trajectory must have period exactly $T$.
+
+\subsection{Unrestricted switching and the price of lost transmission}\label{sec:unrestricted}
+
+For two generators $D_0,D_1$, an unrestricted transition of duration
+$t$ is the solution operator on $[0,t]$ for the generator
+$(1-\alpha)D_0+\alpha D_1$ with any measurable $\alpha\in[0,1]$.
+We call the pair strictly stable if these operators have norms at most
+$M\ee^{-\delta t}$ for some $M<\infty$, $\delta>0$. Equivalently, in
+some norm $N$ on the state space we have
+\begin{equation}\label{eq:common}
+            \norm{\ee^{tD_i}}_N\le\ee^{-\delta t}
+                    \qquad (i=0,1,\ t\ge0)
+\end{equation}
+for some $\delta>0$. Indeed, taking the supremum of
+$\ee^{\delta t}|\Phi(t)x|_2$ over all unrestricted transitions gives
+such a norm. Conversely, the estimate for finite products extends to
+all measurable controls.
+
+Here and below the extension follows from a useful compactness fact.
+On a fixed interval, the primitives of the controls are nondecreasing,
+$1$-Lipschitz and zero at the left endpoint. They form a compact set in
+the uniform norm, and their derivatives give precisely the allowed
+controls up to null sets. Uniform convergence of primitives implies
+uniform convergence of transitions from the left endpoint. To see this, we integrate the difference of the controls by parts
+against the limiting matrix trajectory in the integral equation.
+This trajectory is absolutely continuous, so the resulting error
+tends to zero uniformly. We then apply Gronwall's inequality. In particular the transition and
+the integral of the control form a compact set of pairs. Replacing a
+control on each cell by a pulse with the same integral gives a binary
+approximation with convergent primitives.
+
+For the auxiliary problem we add $dI$ to the chain $J$, so that
+the trace is one. The reduction of a general plant to this chain
+will use the decay margin in \eqref{eq:close}.
+\begin{definition}\label{def:feasible}
+A price $c$ is feasible in dimension $n$ if there exist a real row $k$
+and a norm $N$ such that, with
+\begin{equation}\label{eq:AB}
+     A=J+dI,\qquad B=A-ek ,
+\end{equation}
+one has
+\begin{equation}\label{eq:feasible}
+     \norm{\ee^{tA}}_N\le\ee^{ct},\qquad
+     \norm{\ee^{tB}}_N\le1\qquad(t\ge0).
+\end{equation}
+Let $c_n$ be the infimum of the feasible prices. We say there is a
+strict margin if the two bounds hold with an additional common factor
+$\ee^{-\delta t}$ for some $\delta>0$.
+\end{definition}
+
+The infimum satisfies $d\le c_n\le1$. The lower bound follows from the
+spectrum of $A$. For the upper bound we use the triangular representation
+\begin{equation}\label{eq:triangular}
+ A^\circ_{ij}=d\ind_{i=j}+2d\ind_{i>j},\qquad
+ w=n^{-1/2}(1,\ldots,1)\T .
+\end{equation} The first nonzero entry of
+$(A^\circ-dI)^j w$ is in position $j+1$ for $0\le j<n$. Thus
+$(A^\circ,w)$ is similar to $(A,e)$. Since
+$A^\circ+(A^\circ)\T=2ww\T$, the Euclidean growth bounds for
+$A^\circ$ and $A^\circ-ww\T$ are $1$ and $0$, respectively, in
+exponential rate.
+
+Every $c'>c_n$ admits a strict margin. Indeed, we choose a
+feasible $c<c'$ and multiply both $A-cI$ and $B$ by a number
+$\lambda>1$ sufficiently close to $1$.
+A diagonal similarity restores $\lambda J$ to $J$ and preserves the
+form of the feedback term. To obtain the pair for $c'$ we subtract
+from the respective generators the scalar matrices with coefficients
+\begin{equation}\label{eq:slack}
+       c'-d-\lambda(c-d)>0,\qquad (\lambda-1)d>0 .
+\end{equation}
+Conversely a strict margin allows a small reduction of $c$. For
+$0<\rho<1$ put $a=\rho/(1-\rho)$. Multiplying both generators by $n$
+and restoring the superdiagonal shows that
+\begin{equation}\label{eq:paid}
+ \begin{gathered}
+ \text{some real row $k$ makes } J-aI,\ J-ek+I
+      \text{ strictly stable}\\
+             \Longleftrightarrow\qquad
+             \frac{1+a}{n}>c_n .
+ \end{gathered}
+\end{equation}
+The interruption weight $a$ corresponds to price $c=(1+a)/n$.
+The same scaling carries nonexpanding pairs to nonexpanding pairs.
+Rows in different normalizations are allowed to differ.
+
+\subsection{An exact test using a single window length}
+
+The next result links \eqref{eq:paid} to the original control problem.
+It is convenient to test an entire period, with no prefactor for the
+transient part of a solution.
+\begin{prop}\label{prop:period}
+For fixed $(A_0,b_0),T$ and $0<\rho<1$, the following are equivalent.
+\begin{enumerate}
+\item $R_T(A_0,b_0;\rho)=+\infty$.
+\item For arbitrarily large $v$ there is a real row $K$ for which
+\begin{equation}\label{eq:period}
+       \spr\Phi_{\alpha,K}(T,0)\le\ee^{-vT}
+\end{equation}
+for every piecewise constant binary $T$-periodic $\alpha$ with
+$\int_0^T\alpha\ge\rho T$.
+\item The strict stability condition in \eqref{eq:paid} holds.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\noindent\textbf{(1) $\Rightarrow$ (2).}
+Every sliding window of length $T$ in a $T$-periodic signal has the
+same integral. Applying \eqref{eq:rate} to all powers of the period
+matrix gives \eqref{eq:period}.
+
+\par\noindent\textbf{(2) $\Rightarrow$ (3).}
+By binary approximation with the same integral and continuity of the
+spectral radius, \eqref{eq:period} holds for every measurable control
+on a period with the required integral.
+We use the full-transmission spectral abscissa to choose a time scale.
+We then bound short transitions on that scale, minimize an unrestricted
+growth exponent, and close two maximizing pieces into a period.
+
+\paragraph{Step 1. Scaling and fixed-duration connections.}
+In controllable companion coordinates $b_0=e$ and $A_0=J-ep$.
+For completeness, the rows of the coordinate change can be taken
+as $l A_0^j$ for $0\le j<n$, where
+$l A_0^j b_0=\ind_{j=n-1}$ on these indices. Such a row $l$ exists by controllability. Pairing these rows with
+the controllability columns gives an antitriangular matrix with
+ones on the antidiagonal, so the change of coordinates is invertible. We keep the symbol $K$ for the row in these
+coordinates. For $L>0$ introduce time $\tau=Lt$ and coordinates
+$y_i(\tau)=L^{1-i}x_i(\tau/L)$. The two generators become
+\[
+     G=J+E_L,\qquad H=G-e k,\qquad
+     E_L=-e\mathcal D_{1/L}p,\qquad k=\mathcal D_{1/L}K,
+     \quad (\mathcal D_z p)_i=z^{n-i+1}p_i .
+\]
+In particular $\norm{E_L}_2=O(1/L)$.
+
+Take a sequence as in (2) with $v\to\infty$. The constant signal
+$\alpha=1$ gives $L=-\ab(A_0-b_0 K)\ge v$. With this choice
+$\ab H=-1$ and the scaled window length is $\ell=LT$.
+Let $a_H=\det(-H)$. All the roots of $\det(zI-H)$ have modulus
+at least one and real part at most $-1$, so $a_H\ge1$. Dividing
+the characteristic polynomial by $a_H$ expresses each coefficient
+as an elementary symmetric function of negative reciprocal roots.
+Hence after passage to a subsequence,
+\[
+                        k/a_H\longrightarrow h,\qquad h_1=1 .
+\]
+The first component follows from the constant term and $E_L\to0$.
+
+Index this subsequence by $j$. For the unrestricted connections
+we use the levels $0$ and $1/a_{H_j}\in(0,1]$. Their generators satisfy
+\[
+       G_j\longrightarrow J,\qquad
+       G_j-\frac{e k_j}{a_{H_j}}\longrightarrow J-eh .
+\]
+We choose a finite list of switching schedules on the unit interval.
+The switching times and the choice of the first or second level
+on each piece are independent of $j$, while the second level itself
+may vary. For all sufficiently large $j$ the resulting sets of
+transitions $\mathcal U_j$ will satisfy, for one
+$\kappa>0$ independent of $j$,
+\begin{equation}\label{eq:connections}
+  \max_{U\in\mathcal U_j}\norm{XUY}_2\ge\kappa\norm X_2\norm Y_2,\qquad
+  \max_{U\in\mathcal U_j}|\tr(UX)|\ge\kappa\norm X_2
+\end{equation}
+for all real matrices $X,Y$ of order $n$. We first construct a basis
+of transitions for $J,J-eh$. In a unit interval
+of the first flow we switch to the second on two short subintervals
+starting at $s,t$, where $0<s<t<1$. The mixed right derivative in the two
+lengths at zero belongs to the linear span of unit-time transitions
+and equals
+\[
+       \ee^{(1-t)J}e\,\big(h\ee^{(t-s)J}e\big)\,h\ee^{sJ}.
+\]
+The middle polynomial is nonzero on a product of open intervals
+since $h_1=1$. On the respective intervals the columns and rows
+span their whole spaces, by expansion in powers of $J$. We can
+therefore select a basis of matrices among the unit-time transitions.
+The corresponding transitions remain a uniformly conditioned basis
+along the subsequence. Trace duality gives the second bound in
+\eqref{eq:connections}. For the first, apply the same duality to
+rank-one matrices formed from unit singular vectors of $X$ and $Y$.
+
+\paragraph{Step 2. Uniform bounds for short transitions.}
+Let $X$ be any unrestricted transition of duration $u\le1$. Put
+$D=1-\rho$, $m=\lfloor D\ell/4\rfloor$ and
+$r=\ell-mu-m-1\ge\rho\ell$ for large $\ell$. We concatenate $\ee^{rH}$
+and $m$ copies of $X$, choosing each of the $m$ connections by the
+first bound in \eqref{eq:connections}. For the final connection we
+use the trace bound. The resulting period is admissible since the full
+segment alone supplies the required integral. Using
+$\norm{\ee^{rH}}_2\ge\ee^{-r}$ and \eqref{eq:period}, we obtain
+\[
+                  \kappa^{m+1}\norm X_2^m\ee^{-r}
+                    \le n\ee^{-vT}\le n .
+\]
+Since $r/m$ stays bounded, so does $\norm X_2$. Concatenating unit
+intervals gives $C\ee^{Ct}$ as a bound for unrestricted transitions
+of any duration $t$, with $C$ uniform along the subsequence.
+
+\paragraph{Step 3. A minimizing weight.}
+For the scaled pair $G,H$ write $X_\alpha(t)$ for the unrestricted
+transition and
+$z_\alpha(t)=\int_0^t(\alpha(u)-\rho)\dd u$. For $q\ge0$ let
+\[
+     \lambda(q)=\lim_{t\to\infty}\frac1t
+          \log\sup_\alpha\norm{\ee^{q z_\alpha(t)}X_\alpha(t)}_2 .
+\]
+Submultiplicativity and local boundedness give the limit as the
+infimum over positive times. It is convex and $1$-Lipschitz as a
+pointwise limit of convex $1$-Lipschitz functions. Since
+$\lambda(q)\ge-1+Dq$ and $\lambda(0)$ is uniformly bounded above,
+a minimizer $q_*$ exists. Both $q_*$ and $\mu=\lambda(q_*)$ are
+uniformly bounded.
+
+Write $Q_\alpha(t)=\ee^{q_* z_\alpha(t)-\mu t}X_\alpha(t)$.
+Every such matrix has spectral radius at most one by repetition.
+The second estimate in \eqref{eq:connections} also holds for the
+normalized connections with a smaller uniform constant, because
+their durations are one. Closing any normalized product by one
+connection and using the trace bound $n$ gives
+$\sup_{\alpha,t}\norm{Q_\alpha(t)}_2\le C'$. Thus
+\[
+           N(x)=\sup_{\alpha,t}|Q_\alpha(t)x|_2
+\]
+is a norm uniformly equivalent to the Euclidean norm, and every
+$Q_\alpha(t)$ is nonexpanding in $N$. At any fixed positive length the operator norm in $N$ attains
+its maximum by compactness. This maximum is one. If it were smaller,
+iteration would give a negative normalized growth exponent, whereas
+the choice of $\mu$ gives exponent zero.
+
+For $q_*>0$ and each length $r$, some maximizer satisfies
+$z_\alpha(r)\ge0$ and some maximizer satisfies $z_\alpha(r)\le0$. Indeed, if all
+maximizers had strictly positive deviation, compactness would give
+the same uniform positive lower bound on the deviation of all
+near-maximizers. Decreasing $q_*$ slightly would then strictly
+contract every normalized transition of that length in $N$, contradicting
+minimality. Increasing $q_*$ treats strictly negative deviations and
+also works at $q_*=0$. In the latter case we only need a maximizing
+control of nonnegative deviation.
+
+\paragraph{Step 4. Closing at the prescribed length.}
+Fix $\sigma>3\rho/D$ and now take $r=\ell-3-\sigma$.
+If $q_*>0$, we take a prefix of the first maximizing control and
+a suffix of the second, with a common cut in $[0,r]$. As the cut moves
+from zero to $r$, the total deviation varies continuously from a
+nonpositive value to a nonnegative one. We choose a cut with zero
+deviation. If $q_*=0$, we split a maximizing control of nonnegative
+deviation at any cut.
+Both pieces have normalized operator norm one, because they come
+from products of norm one with nonexpanding factors.
+
+We join the two pieces and a full-transmission segment of length
+$\sigma$ with two connections. The third connection supplies the
+trace estimate. The transmission
+integral is at least $\rho r+\sigma\ge\rho\ell$.
+Write $X_i$ for the two unweighted pieces and $r_i,z_i$ for their
+lengths and deviations. Since $q_*(z_1+z_2)=0$ and
+$\norm{X_i}_N=\exp(\mu r_i-q_*z_i)$, the two estimates in \eqref{eq:connections} yield
+\[
+   n\ee^{-vT}\ \ge\ \kappa^3\ee^{-\sigma}\norm{X_1}_2\norm{X_2}_2
+   \ \ge\ \kappa^3\ee^{-\sigma}(C')^{-2}\ee^{\mu r}.
+\]
+Here $|x|_2\le N(x)\le C'|x|_2$. As $\mu$ is bounded and
+$\ell-r$ is fixed, for a uniform constant $\kappa'>0$ we obtain
+\begin{equation}\label{eq:close}
+       \kappa'\ee^{\mu\ell}\le n\ee^{-vT},\qquad
+                      L\mu\le-v+O(1).
+\end{equation}
+In $N$, both $G-q_*\rho I$ and $H+q_*D I$ generate flows bounded by
+$\ee^{\mu t}$. Subtracting $E_L$ from each costs $O(1/L)$ in the
+exponent, by variation of constants. Since $v$ tends to infinity, \eqref{eq:close} implies that
+the exponent remains negative after this perturbation for all
+sufficiently large indices. We must have $q_*>0$ since
+$J$ alone is not strictly stable. Dividing the two generators by
+$q_*D$ and restoring the superdiagonal gives \eqref{eq:paid}.
+
+\par\noindent\textbf{(3) $\Rightarrow$ (1).}
+We choose a row $k$ from \eqref{eq:paid} and set
+$K=\mathcal D_L k$ in companion coordinates. In the scaled time the common perturbation
+$E_L$ preserves a fixed strict margin for all sufficiently large
+$L$. Removing the scalar weights adds to the logarithmic bound over
+each full window at most
+\[
+        a\int(1-\alpha)-\int\alpha\le0 .
+\]
+On a remaining interval of length less than $LT$ the increase is at
+most $aLT$, which is absorbed in the prefactor. The rate in original
+time is at least a fixed positive constant times $L$.
+\end{proof}
+
+\subsection{Endpoints, signalwise rates and the planar threshold}\label{sec:signalwise}
+
+We set $\gamma_n=1-1/(n c_n)$. Equations~\eqref{eq:paid} and
+\eqref{eq:period} with \Prop{prop:period} give
+\eqref{eq:threshold} in the open interval of ratios. For $\rho=0$
+the zero signal and zero feedback give $R_T=-\ab A_0$ as a
+supremum. For $\rho=1$ the signal is one almost everywhere, and
+pole assignment gives $R_T=+\infty$. Since $1/n\le c_n\le1$,
+we have $\gamma_1=0$ and $\gamma_n<1$ for every $n$.
+
+For $0<\rho\le1$, Chitour and Sigalotti \cite[Definition~2.1]{CS}
+use the integral lower bound $\mu=\rho T$ as the second argument
+of the signal class. We denote the transpose of their gain column
+by $K$. For $t>0$ and $|x_0|_2=1$ put
+\[
+       L_t(\alpha,K,x_0)=\frac1t\log|\Phi_{\alpha,K}(t,0)x_0|_2 .
+\]
+In the notation of \cite[(29), (33), (34)]{CS}, with the extrema
+over all such initial states and all $\alpha\in\PE(T,\rho)$, we have
+\begin{equation}\label{eq:extrema}
+ \begin{aligned}
+ \RC(A_0,T,\rho T)&=\sup_K\left(-\sup_{\alpha,x_0}
+                                  \limsup_{t\to\infty} L_t(\alpha,K,x_0)\right),\\
+ \RD(A_0,T,\rho T)&=\sup_K\inf_{\alpha,x_0}
+                                  \liminf_{t\to\infty} L_t(\alpha,K,x_0).
+ \end{aligned}
+\end{equation}
+Suppose $0<\rho<1$. For a $T$-periodic signal the largest upper
+exponent is $T^{-1}\log\spr\Phi_{\alpha,K}(T,0)$ by the Jordan
+form. Thus $\RC(A_0,T,\rho T)=+\infty$ implies \Prop{prop:period}(2).
+Conversely \eqref{eq:rate} bounds every upper exponent by $-v$.
+For divergence, $\Phi_{\alpha,K}(T,0)^{-1}$ is the period matrix
+for $(-A_0,b_0)$ with gain $-K$ and signal $\alpha(T-t)$ on $[0,T]$.
+Indeed, the reversed trajectory is $x(T-t)$.
+The smallest lower exponent of the original $T$-periodic signal
+is the logarithm of the smallest multiplier modulus divided by $T$,
+by the Jordan form. Since reversal permutes the admissible binary periods, infinite
+divergence implies \Prop{prop:period}(2) for $(-A_0,b_0)$.
+
+Conversely, suppose $\rho>\gamma_n$. Fix $v>0$ and choose a gain
+$-K$ for $(-A_0,b_0)$ by the construction in \Prop{prop:period},
+$(3)\Rightarrow(1)$. For any $t\ge s\ge0$ and $\alpha\in\PE(T,\rho)$,
+use $\alpha(t-\tau)$ on $0\le\tau\le t-s$. Every full window there
+corresponds to a full window in $[s,t]$. The construction uses only
+these window bounds, so the same $M$ works on every reversed segment.
+Its transition matrix is $\Phi_{\alpha,K}(t,s)^{-1}$, whence
+\[
+ \norm{\Phi_{\alpha,K}(t,s)^{-1}}_2\le M\ee^{-v(t-s)},\qquad
+ |\Phi_{\alpha,K}(t,s)x|_2\ge M^{-1}\ee^{v(t-s)}|x|_2 .
+\]
+Thus $\RD(A_0,T,\rho T)=+\infty$. At full transmission
+pole assignment works in either direction. If the zero signal is
+allowed, testing it bounds both rates. Hence for $0<\rho\le1$
+each supremum in \eqref{eq:extrema} is infinite exactly when
+$\rho>\gamma_n$.
+
+The last two coordinates already yield a positive lower bound
+independent of the order. They give the exact value when $n=2$.
+\begin{prop}\label{prop:planar}
+Let $a_0>0$ solve $a_0\ee^{a_0}=\ee^{-1}$. Then
+\[
+              \gamma_n\ge\gamma_2=\frac{a_0}{1+a_0}
+                        \qquad(n\ge2).
+\]
+\end{prop}
+\begin{proof}
+Suppose the pair in \eqref{eq:paid} is strictly stable. We scale
+the common unit ball so that the maximum of the penultimate
+coordinate is one, and choose a point attaining this maximum. The right derivative of that
+coordinate along the full-transmission flow is $1+x_n$, whence
+$x_n\le-1$. Along the other flow,
+$\ee^{-at}|1+t x_n|\le1$. At $t=1+1/a$ this requires
+$a^{-1}\ee^{-a-1}\le1$. By \eqref{eq:paid} we may let $a\downarrow nc_n-1$. Hence
+$nc_n-1\ge a_0$.
+
+For the reverse bound in dimension $n=2$, we choose $a>a'>a_0$,
+then $\kappa>1$ close enough to one and
+$P>\kappa$ large enough that $h=P\kappa/(P-\kappa)<a'/a_0$.
+Take $k=(P\kappa,P+\kappa)$ in \eqref{eq:paid}. The coordinates
+$(w,y)=(x+y/P,y)$ preserve $J$ and transform $J-ek$ into
+$-\kappa I-(P-\kappa)(I-\Pi)$, with $\Pi(w,y)=(w,-hw)$.
+The norm
+\[
+               N(w,y)=\sup_{t\ge0}\ee^{-a't}|w+ty|
+\]
+gives $\norm{\ee^{sJ}}_N\le\ee^{a's}$. Since
+$\sup_{t\ge0}\ee^{-a't}|1-ht|=\max\{1,(h/a')\ee^{-1-a'/h}\}=1$,
+the projection $\Pi$ is nonexpanding. The flow of
+$-(P-\kappa)(I-\Pi)$ is a convex combination of $I$ and $\Pi$.
+Thus the strict margins in the two modes are $a-a'$ and $\kappa-1$.
+\end{proof}

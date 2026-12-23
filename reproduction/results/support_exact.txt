@@ -1,0 +1,4 @@
+Inverse row bound < 1252
+63 directions, 255 positive coefficients
+Target > 0.00055714, l1 error < 2e-14, gap > 0.00055714
+PASS rational support proof for all n >= 5

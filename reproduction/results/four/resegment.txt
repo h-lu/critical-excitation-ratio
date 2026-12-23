@@ -1,0 +1,8 @@
+PASS further instantaneous support inequalities
+power coefficients, absolute sum with factor 16 [1.86413624e-9 +/- 3.91e-19]
+power coefficients, absolute sum with factor 16 [1.38401861e-7 +/- 3.70e-16]
+power coefficients, absolute sum with factor 16 [2.41218988e-9 +/- 3.29e-18]
+power coefficients, absolute sum with factor 16 [1.76294233e-9 +/- 1.89e-18]
+power coefficients, absolute sum with factor 16 [7.87469695e-8 +/- 3.36e-17]
+power coefficients, absolute sum with factor 16 [5.64325391e-9 +/- 2.32e-19]
+PASS second polynomial test on six entire intervals
