@@ -11,3 +11,6 @@ A single independent specification and proof package covers all three complete n
 The Challenge imports pinned Mathlib and the Solution imports the actual proof modules. The Comparator configuration checks the three original theorem types and whitelists only the three standard Lean axioms. The unified native sandboxed Comparator accepted all three targets after 7,224 build jobs. Each original proof's substantive modules are retained, with identical shared modules deduplicated.
 
 Reproduce with `lake exe cache get`, `lake build Challenge Solution` and `lake comparator --config comparator.json` in an environment supporting its sandbox. Check the exact source checksum manifest before building. Original Lean software uses Apache-2.0; the paper and third-party licenses are unchanged.
+
+
+**Official Palomar registration:** [PALOMAR-2026-12-24-000153, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000153&version=1).

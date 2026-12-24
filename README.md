@@ -55,6 +55,8 @@ Start with Theorem 1.1 (pp. 2–3) for the original problem and Theorem 4.6 (p. 
 
 ## Lean formalization
 
+**Official Palomar registration:** [PALOMAR-2026-12-24-000153, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000153&version=1). The registry records the complete three theorem statements and verified proofs, with only the three standard permitted axioms.
+
 [![Lean verification](https://github.com/h-lu/critical-excitation-ratio/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/critical-excitation-ratio/actions/workflows/lean.yml)
 
 The complete statements of **Theorems 1.1, 4.6 and 9.3** have Lean proofs, checked locally by the native Comparator. They cover the universal threshold and asymptotic law, the variational characterization, and the attainment and structure of optimal profiles. [Formalization and verification instructions](formalization/README.md).
